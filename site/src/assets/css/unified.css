@@ -931,3 +931,34 @@ body.chapter-mode #chapter-stage { position: relative; width: 100%; height: 100s
 }
 .secret-badge[hidden] { display: none; }
 @media (max-width: 520px) { .cameo-corner { right: 2.3rem; bottom: 3.1rem; } .corner-chibi { width: 46px; } }
+
+
+/* Shinchan-style chapter narrator: playful, compact and never blocks media */
+.shinchan-narrator{
+  position:fixed;left:1rem;bottom:1.05rem;z-index:96;display:flex;align-items:flex-end;gap:.5rem;
+  max-width:min(390px,calc(100vw - 2rem));pointer-events:none;
+}
+.shinchan-avatar{flex:0 0 auto;filter:drop-shadow(0 8px 12px rgba(93,74,132,.18));animation:shinchanBob 2.8s ease-in-out infinite}
+.shinchan-chibi{width:76px;height:auto}
+.shinchan-talk{
+  position:relative;min-width:0;padding:.62rem .8rem .55rem;border:1.5px solid rgba(255,255,255,.96);
+  border-radius:1.05rem 1.05rem 1.05rem .25rem;background:rgba(255,255,255,.94);
+  box-shadow:0 9px 28px rgba(105,83,145,.15);backdrop-filter:blur(14px);pointer-events:auto;
+}
+.shinchan-talk:before{content:"";position:absolute;left:-7px;bottom:13px;width:12px;height:12px;transform:rotate(45deg);background:#fff;border-left:1.5px solid #fff;border-bottom:1.5px solid #fff}
+.shinchan-talk-top{display:flex;align-items:center;gap:.45rem;margin-bottom:.15rem}
+.shinchan-talk-top strong{font-size:.62rem;letter-spacing:.13em;color:#d94b87}
+.shinchan-talk-top span{font-size:.58rem;color:#8b80a4}
+.shinchan-talk p{margin:0;color:#51466d;font-size:.76rem;line-height:1.4;font-weight:650;max-width:29ch}
+.shinchan-talk button{margin-top:.35rem;padding:.18rem .58rem;border-radius:99px;background:linear-gradient(100deg,#d8efff,#ffe0ed);color:#87528f;font-size:.62rem;font-weight:800;pointer-events:auto}
+.shinchan-talk button:hover{transform:translateY(-1px)}
+@keyframes shinchanBob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-5px) rotate(2deg)}}
+@media(max-width:520px){
+ .shinchan-narrator{left:.45rem;bottom:4.25rem;gap:.15rem;max-width:calc(100vw - 1rem)}
+ .shinchan-chibi{width:53px}
+ .shinchan-talk{padding:.45rem .58rem}
+ .shinchan-talk p{font-size:.68rem;max-width:27ch}
+ .shinchan-talk-top strong{font-size:.55rem}
+ .shinchan-talk-top span{font-size:.52rem}
+}
+@media(prefers-reduced-motion:reduce){.shinchan-avatar{animation:none}}
