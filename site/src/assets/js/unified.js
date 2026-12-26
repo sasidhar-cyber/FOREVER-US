@@ -421,6 +421,29 @@ function showMemorySubPanel(key) {
   if (r) { r.setVisible(true); r.renderSlide(); }
 }
 
+const SHINCHAN_LINES = {
+  "home": "Hiiii Samyuktha! Nenu Shinchan. Mee iddari cute story ki welcome! Ready aa?",
+  "you": "Ayyayyo! Samyuktha photos aa? Ee smile chusthe naaku kuda dance cheyyalanipisthundhi!",
+  "me": "Ippudu mana hero Sasidhar turn! Solo photos levanta… kani story lo full heart undhi!",
+  "our-story": "Ohooo! First message November 27, 2025. Love journey matram February 1, 2026 nunchi start!",
+  "memories": "Surprise time! Okko memory open cheyyi… prati scene lo oka sweet gurthundhi!",
+  "mamandur": "Mamandur memory special kada! Sare, ee scene ni slow ga enjoy cheyyandi!",
+  "videos": "Lights, camera, action! Ippudu mee real video memories chuddam!",
+  "letter": "Shhh… ippudu funny jokes konchem pakkana. Sasidhar heart nunchi oka letter!",
+  "forever": "Awww! 49 and 50… just one number apart, lifetime closer! Ee story inka continue avvali!"
+};
+
+function updateShinchanNarrator(chapter) {
+  const line = document.querySelector("[data-shinchan-line]");
+  if (!line) return;
+  line.textContent = SHINCHAN_LINES[chapter] || SHINCHAN_LINES.home;
+}
+
+function initShinchanNarrator() {
+  const repeat = document.querySelector("[data-shinchan-repeat]");
+  repeat?.addEventListener("click", () => updateShinchanNarrator(currentChapter));
+}
+
 function goToChapter(id, { push = true, animate = true, subMem = null } = {}) {
   const isMamandurMemory = id === "mamandur";
   const idx = Math.max(0, CHAPTERS.findIndex((c) => c.id === (isMamandurMemory ? "memories" : id)));
@@ -429,6 +452,7 @@ function goToChapter(id, { push = true, animate = true, subMem = null } = {}) {
     : CHAPTERS[idx];
   const apply = () => {
     currentChapter = target.id;
+    updateShinchanNarrator(target.id);
     pauseAllVideos();
     document.querySelectorAll("[data-chapter]").forEach((sec) => {
       const on = sec.dataset.chapter === target.id;
@@ -462,6 +486,7 @@ function goToChapter(id, { push = true, animate = true, subMem = null } = {}) {
 }
 
 function initRouter() {
+  initShinchanNarrator();
   document.querySelectorAll("[data-chapter-link]").forEach((a) => {
     a.addEventListener("click", (e) => { e.preventDefault(); goToChapter(a.dataset.chapterLink); });
   });
