@@ -1,5 +1,5 @@
 // ==========================================================================
-// 49 & 50 — FOREVER US · True 9-Chapter Separate-Screen Surprise Engine
+// 49 & 50 — MANA KATHA · Eight Main Chapters + Mamandur Memory Reveal
 // History API routing · Dreamy transitions · Cameos · 5 Hidden Secrets
 // TRUE ORIGINAL ORIENTATION preserved for every photo & every video!
 // ==========================================================================
@@ -13,7 +13,6 @@ const CHAPTERS = [
   { id: "me", path: "/me", label: "ME" },
   { id: "our-story", path: "/our-story", label: "OUR STORY" },
   { id: "memories", path: "/memories", label: "MEMORIES" },
-  { id: "mamandur", path: "/mamandur", label: "MAMANDUR" },
   { id: "videos", path: "/videos", label: "VIDEOS" },
   { id: "letter", path: "/letter", label: "LETTER" },
   { id: "forever", path: "/forever", label: "FOREVER" },
@@ -423,8 +422,11 @@ function showMemorySubPanel(key) {
 }
 
 function goToChapter(id, { push = true, animate = true, subMem = null } = {}) {
-  const idx = Math.max(0, CHAPTERS.findIndex((c) => c.id === id));
-  const target = CHAPTERS[idx];
+  const isMamandurMemory = id === "mamandur";
+  const idx = Math.max(0, CHAPTERS.findIndex((c) => c.id === (isMamandurMemory ? "memories" : id)));
+  const target = isMamandurMemory
+    ? { id: "mamandur", path: "/mamandur", label: "MAMANDUR" }
+    : CHAPTERS[idx];
   const apply = () => {
     currentChapter = target.id;
     pauseAllVideos();
@@ -435,13 +437,14 @@ function goToChapter(id, { push = true, animate = true, subMem = null } = {}) {
       if (on) sec.scrollTop = 0;
     });
     document.querySelectorAll("[data-chapter-link]").forEach((a) => {
-      a.classList.toggle("is-active", a.dataset.chapterLink === target.id);
+      a.classList.toggle("is-active", a.dataset.chapterLink === (isMamandurMemory ? "memories" : target.id));
     });
     if (journeyBar) journeyBar.style.width = `${(((idx + 1) / CHAPTERS.length) * 100).toFixed(1)}%`;
     if (dockLabel) dockLabel.textContent = `${String(idx + 1).padStart(2, "0")} / ${String(CHAPTERS.length).padStart(2, "0")} \u00b7 ${target.label}`;
     if (dockPrev) dockPrev.disabled = idx === 0;
     if (dockNext) dockNext.disabled = idx === CHAPTERS.length - 1;
     if (target.id === "memories") showMemorySubPanel(subMem);
+    if (isMamandurMemory) showMemorySubPanel(null);
     allReels.forEach((r) => r.setVisible(r.root.closest("[data-chapter]")?.dataset.chapter === target.id));
     if (push && window.location.pathname !== target.path) {
       try { window.history.pushState({ chapter: target.id }, "", target.path); } catch {}
@@ -466,10 +469,12 @@ function initRouter() {
     b.addEventListener("click", () => goToChapter(b.dataset.goChapter));
   });
   dockPrev?.addEventListener("click", () => {
+    if (currentChapter === "mamandur") { goToChapter("memories"); return; }
     const idx = CHAPTERS.findIndex((c) => c.id === currentChapter);
     if (idx > 0) goToChapter(CHAPTERS[idx - 1].id);
   });
   dockNext?.addEventListener("click", () => {
+    if (currentChapter === "mamandur") { goToChapter("videos"); return; }
     const idx = CHAPTERS.findIndex((c) => c.id === currentChapter);
     if (idx < CHAPTERS.length - 1) goToChapter(CHAPTERS[idx + 1].id);
   });
@@ -496,13 +501,13 @@ function initRouter() {
   });
   window.addEventListener("popstate", () => {
     const p = window.location.pathname.replace(/\/+$/, "") || "/";
-    const match = CHAPTERS.find((c) => c.path === p) || CHAPTERS[0];
+    const match = p === "/mamandur" ? { id: "mamandur" } : CHAPTERS.find((c) => c.path === p) || CHAPTERS[0];
     goToChapter(match.id, { push: false, animate: false });
   });
 
   // Boot on URL path or /
   const initPath = window.location.pathname.replace(/\/+$/, "") || "/";
-  const initMatch = CHAPTERS.find((c) => c.path === initPath) || CHAPTERS[0];
+  const initMatch = initPath === "/mamandur" ? { id: "mamandur" } : CHAPTERS.find((c) => c.path === initPath) || CHAPTERS[0];
   goToChapter(initMatch.id, { push: false, animate: false });
 }
 
