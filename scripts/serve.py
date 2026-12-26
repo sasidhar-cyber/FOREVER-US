@@ -179,7 +179,7 @@ class ManaKathaHandler(SimpleHTTPRequestHandler):
         self.send_header("X-Frame-Options", "DENY")
         self.send_header(
             "Content-Security-Policy",
-            "default-src 'self'; img-src 'self' data: https://media.sketchfab.com https://www.clipartmax.com; media-src 'self'; "
+            "default-src 'self'; img-src 'self' data:; media-src 'self'; "
             "style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; "
             "connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'",
         )
