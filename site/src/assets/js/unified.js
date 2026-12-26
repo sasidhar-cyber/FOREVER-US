@@ -412,15 +412,15 @@ function showMemorySubPanel(key) {
 }
 
 const SHINCHAN_LINES = {
-  "home": "Hiiii Samyuktha! Nenu Shinchan. Mee iddari cute story ki welcome! Ready aa?",
-  "you": "Ayyayyo! Samyuktha photos aa? Ee smile chusthe naaku kuda dance cheyyalanipisthundhi!",
-  "me": "Ippudu mana hero Sasidhar turn! Solo photos levanta… kani story lo full heart undhi!",
-  "our-story": "Ohooo! First message November 27, 2025. Love journey matram February 1, 2026 nunchi start!",
-  "memories": "Surprise time! Okko memory open cheyyi… prati scene lo oka sweet gurthundhi!",
-  "mamandur": "Mamandur memory special kada! Sare, ee scene ni slow ga enjoy cheyyandi!",
-  "videos": "Lights, camera, action! Ippudu mee real video memories chuddam!",
-  "letter": "Shhh… ippudu funny jokes konchem pakkana. Sasidhar heart nunchi oka letter!",
-  "forever": "Awww! 49 and 50… just one number apart, lifetime closer! Ee story inka continue avvali!"
+  "home": "Hiiii Samyyyy! Nenu Shinchan! Welcome to 49 and 50 special story. Nenu guide chestha, meeru popcorn ready cheskondi! Hehehe!",
+  "you": "Ayyayyo Samyuktha! Ivi nee photos aa? Ee smile chusthe naaku kuda happy dance veyyalanipisthundhi. Sasidhar, camera ready ga pettuko!",
+  "me": "Ippudu mana Sasidhar gurinchi. Solo photos levu ani em kaadhu… ee story lo athani care, feelings, memories anni unnayi. Hero ki oka big clap!",
+  "our-story": "Story start ela ayyindho cheptha! November 27, 2025 roju Sasidhar first message chesadu. Friends ga maatladukuntu close ayyaru. February 1, 2026 roju tana feelings cheppadu. First message date veru, love journey start date veru. Dates mix cheyyakudadhu, okay naa!",
+  "memories": "Ippudu memory time! Prathi memory open chesthe photo, video, caption anni full screen lo vasthayi. Laptop lo left side click chesthe venakki, right side click chesthe mundhuki. Easy peasy!",
+  "mamandur": "Mamandur! Ee chapter lo aa roju real photos and videos unnayi. Okkoti chudu, navvuko, gurthu techuko. Nenu ikkade popcorn tho wait chestha!",
+  "videos": "Lights, camera, action! Ivi mee real video memories. Sound kavali ante on cheyyandi, controls use cheyyandi. Nenu spoilers cheppanu… hehehe!",
+  "letter": "Acha… ippudu konchem silent ga undham. Ee letter Sasidhar heart nunchi Samyuktha kosam. Funny Shinchan kuda ippudu soft aipoyadu. Slow ga chaduvu!",
+  "forever": "Konni rojulu easy ga undavu, kani understanding tho malli happy memories create chesukovachu. April 15 birthday and first temple outing, park day lo navvulu, tarvatha happy bike days… anni mee story lo special pages. 49 was her number, 50 was his. Just one number apart, a lifetime closer. Love you both!"
 };
 
 const SHINCHAN_MOODS = {
