@@ -367,17 +367,7 @@ function createStagePlayer(root) {
   vMute?.addEventListener("click", () => { if (!activeVideo) return; activeVideo.muted = !activeVideo.muted; if (!activeVideo.muted && activeVideo.paused) { pauseAllVideos(activeVideo); activeVideo.play().catch(() => {}); } updateVideoUI(activeVideo); });
   vSeek?.addEventListener("input", () => { if (activeVideo && activeVideo.duration) activeVideo.currentTime = (Number(vSeek.value) / 100) * activeVideo.duration; });
 
-  // LEFT HALF = PREVIOUS, RIGHT HALF = NEXT
-  frame?.addEventListener("click", (e) => {
-    if (e.target.closest(".media-video-bar, .media-top-hud, .tap-play-overlay, button, input, a")) return;
-    const r = frame.getBoundingClientRect();
-    if (e.clientX < r.left + r.width / 2) go(-1); else go(1);
-  });
-  frame?.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowLeft") go(-1);
-    if (e.key === "ArrowRight") go(1);
-    if (e.key === " " && activeVideo) { e.preventDefault(); vPlay?.click(); }
-  });
+  // Navigation is delegated to the full viewport below so the whole left/right half works.
   let tx = 0;
   frame?.addEventListener("touchstart", (e) => { tx = e.changedTouches[0]?.clientX || 0; }, { passive: true });
   frame?.addEventListener("touchend", (e) => {
@@ -433,15 +423,67 @@ const SHINCHAN_LINES = {
   "forever": "Awww! 49 and 50… just one number apart, lifetime closer! Ee story inka continue avvali!"
 };
 
+const SHINCHAN_MOODS = {
+  "home": "happy", "you": "blush", "me": "proud", "our-story": "story",
+  "memories": "excited", "mamandur": "laugh", "videos": "excited",
+  "letter": "soft", "forever": "emotional"
+};
+let shinchanVoiceOn = false;
+let shinchanCurrentLine = SHINCHAN_LINES.home;
+
+function speakShinchanLine() {
+  if (!shinchanVoiceOn || !("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(shinchanCurrentLine);
+  utterance.lang = "en-IN";
+  utterance.rate = 0.92;
+  utterance.pitch = 1.28;
+  const voices = window.speechSynthesis.getVoices();
+  utterance.voice = voices.find((v) => /en-IN/i.test(v.lang)) || voices.find((v) => /English/i.test(v.name)) || null;
+  window.speechSynthesis.speak(utterance);
+}
+
 function updateShinchanNarrator(chapter) {
   const line = document.querySelector("[data-shinchan-line]");
+  const avatar = document.querySelector("[data-shinchan-avatar]");
   if (!line) return;
-  line.textContent = SHINCHAN_LINES[chapter] || SHINCHAN_LINES.home;
+  shinchanCurrentLine = SHINCHAN_LINES[chapter] || SHINCHAN_LINES.home;
+  line.textContent = "";
+  line.classList.remove("is-speaking");
+  const mood = SHINCHAN_MOODS[chapter] || "happy";
+  if (avatar) {
+    avatar.dataset.mood = mood;
+    avatar.classList.remove("is-reacting");
+    void avatar.offsetWidth;
+    avatar.classList.add("is-reacting");
+  }
+  let pos = 0;
+  const type = () => {
+    if (pos < shinchanCurrentLine.length) {
+      line.textContent += shinchanCurrentLine.charAt(pos++);
+      window.setTimeout(type, 22);
+    } else {
+      line.classList.add("is-speaking");
+      speakShinchanLine();
+    }
+  };
+  type();
 }
 
 function initShinchanNarrator() {
   const repeat = document.querySelector("[data-shinchan-repeat]");
-  repeat?.addEventListener("click", () => updateShinchanNarrator(currentChapter));
+  const voice = document.querySelector("[data-shinchan-voice]");
+  repeat?.addEventListener("click", () => {
+    updateShinchanNarrator(currentChapter);
+    if (shinchanVoiceOn) window.setTimeout(speakShinchanLine, 900);
+  });
+  voice?.addEventListener("click", () => {
+    shinchanVoiceOn = !shinchanVoiceOn;
+    voice.textContent = shinchanVoiceOn ? "Voice On" : "Voice Off";
+    voice.setAttribute("aria-pressed", String(shinchanVoiceOn));
+    if (shinchanVoiceOn) speakShinchanLine();
+    else if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  });
 }
 
 function goToChapter(id, { push = true, animate = true, subMem = null } = {}) {
@@ -592,6 +634,40 @@ function initFinalSurprise() {
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && overlay.classList.contains("is-open")) close(); });
 }
 
+// Whole-screen media navigation: click anywhere on the left/right half of the laptop screen.
+function initWholeScreenMediaNavigation() {
+  const mediaChapters = new Set(["you", "mamandur", "videos"]);
+  document.addEventListener("click", (e) => {
+    if (!mediaChapters.has(currentChapter)) return;
+    if (e.target.closest("button, a, input, video, audio, iframe, [data-shinchan-narrator], [data-edge-nav], .media-video-bar, .media-top-hud, .tap-play-overlay")) return;
+    const active = document.querySelector(`[data-chapter="${currentChapter}"].is-active-chapter`);
+    if (!active) return;
+    const panel = active.querySelector("[data-reel]:not([hidden])");
+    const reel = allReels.find((item) => item.root === panel || (panel && panel.contains(item.root)));
+    if (!reel || !reel.allItems.length) return;
+    const x = e.clientX;
+    if (x < window.innerWidth / 2) {
+      const frame = reel.root.querySelector("[data-reel-frame]");
+      frame?.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true }));
+    } else {
+      const frame = reel.root.querySelector("[data-reel-frame]");
+      frame?.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }));
+    }
+  });
+  document.addEventListener("keydown", (e) => {
+    if (!mediaChapters.has(currentChapter) || !["ArrowLeft", "ArrowRight"].includes(e.key)) return;
+    if (e.target.closest("input, textarea, video, button, a")) return;
+    const active = document.querySelector(`[data-chapter="${currentChapter}"].is-active-chapter`);
+    if (!active) return;
+    const panel = active.querySelector("[data-reel]:not([hidden])");
+    const reel = allReels.find((item) => item.root === panel || (panel && panel.contains(item.root)));
+    if (!reel || !reel.allItems.length) return;
+    e.preventDefault();
+    const frame = reel.root.querySelector("[data-reel-frame]");
+    frame?.dispatchEvent(new KeyboardEvent("keydown", { key: e.key, bubbles: true }));
+  });
+}
+
 // BOOT
 initLoader();
 initEffectsAndSecrets();
@@ -599,6 +675,7 @@ initDreamCanvas(document.querySelector("[data-home-canvas]"), { count: 80, meteo
 initDreamCanvas(document.querySelector("[data-starry-canvas]"), { count: 95, meteors: true, heartOutline: true, interactive: true });
 initLoveCounter();
 document.querySelectorAll("[data-reel]").forEach(createStagePlayer);
+initWholeScreenMediaNavigation();
 initRouter();
 initEnvelope();
 initFinalSurprise();
