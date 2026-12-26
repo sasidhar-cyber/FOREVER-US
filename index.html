@@ -18,16 +18,11 @@
   <main>
     <div class="heart">49 ♥ 50</div>
     <h1>Mana Katha</h1>
-    <p id="status">Opening the full eight-chapter experience…</p>
-    <p>If this page stays here, build the site first:</p>
+    <p>This folder contains the source project. Start the real eight-chapter website with these commands from the project root:</p>
     <p><code>python3 scripts/build.py</code></p>
-    <p>Then run <code>python3 scripts/serve.py --port 8000</code> and open <a href="http://127.0.0.1:8000/">127.0.0.1:8000</a>.</p>
+    <p><code>python3 scripts/serve.py --port 8000</code></p>
+    <p>Then open <a href="http://127.0.0.1:8000/">http://127.0.0.1:8000/</a>.</p>
+    <p>Don't use the basic Python HTTP server for the main preview; the project server serves the generated pages and local media correctly.</p>
   </main>
-  <script>
-    fetch("./dist/index.html",{method:"HEAD",cache:"no-store"}).then(r=>{
-      if(r.ok) location.replace("./dist/index.html");
-      else document.getElementById("status").textContent="The full experience has not been built in this folder yet.";
-    }).catch(()=>{document.getElementById("status").textContent="Run the build command below to prepare the full experience.";});
-  </script>
 </body>
 </html>
