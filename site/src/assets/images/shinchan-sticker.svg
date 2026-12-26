@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="210" viewBox="0 0 180 210" role="img" aria-labelledby="title desc">
+  <title id="title">Shin-chan sticker</title>
+  <desc id="desc">A small cheerful cartoon boy in a red shirt and yellow shorts, waving.</desc>
+  <defs>
+    <filter id="shadow" x="-30%" y="-25%" width="160%" height="165%">
+      <feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#53617f" flood-opacity=".22"/>
+    </filter>
+  </defs>
+  <g filter="url(#shadow)" stroke="#24202a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+    <!-- waving arm -->
+    <path d="M43 117 23 98 15 79 20 65 30 68 34 55 44 61 48 51 59 60 57 79 70 94" fill="#f4bd9d"/>
+    <path d="m20 65 7-11 8 8 2-12 10 7-1 16" fill="#f4bd9d"/>
+    <!-- legs and shoes -->
+    <path d="m69 169-2 20 10 7 9-2 1-25M111 169l3 20 10 7 10-3 0-24" fill="#f4bd9d"/>
+    <path d="m67 190-13 7-1 7 29 0 5-5-1-6M114 190l-8 8 2 6 31 0 2-6-13-8" fill="#ffd64a"/>
+    <!-- shorts -->
+    <path d="m59 145 65 0 7 28-12 8-22-3-14 4-24-6z" fill="#ffe65c"/>
+    <path d="m91 148-1 29" fill="none" stroke-width="2"/>
+    <!-- shirt -->
+    <path d="m60 91 16-10 34 0 18 12 10 51-12 11-66 0-12-12z" fill="#f21f3b"/>
+    <path d="m111 99 18 9 12 21-7 9-18-15M65 99l-8 16-9 11" fill="none" stroke="#24202a"/>
+    <!-- other arm -->
+    <path d="m124 105 17 12 7 16-7 9-13-8-12-13" fill="#f4bd9d"/>
+    <!-- neck -->
+    <path d="m82 78 1 14 20 1 1-15" fill="#f4bd9d"/>
+    <!-- head -->
+    <path d="M48 79c-7-8-10-20-8-34C43 18 65 8 91 8c30 0 49 17 49 44 0 19-7 31-17 39-10 9-24 12-39 11-17-1-29-8-36-23z" fill="#f6c5a5" stroke-width="4"/>
+    <path d="M43 49c-2-22 11-38 29-42 5-1 10 0 14 2 6-6 15-7 22-4 5 2 9 5 11 10 12 2 20 11 22 22-9-4-15-8-20-15-8 8-19 10-29 7-7 9-17 12-29 11-4 5-10 8-20 9z" fill="#17151a"/>
+    <!-- ears -->
+    <path d="M44 58c-13-9-25-1-22 12 2 9 12 14 22 10M137 59c13-8 24 0 21 12-2 9-11 14-21 10" fill="#f6c5a5"/>
+    <!-- eyebrows and eyes -->
+    <path d="m62 48 18-5M104 43l17 6" fill="none" stroke-width="6"/>
+    <ellipse cx="72" cy="61" rx="8" ry="11" fill="#fff" stroke-width="2.5"/>
+    <ellipse cx="111" cy="61" rx="8" ry="11" fill="#fff" stroke-width="2.5"/>
+    <ellipse cx="74" cy="63" rx="3.5" ry="6" fill="#17151a" stroke="none"/>
+    <ellipse cx="109" cy="63" rx="3.5" ry="6" fill="#17151a" stroke="none"/>
+    <path d="M83 76c7-5 17-4 22 2-5 11-17 13-24 5z" fill="#8d4050" stroke-width="2.5"/>
+    <path d="M62 81q5 4 10 1M119 82q-5 4-10 1" fill="none" stroke="#e58d83" stroke-width="2"/>
+  </g>
+  <!-- white sticker edge -->
+  <path d="M43 49c-2-22 11-38 29-42 5-1 10 0 14 2 6-6 15-7 22-4 5 2 9 5 11 10 12 2 20 11 22 22 2 8 2 16 0 23 13-8 25 0 22 12-2 9-11 14-21 10-1 14-7 25-17 34l10 39 7 28 0 17 15 8 1 8H53l1-8 13-7-1-19-3-10-18-4-12 4-17-5-3-7 7-8 4-11-10-14-8-6 5-15 9-5 10 5z" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" opacity=".95"/>
+</svg>
