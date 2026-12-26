@@ -411,66 +411,6 @@ function showMemorySubPanel(key) {
   if (r) { r.setVisible(true); r.renderSlide(); }
 }
 
-const SHINCHAN_LINES = {
-  "home": "Hiiii Samyyyy! Nenu Shinchan! Welcome to 49 and 50 special story. Nenu guide chestha, meeru popcorn ready cheskondi! Hehehe!",
-  "you": "Ayyayyo Samyuktha! Ivi nee photos aa? Ee smile chusthe naaku kuda happy dance veyyalanipisthundhi. Sasidhar, camera ready ga pettuko!",
-  "me": "Ippudu mana Sasidhar gurinchi. Solo photos levu ani em kaadhu… ee story lo athani care, feelings, memories anni unnayi. Hero ki oka big clap!",
-  "our-story": "Story start ela ayyindho cheptha! November 27, 2025 roju Sasidhar first message chesadu. Friends ga maatladukuntu close ayyaru. February 1, 2026 roju tana feelings cheppadu. First message date veru, love journey start date veru. Dates mix cheyyakudadhu, okay naa!",
-  "memories": "Ippudu memory time! Prathi memory open chesthe photo, video, caption anni full screen lo vasthayi. Laptop lo left side click chesthe venakki, right side click chesthe mundhuki. Easy peasy!",
-  "mamandur": "Mamandur! Ee chapter lo aa roju real photos and videos unnayi. Okkoti chudu, navvuko, gurthu techuko. Nenu ikkade popcorn tho wait chestha!",
-  "videos": "Lights, camera, action! Ivi mee real video memories. Sound kavali ante on cheyyandi, controls use cheyyandi. Nenu spoilers cheppanu… hehehe!",
-  "letter": "Acha… ippudu konchem silent ga undham. Ee letter Sasidhar heart nunchi Samyuktha kosam. Funny Shinchan kuda ippudu soft aipoyadu. Slow ga chaduvu!",
-  "forever": "Konni rojulu easy ga undavu, kani understanding tho malli happy memories create chesukovachu. April 15 birthday and first temple outing, park day lo navvulu, tarvatha happy bike days… anni mee story lo special pages. 49 was her number, 50 was his. Just one number apart, a lifetime closer. Love you both!"
-};
-
-const SHINCHAN_MOODS = {
-  "home": "happy", "you": "blush", "me": "proud", "our-story": "story",
-  "memories": "excited", "mamandur": "laugh", "videos": "excited",
-  "letter": "soft", "forever": "emotional"
-};
-let shinchanCurrentLine = SHINCHAN_LINES.home;
-let shinchanTypingToken = 0;
-
-function updateShinchanNarrator(chapter) {
-  const line = document.querySelector("[data-shinchan-line]");
-  const avatar = document.querySelector("[data-shinchan-avatar]");
-  const stage = document.querySelector("[data-shinchan-narrator]");
-  if (!line) return;
-  if (stage) {
-    stage.dataset.scene = chapter;
-    stage.classList.remove("is-entering");
-    void stage.offsetWidth;
-    stage.classList.add("is-entering");
-    window.setTimeout(() => stage.classList.remove("is-entering"), 1050);
-  }
-  shinchanCurrentLine = SHINCHAN_LINES[chapter] || SHINCHAN_LINES.home;
-  line.textContent = "";
-  line.classList.remove("is-speaking");
-  const mood = SHINCHAN_MOODS[chapter] || "happy";
-  if (avatar) {
-    avatar.dataset.mood = mood;
-    avatar.classList.remove("is-reacting");
-    void avatar.offsetWidth;
-    avatar.classList.add("is-reacting");
-  }
-  const token = ++shinchanTypingToken;
-  let pos = 0;
-  const type = () => {
-    if (token !== shinchanTypingToken) return;
-    if (pos < shinchanCurrentLine.length) {
-      line.textContent += shinchanCurrentLine.charAt(pos++);
-      window.setTimeout(type, 22);
-    } else {
-      line.classList.add("is-speaking");
-    }
-  };
-  type();
-}
-
-function initShinchanNarrator() {
-  const repeat = document.querySelector("[data-shinchan-repeat]");
-  repeat?.addEventListener("click", () => updateShinchanNarrator(currentChapter));
-}
 function goToChapter(id, { push = true, animate = true, subMem = null } = {}) {
   const isMamandurMemory = id === "mamandur";
   const idx = Math.max(0, CHAPTERS.findIndex((c) => c.id === (isMamandurMemory ? "memories" : id)));
@@ -479,7 +419,6 @@ function goToChapter(id, { push = true, animate = true, subMem = null } = {}) {
     : CHAPTERS[idx];
   const apply = () => {
     currentChapter = target.id;
-    updateShinchanNarrator(target.id);
     pauseAllVideos();
     document.querySelectorAll("[data-chapter]").forEach((sec) => {
       const on = sec.dataset.chapter === target.id;
@@ -513,7 +452,6 @@ function goToChapter(id, { push = true, animate = true, subMem = null } = {}) {
 }
 
 function initRouter() {
-  initShinchanNarrator();
   document.querySelectorAll("[data-chapter-link]").forEach((a) => {
     a.addEventListener("click", (e) => { e.preventDefault(); goToChapter(a.dataset.chapterLink); });
   });
@@ -639,7 +577,7 @@ function initWholeScreenMediaNavigation() {
   // Capture before image/video elements receive clicks. Native video controls remain usable in the bottom centre.
   document.addEventListener("click", (e) => {
     if (!mediaChapters.has(currentChapter)) return;
-    if (e.target.closest("button, a, input, audio, iframe, [data-shinchan-narrator], [data-edge-nav], .media-video-bar, .media-top-hud, .tap-play-overlay")) return;
+    if (e.target.closest("button, a, input, audio, iframe, [data-edge-nav], .media-video-bar, .media-top-hud, .tap-play-overlay")) return;
     const onVideo = e.target.closest("video");
     if (onVideo) {
       const rect = onVideo.getBoundingClientRect();
