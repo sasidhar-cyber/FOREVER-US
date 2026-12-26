@@ -367,7 +367,7 @@ function createStagePlayer(root) {
   vMute?.addEventListener("click", () => { if (!activeVideo) return; activeVideo.muted = !activeVideo.muted; if (!activeVideo.muted && activeVideo.paused) { pauseAllVideos(activeVideo); activeVideo.play().catch(() => {}); } updateVideoUI(activeVideo); });
   vSeek?.addEventListener("input", () => { if (activeVideo && activeVideo.duration) activeVideo.currentTime = (Number(vSeek.value) / 100) * activeVideo.duration; });
 
-  // Navigation is delegated to the full viewport below so the whole left/right half works.
+  // Whole-screen click and arrow navigation is installed once after all reels are created.
   let tx = 0;
   frame?.addEventListener("touchstart", (e) => { tx = e.changedTouches[0]?.clientX || 0; }, { passive: true });
   frame?.addEventListener("touchend", (e) => {
@@ -640,21 +640,30 @@ function initFinalSurprise() {
 function initWholeScreenMediaNavigation() {
   const mediaChapters = new Set(["you", "memories", "mamandur", "videos"]);
   const activeReel = () => allReels.find((item) => {
-    const chapter = item.root.closest("[data-chapter]");
-    return chapter?.dataset.chapter === currentChapter && !item.root.closest("[hidden]");
+    const section = item.root.closest("[data-chapter]");
+    return section?.dataset.chapter === currentChapter && !item.root.closest("[hidden]") && item.allItems.length > 0;
   });
+  const move = (direction) => {
+    const reel = activeReel();
+    if (reel) reel.go(direction);
+  };
+  // Capture before image/video elements receive clicks. Native video controls remain usable in the bottom centre.
   document.addEventListener("click", (e) => {
     if (!mediaChapters.has(currentChapter)) return;
-    if (e.target.closest("button, a, input, video, audio, iframe, [data-shinchan-narrator], [data-edge-nav], .media-video-bar, .media-top-hud, .tap-play-overlay")) return;
-    const reel = activeReel();
-    if (!reel || !reel.allItems.length) return;
-    reel.go(e.clientX < window.innerWidth / 2 ? -1 : 1);
-  });
+    if (e.target.closest("button, a, input, audio, iframe, [data-shinchan-narrator], [data-edge-nav], .media-video-bar, .media-top-hud, .tap-play-overlay")) return;
+    const onVideo = e.target.closest("video");
+    if (onVideo) {
+      const rect = onVideo.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      if (e.clientY > rect.bottom - 76 && x > rect.width * .18 && x < rect.width * .82) return;
+    }
+    move(e.clientX < window.innerWidth / 2 ? -1 : 1);
+  }, true);
   document.addEventListener("keydown", (e) => {
     if (!mediaChapters.has(currentChapter) || !["ArrowLeft", "ArrowRight"].includes(e.key)) return;
     if (e.target.closest("input, textarea, video, button, a, iframe")) return;
     const reel = activeReel();
-    if (!reel || !reel.allItems.length) return;
+    if (!reel) return;
     e.preventDefault();
     reel.go(e.key === "ArrowLeft" ? -1 : 1);
   });
