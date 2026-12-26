@@ -377,7 +377,7 @@ function createStagePlayer(root) {
   }, { passive: true });
 
   renderSlide();
-  const api = { root, allItems, setItems, setVisible, renderSlide };
+  const api = { root, allItems, setItems, setVisible, renderSlide, go };
   allReels.push(api);
   return api;
 }
@@ -475,7 +475,6 @@ function initShinchanNarrator() {
   const voice = document.querySelector("[data-shinchan-voice]");
   repeat?.addEventListener("click", () => {
     updateShinchanNarrator(currentChapter);
-    if (shinchanVoiceOn) window.setTimeout(speakShinchanLine, 900);
   });
   voice?.addEventListener("click", () => {
     shinchanVoiceOn = !shinchanVoiceOn;
@@ -636,35 +635,25 @@ function initFinalSurprise() {
 
 // Whole-screen media navigation: click anywhere on the left/right half of the laptop screen.
 function initWholeScreenMediaNavigation() {
-  const mediaChapters = new Set(["you", "mamandur", "videos"]);
+  const mediaChapters = new Set(["you", "memories", "mamandur", "videos"]);
+  const activeReel = () => allReels.find((item) => {
+    const chapter = item.root.closest("[data-chapter]");
+    return chapter?.dataset.chapter === currentChapter && !item.root.closest("[hidden]");
+  });
   document.addEventListener("click", (e) => {
     if (!mediaChapters.has(currentChapter)) return;
     if (e.target.closest("button, a, input, video, audio, iframe, [data-shinchan-narrator], [data-edge-nav], .media-video-bar, .media-top-hud, .tap-play-overlay")) return;
-    const active = document.querySelector(`[data-chapter="${currentChapter}"].is-active-chapter`);
-    if (!active) return;
-    const panel = active.querySelector("[data-reel]:not([hidden])");
-    const reel = allReels.find((item) => item.root === panel || (panel && panel.contains(item.root)));
+    const reel = activeReel();
     if (!reel || !reel.allItems.length) return;
-    const x = e.clientX;
-    if (x < window.innerWidth / 2) {
-      const frame = reel.root.querySelector("[data-reel-frame]");
-      frame?.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true }));
-    } else {
-      const frame = reel.root.querySelector("[data-reel-frame]");
-      frame?.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }));
-    }
+    reel.go(e.clientX < window.innerWidth / 2 ? -1 : 1);
   });
   document.addEventListener("keydown", (e) => {
     if (!mediaChapters.has(currentChapter) || !["ArrowLeft", "ArrowRight"].includes(e.key)) return;
-    if (e.target.closest("input, textarea, video, button, a")) return;
-    const active = document.querySelector(`[data-chapter="${currentChapter}"].is-active-chapter`);
-    if (!active) return;
-    const panel = active.querySelector("[data-reel]:not([hidden])");
-    const reel = allReels.find((item) => item.root === panel || (panel && panel.contains(item.root)));
+    if (e.target.closest("input, textarea, video, button, a, iframe")) return;
+    const reel = activeReel();
     if (!reel || !reel.allItems.length) return;
     e.preventDefault();
-    const frame = reel.root.querySelector("[data-reel-frame]");
-    frame?.dispatchEvent(new KeyboardEvent("keydown", { key: e.key, bubbles: true }));
+    reel.go(e.key === "ArrowLeft" ? -1 : 1);
   });
 }
 
