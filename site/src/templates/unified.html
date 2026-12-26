@@ -100,12 +100,19 @@
 
 
   <!-- Shinchan-style playful story narrator -->
-  <aside class="shinchan-narrator" data-shinchan-narrator aria-label="Shinchan story narrator">
-    <div class="shinchan-avatar" aria-hidden="true">{{ chibi_cameo("shinchan-chibi", "Playful red-shirt, yellow-shorts cartoon boy waving") }}</div>
+  <aside class="shinchan-narrator" data-shinchan-narrator aria-label="Shinchan 3D story narrator">
+    <div class="shinchan-avatar shinchan-avatar-3d" data-shinchan-avatar>
+      <iframe title="Shin-chan interactive 3D character model by Naashit Ahmad" src="https://sketchfab.com/models/4017fc4184ef4c2782a0231113258a17/embed?autostart=1&amp;autospin=0.35&amp;ui_infos=0&amp;ui_controls=0&amp;ui_watermark=1&amp;ui_hint=0" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen loading="lazy"></iframe>
+      <span class="shinchan-shadow" aria-hidden="true"></span>
+    </div>
     <div class="shinchan-talk">
-      <div class="shinchan-talk-top"><strong>SHINCHAN</strong><span>Mana story narrator</span></div>
+      <div class="shinchan-talk-top"><strong>SHINCHAN</strong><span>Mana story narrator · 3D</span></div>
       <p data-shinchan-line aria-live="polite">Hiiii Samyuktha! Nenu Shinchan. Ee cute story ni nene cheptha!</p>
-      <button type="button" data-shinchan-repeat>Malli cheppu!</button>
+      <div class="shinchan-actions">
+        <button type="button" data-shinchan-repeat>Malli cheppu!</button>
+        <button type="button" data-shinchan-voice aria-pressed="false">Voice Off</button>
+      </div>
+      <small class="shinchan-credit">3D model: Naashit Ahmad · CC BY · <a href="https://sketchfab.com/3d-models/shin-chan-4017fc4184ef4c2782a0231113258a17" target="_blank" rel="noopener noreferrer">Model credit</a></small>
     </div>
   </aside>
 
