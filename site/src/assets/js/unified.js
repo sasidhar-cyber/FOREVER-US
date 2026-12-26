@@ -647,6 +647,12 @@ function initWholeScreenMediaNavigation() {
     const reel = activeReel();
     if (reel) reel.go(direction);
   };
+  document.querySelectorAll("[data-edge-nav]").forEach((button) => {
+    button.addEventListener("click", () => {
+      if (!mediaChapters.has(currentChapter)) return;
+      move(Number(button.dataset.edgeNav) || 1);
+    });
+  });
   // Capture before image/video elements receive clicks. Native video controls remain usable in the bottom centre.
   document.addEventListener("click", (e) => {
     if (!mediaChapters.has(currentChapter)) return;
