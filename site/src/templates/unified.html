@@ -1,44 +1,7 @@
-{% macro chibi_cameo(cls="", label="Playful cameo") %}
-<svg class="chibi-svg {{ cls }}" viewBox="0 0 80 90" role="img" aria-label="{{ label }}">
-  <!-- Tiny playful waving chibi-inspired original character cameo -->
-  <ellipse cx="40" cy="84" rx="18" ry="4" fill="rgba(120,100,175,0.16)"/>
-  <!-- Yellow shorts -->
-  <rect x="27" y="64" width="26" height="12" rx="4" fill="#ffe066" stroke="#3c2d4a" stroke-width="2"/>
-  <line x1="40" y1="68" x2="40" y2="76" stroke="#3c2d4a" stroke-width="2"/>
-  <!-- Legs -->
-  <rect x="30" y="74" width="6" height="8" rx="3" fill="#ffd6b8" stroke="#3c2d4a" stroke-width="1.8"/>
-  <rect x="44" y="74" width="6" height="8" rx="3" fill="#ffd6b8" stroke="#3c2d4a" stroke-width="1.8"/>
-  <!-- Red tee -->
-  <rect x="25" y="48" width="30" height="18" rx="6" fill="#ff5d7a" stroke="#3c2d4a" stroke-width="2"/>
-  <!-- Waving arm -->
-  <g class="chibi-arm">
-    <path d="M54 53 Q66 46 68 35" fill="none" stroke="#ffd6b8" stroke-width="7" stroke-linecap="round"/>
-    <path d="M54 53 Q66 46 68 35" fill="none" stroke="#3c2d4a" stroke-width="2" stroke-linecap="round" opacity="0.35"/>
-    <circle cx="68" cy="34" r="4.5" fill="#ffd6b8" stroke="#3c2d4a" stroke-width="1.8"/>
-  </g>
-  <!-- Left arm -->
-  <path d="M26 53 Q19 59 19 65" fill="none" stroke="#ffd6b8" stroke-width="6.5" stroke-linecap="round"/>
-  <!-- Round cheeky head -->
-  <path d="M18 33 C17 16 28 11 42 12 C57 13 63 23 62 35 C62 47 54 52 40 52 C24 52 17 45 18 33 Z" fill="#ffdfc5" stroke="#3c2d4a" stroke-width="2"/>
-  <!-- Hair cap -->
-  <path d="M18 28 C18 14 29 9 43 10 C56 11 62 19 62 28 C54 20 30 19 18 28 Z" fill="#2c2438"/>
-  <!-- Ear -->
-  <circle cx="17" cy="34" r="4.5" fill="#ffdfc5" stroke="#3c2d4a" stroke-width="1.8"/>
-  <!-- Rosy cheeks -->
-  <ellipse cx="28" cy="39" rx="5.2" ry="3.2" fill="#ff96b8" opacity="0.65"/>
-  <ellipse cx="52" cy="39" rx="5.2" ry="3.2" fill="#ff96b8" opacity="0.65"/>
-  <!-- Expressive thick playful eyebrows -->
-  <path d="M26 24 Q32 20 37 24" fill="none" stroke="#261f30" stroke-width="4" stroke-linecap="round"/>
-  <path d="M44 24 Q49 20 55 24" fill="none" stroke="#261f30" stroke-width="4" stroke-linecap="round"/>
-  <!-- Bright cute eyes -->
-  <circle cx="32" cy="31" r="2.8" fill="#261f30"/>
-  <circle cx="33" cy="30" r="1" fill="#fff"/>
-  <circle cx="49" cy="31" r="2.8" fill="#261f30"/>
-  <circle cx="50" cy="30" r="1" fill="#fff"/>
-  <!-- Cheeky smile -->
-  <path d="M36 42 Q40 47 45 42" fill="none" stroke="#3c2d4a" stroke-width="2.1" stroke-linecap="round"/>
-</svg>
+{% macro chibi_cameo(cls="", label="Shin-chan sticker") %}
+<img class="chibi-svg {{ cls }}" src="https://www.clipartmax.com/png/middle/245-2456893_%E8%A0%9F%E7%AD%86%E5%B0%8F%E6%96%B025%E9%80%B1%E5%B9%B4-2016%E6%98%A5%E6%97%A5%E9%83%A8%E5%8B%95%E6%84%9F%E9%81%8B%E5%8B%95%E6%9C%83-crayon-shin-chan.png" alt="{{ label }}" loading="lazy" decoding="async">
 {% endmacro %}
+
 
 <!DOCTYPE html>
 <html lang="en">
@@ -99,22 +62,6 @@
   <div class="secret-badge" data-secret-badge hidden>Secrets: 0 / 5 &#10084;</div>
 
 
-  <!-- Shinchan-style playful story narrator -->
-  <aside class="shinchan-narrator shinchan-side-stage" data-shinchan-narrator aria-label="Large 3D Shinchan story companion">
-    <div class="shinchan-avatar shinchan-avatar-3d" data-shinchan-avatar>
-      <img class="shinchan-character-image" src="https://media.sketchfab.com/models/4017fc4184ef4c2782a0231113258a17/thumbnails/b7c30253b7cb403780fe728813fba5de/5452a9f2932d455084f4b996b42b3e6a.jpeg" alt="Shin-chan character in red shirt and yellow shorts" loading="eager" decoding="async">
-      <span class="shinchan-shadow" aria-hidden="true"></span>
-    </div>
-    <div class="shinchan-talk">
-      <div class="shinchan-talk-top"><strong>SHINCHAN</strong><span>Mana story buddy · 3D</span></div>
-      <p data-shinchan-line aria-live="polite">Hiiii Samyuktha! Nenu Shinchan. Ee cute story ni nene cheptha!</p>
-      <div class="shinchan-actions">
-        <button type="button" data-shinchan-repeat>Malli cheppu!</button>
-      </div>
-      <small class="shinchan-credit">3D model: Naashit Ahmad · CC BY · <a href="https://sketchfab.com/3d-models/shin-chan-4017fc4184ef4c2782a0231113258a17" target="_blank" rel="noopener noreferrer">Model credit</a></small>
-    </div>
-  </aside>
-
   <button class="media-side-hit is-prev" type="button" data-edge-nav="-1" aria-label="Previous photo or video"></button>
   <button class="media-side-hit is-next" type="button" data-edge-nav="1" aria-label="Next photo or video"></button>
 
@@ -140,7 +87,6 @@
       <!-- Tiny Cute Playful Cameo Waving from Bottom-Right -->
       <button type="button" class="cameo-corner" data-cameo-btn="Hehe! Ee website lo 5 hidden secrets unnayi... click chesi kanipettu!" aria-label="Playful surprise cameo">
         {{ chibi_cameo("corner-chibi", "Cute waving cameo") }}
-        <span class="cameo-hi">Hi!</span>
       </button>
 
       <div class="home-inner">
@@ -197,7 +143,6 @@
       <!-- Subtle Peeking Cameo on special slides (triggered by JS) -->
       <div class="peek-cameo" data-you-peek hidden aria-hidden="true">
         {{ chibi_cameo("peek-chibi", "Peeking playful cameo") }}
-        <span class="peek-bubble">Abbaa! Cute smile 100/100!</span>
       </div>
 
       <div class="section-shell">
@@ -604,7 +549,6 @@
       </div>
       <div class="surprise-cameo">
         {{ chibi_cameo("final-chibi", "Happy waving cameo") }}
-        <span class="peek-bubble">49 + 50 = Forever Happy!</span>
       </div>
     </div>
     <script type="application/json" data-surprise-photos>{{ surprise_photos | tojson }}</script>
