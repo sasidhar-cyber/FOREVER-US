@@ -1,50 +1,63 @@
-# 49 & 50 — MANA KATHA ❤️ (C Sasidhar & Samyuktha)
+# 49 & 50 — Mana Katha ❤️
 
-A private, multi-page cinematic romantic website written in **natural Roman Telugu** (Telugu in English letters), built exclusively for **Samyuktha (Roll No. 49)** and **C Sasidhar (Roll No. 50)**.
+A private, blue-and-pink romantic surprise website for Samyuktha (Roll No. 49) and C Sasidhar (Roll No. 50). The experience is built as **eight main full-screen chapters**:
 
-## Run Locally (Strictly `127.0.0.1`)
+**HOME → YOU → ME → OUR STORY → MEMORIES → VIDEOS → LETTER → FOREVER**
+
+Mamandur is a dedicated full-screen memory reveal opened from the Memories chapter; it is not a ninth main chapter.
+
+## Run locally
+
+From the project root:
 
 ```bash
 python3 scripts/build.py
 python3 scripts/serve.py --port 8000
 ```
-Open `http://127.0.0.1:8000/`. Every route loads independently and survives browser refresh:
-- `/` — Welcome (3D glass heart & cinematic opening)
-- `/beginning` — First Message (`November 27, 2025`)
-- `/49-50` — Signature 3D Roll Numbers (`49` & `50`)
-- `/friendship` — Friendship
-- `/love-story` — Our Love Story (`February` — no invented exact date)
-- `/april-15` — April 15 Birthday (interactive candles, surprise modal & portraits)
-- `/memories` — Our Memories (real EXIF-stripped photos, film-strip & lightbox)
-- `/beautiful-days` — Special Outings, Park Day & optimized highlight videos
-- `/letter` — Secret Love Letter (3D wax-sealed envelope)
-- `/future` — Our Future (`Mana Parichayam Ki` counter, starry night & promises)
 
-## Edit Everything From One File
+Open **http://127.0.0.1:8000/**.
 
-Edit **[content/mana-katha-config.json](content/mana-katha-config.json)** to customize names, roll numbers, dates, chapter copy, love letter, promises, and music settings. Run `python3 scripts/build.py` to rebuild.
+Do not use `python3 -m http.server` as the main launch command. The builder renders the actual website from `site/src/templates/unified.html`; the local server handles the clean chapter routes and private media paths.
 
-## Real Media Organization & Privacy
+## Personal details already configured
 
-- **Originals preserved untouched** at `~/Pictures/me and my everything/` (never modified, moved, or committed).
-- **Web-optimized derivatives (EXIF/GPS stripped)** live inside `media-optimized/` (`chmod 700`, gitignored, served read-only at `/media/`):
-  - `media-optimized/images/` — 23 curated WebP photos
-  - `media-optimized/videos/` — 3 optimized H.264 MP4 highlight clips
-  - `media-optimized/posters/` — WebP poster frames
-  - `media-optimized/audio/` — drop an optional authorized MP3/M4A track here and set `music.src` in `content/mana-katha-config.json`
-- **Mapping manifest:** `content/media-manifest.json` (gitignored for privacy)
+- First message: **November 27, 2025** (shown separately as the start of the acquaintance).
+- Love journey counter: **February 1, 2026 at 00:00:00 IST**.
+- Birthday and first outing together: **April 15**.
+- Roll-number line: **49 was her number. 50 was mine. Together, we became one beautiful story.**
 
-## Optional Real Server-Side Password Protection
+## Edit the story
 
-No password is ever hardcoded in frontend JavaScript. To lock **both all 10 routes and all `/media/*` assets** behind real `scrypt` + HMAC-signed `HttpOnly; SameSite=Strict` session auth:
+Edit `content/mana-katha-config.json` for the names, dates, chapter copy, memories, letter, promises, and optional music settings. Run the build command again after edits.
+
+## Photos and videos — important
+
+Personal photos and videos are deliberately excluded from GitHub by `.gitignore`. The repository currently contains the website code and story configuration, **not the private media files**. The local build reads the private media manifest and optimized media from the local project folders. Keep the originals untouched and do not make the repository public with personal media accidentally included.
+
+Expected local private paths:
+- `content/sam-manifest.json` (ignored)
+- `media-optimized/` (ignored; optimized images/videos)
+- `private/` (ignored)
+
+If the media folders are missing on a new machine, the website will show empty media states until the real files and manifest are restored. No photos or videos are fabricated.
+
+## Privacy
+
+The local server binds to `127.0.0.1` only. It adds noindex/noarchive headers and can optionally protect all pages and media with server-side password authentication.
+
+Generate a password hash:
 
 ```bash
 python3 scripts/serve.py --hash-password
-# Export the printed hash and start:
-MANA_KATHA_PASSWORD_HASH="scrypt:..." python3 scripts/serve.py --port 8000
 ```
 
-## Run Full Privacy & QA Audit
+Then start with the printed hash:
+
+```bash
+MANA_KATHA_PASSWORD_HASH='scrypt:...' python3 scripts/serve.py --port 8000
+```
+
+## Audit
 
 ```bash
 python3 scripts/audit.py
