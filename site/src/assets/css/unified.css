@@ -1229,3 +1229,301 @@ body.chapter-mode #chapter-stage { position: relative; width: 100%; height: 100s
 /* Restore full-width media navigation after removing the large side companion. */
 .media-side-hit.is-next { right:0 !important; }
 @media(max-width:900px) { .media-side-hit.is-next { right:0 !important; } }
+
+
+/* ==========================================================================
+   COMPLETE A–Z VISUAL REDESIGN — 49 & 50
+   Clear typography · balanced full-screen layouts · no dead half-screen space
+   Photos/videos retain their original aspect ratio and media controls.
+   ========================================================================== */
+:root {
+  --page-gutter:clamp(18px,4vw,64px);
+  --card-border:1px solid rgba(255,255,255,.92);
+}
+html,body {
+  font-family:var(--font-sans)!important;
+  color:var(--ink-primary);
+  font-synthesis:none;
+  text-rendering:optimizeLegibility;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+body {
+  background:#f3f8ff;
+  letter-spacing:0;
+}
+button,input,textarea,select {font:inherit;}
+h1,h2,h3,h4,p,small,button,a,li,span {font-family:inherit;}
+.section-title,.home-names,.hero-num,.tl-title,.mem-ticket strong,.counter-eyebrow,
+.teaser-text,.footer-love,.veil-title {
+  font-family:var(--font-display)!important;
+  letter-spacing:-.035em;
+}
+.section-title {
+  font-size:clamp(2.1rem,3.7vw,3.65rem)!important;
+  line-height:1.04!important;
+  font-weight:800!important;
+  margin:0 0 .65rem!important;
+}
+.section-eyebrow,.eyebrow {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:.45rem;
+  padding:.42rem .85rem;
+  border:1px solid rgba(255,255,255,.95);
+  border-radius:999px;
+  background:rgba(255,255,255,.72);
+  color:#6a6297;
+  font-size:.69rem!important;
+  line-height:1.2;
+  font-weight:800;
+  letter-spacing:.13em!important;
+  text-transform:uppercase;
+  box-shadow:0 5px 18px rgba(83,105,158,.07);
+}
+.section-head {
+  width:min(100%,820px);
+  max-width:820px;
+  margin:0 auto clamp(22px,3vh,36px)!important;
+  text-align:center;
+}
+.section-subtitle {
+  max-width:62ch;
+  margin:.4rem auto 0!important;
+  color:#52617e!important;
+  font-size:clamp(.95rem,1.1vw,1.08rem)!important;
+  line-height:1.7!important;
+}
+.section-shell {
+  width:min(100%,1240px)!important;
+  max-width:1240px!important;
+  margin-inline:auto!important;
+  padding:clamp(16px,2.6vw,36px) var(--page-gutter) 100px!important;
+}
+.section-me,.section-story,.section-memories,.section-mamandur,
+.section-letter,.section-forever {
+  background-attachment:fixed;
+}
+.section-me {background:radial-gradient(ellipse at 12% 18%,rgba(155,213,255,.52),transparent 38%),radial-gradient(ellipse at 88% 82%,rgba(255,190,218,.52),transparent 38%),linear-gradient(135deg,#f7fbff,#f8f3ff 52%,#fff5f8)!important;}
+.section-story {background:radial-gradient(ellipse at 5% 10%,rgba(158,213,255,.48),transparent 36%),radial-gradient(ellipse at 95% 88%,rgba(255,186,214,.5),transparent 38%),linear-gradient(145deg,#f5faff,#f8f4ff 55%,#fff5f8)!important;}
+.section-memories {background:radial-gradient(ellipse at 10% 12%,rgba(160,220,255,.5),transparent 35%),radial-gradient(ellipse at 90% 85%,rgba(255,192,219,.5),transparent 38%),linear-gradient(145deg,#f4faff,#f8f4ff 54%,#fff5f8)!important;}
+.section-letter {background:radial-gradient(ellipse at 15% 15%,rgba(164,218,255,.5),transparent 38%),radial-gradient(ellipse at 85% 85%,rgba(255,183,214,.48),transparent 38%),linear-gradient(145deg,#f5faff,#fff3f8)!important;}
+.section-forever {background:radial-gradient(ellipse at 12% 12%,rgba(157,211,255,.56),transparent 40%),radial-gradient(ellipse at 88% 88%,rgba(255,180,214,.58),transparent 42%),linear-gradient(145deg,#edf7ff,#f5efff 52%,#fff0f6)!important;}
+.section-mamandur {background:linear-gradient(135deg,#e9f8ff,#effaf7 48%,#fff0f6)!important;}
+/* Home — one confident, balanced hero composition. */
+.section-home.is-active-chapter {
+  background:radial-gradient(ellipse at 18% 18%,rgba(130,200,255,.48),transparent 34%),radial-gradient(ellipse at 82% 82%,rgba(255,147,190,.4),transparent 36%),linear-gradient(135deg,#f2f9ff 0%,#f5f0ff 52%,#fff1f7 100%)!important;
+}
+.home-inner {
+  width:min(92vw,1050px)!important;
+  max-width:1050px!important;
+  gap:clamp(12px,2vh,22px)!important;
+  padding:clamp(16px,3vh,34px) 0 90px!important;
+}
+.home-inner>.eyebrow {font-size:.75rem!important;}
+.hero-3d-stage {
+  width:min(100%,650px)!important;
+  height:clamp(170px,25vh,270px)!important;
+  gap:clamp(1.4rem,5vw,4rem)!important;
+}
+.hero-num {font-size:clamp(4.2rem,9vw,7.2rem)!important;font-weight:850!important;}
+.glass-heart-wrap {transform:scale(1.12);}
+.home-names {
+  font-size:clamp(2.8rem,6vw,5.1rem)!important;
+  line-height:1.02!important;
+  font-weight:850!important;
+  letter-spacing:-.055em!important;
+  text-align:center;
+}
+.home-pair {
+  font-size:clamp(1rem,1.5vw,1.25rem)!important;
+  color:#465875!important;
+  font-weight:650!important;
+}
+.home-sub {
+  max-width:42ch;
+  text-align:center;
+  font-family:var(--font-sans)!important;
+  font-style:normal!important;
+  font-size:clamp(1rem,1.35vw,1.22rem)!important;
+  line-height:1.65;
+  color:#6a568e!important;
+}
+.home-actions {gap:12px!important;margin-top:6px;}
+.btn {
+  min-height:48px!important;
+  padding:.78rem 1.45rem!important;
+  border-radius:999px!important;
+  font-family:var(--font-sans)!important;
+  font-size:.76rem!important;
+  font-weight:800!important;
+  letter-spacing:.07em!important;
+}
+.btn-primary {box-shadow:0 12px 28px rgba(104,137,211,.22)!important;}
+.btn-soft {background:rgba(255,255,255,.86)!important;}
+/* ME — the tribute is a deliberate centrepiece, not a small card in a blank page. */
+.me-tribute-card {
+  width:min(100%,900px)!important;
+  margin:clamp(16px,4vh,42px) auto!important;
+  padding:clamp(28px,5vw,62px)!important;
+  border:1px solid rgba(255,255,255,.96)!important;
+  border-radius:30px!important;
+  background:linear-gradient(135deg,rgba(255,255,255,.93),rgba(240,247,255,.9) 52%,rgba(255,239,247,.92))!important;
+  box-shadow:0 28px 80px rgba(76,100,155,.15)!important;
+  text-align:center;
+}
+.me-roll {font-size:clamp(3.6rem,8vw,6rem)!important;font-weight:850!important;letter-spacing:-.07em!important;}
+.me-name {font-size:clamp(1.5rem,3vw,2.25rem)!important;font-weight:800!important;}
+.me-title {font-size:clamp(1.45rem,2.5vw,2rem)!important;line-height:1.2!important;}
+.me-body {max-width:62ch;margin:16px auto!important;font-size:clamp(1rem,1.25vw,1.12rem)!important;line-height:1.85!important;color:#4d5a76!important;}
+.me-note {margin:20px auto 0!important;padding:14px 20px!important;border-radius:18px!important;background:linear-gradient(110deg,#e8f4ff,#fff0f6)!important;font-weight:750!important;}
+/* Our story — two balanced columns, readable cards and a prominent counter. */
+.story-scroll-shell {width:100%;padding-bottom:110px!important;}
+.love-counter-card {
+  width:min(100%,920px)!important;max-width:920px!important;
+  margin:0 auto 16px!important;padding:clamp(20px,3vw,34px)!important;
+  border:1px solid #fff!important;border-radius:26px!important;
+  background:rgba(255,255,255,.88)!important;
+  box-shadow:0 18px 52px rgba(78,105,160,.12)!important;
+}
+.counter-eyebrow {font-size:clamp(1.2rem,2vw,1.65rem)!important;letter-spacing:-.02em!important;}
+.counter-grid {gap:clamp(8px,1.5vw,16px)!important;}
+.counter-unit {padding:clamp(12px,2vw,20px) 8px!important;border-radius:18px!important;background:linear-gradient(145deg,#edf7ff,#fff0f6)!important;border:1px solid #fff!important;}
+.counter-unit strong {font-family:var(--font-sans)!important;font-size:clamp(1.8rem,4vw,3rem)!important;font-weight:850!important;letter-spacing:-.06em;}
+.counter-unit span {font-size:.68rem!important;letter-spacing:.12em!important;}
+.first-msg-banner {width:min(100%,920px)!important;max-width:920px!important;margin:0 auto 26px!important;padding:16px 22px!important;border:1px solid #fff!important;border-radius:18px!important;background:rgba(255,255,255,.78)!important;box-shadow:var(--shadow-card)!important;}
+.story-timeline {
+  width:min(100%,1120px)!important;max-width:1120px!important;
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:16px!important;margin:0 auto!important;
+}
+.story-timeline::before {display:none!important;}
+.tl-item {padding:0!important;opacity:1!important;transform:none!important;}
+.tl-card {
+  position:relative;min-height:170px;height:100%;
+  padding:22px 22px 22px 58px!important;
+  align-items:flex-start!important;
+  border:1px solid rgba(255,255,255,.98)!important;
+  border-radius:22px!important;
+  background:rgba(255,255,255,.86)!important;
+  box-shadow:0 12px 32px rgba(68,93,145,.09)!important;
+  transition:transform .22s ease,box-shadow .22s ease;
+}
+.tl-card:hover {transform:translateY(-3px);box-shadow:0 18px 40px rgba(68,93,145,.14)!important;}
+.tl-node {left:14px!important;top:20px!important;width:30px!important;height:30px!important;font-size:.8rem!important;}
+.tl-date {font-size:.68rem!important;letter-spacing:.1em!important;color:#6c70a3!important;}
+.tl-title {font-family:var(--font-sans)!important;font-size:1.08rem!important;font-weight:800!important;letter-spacing:-.025em!important;line-height:1.3!important;}
+.tl-text {font-size:.9rem!important;line-height:1.65!important;color:#53617c!important;}
+.tl-thumb {width:72px!important;height:72px!important;border-radius:15px!important;}
+/* Memories hub — use the available width instead of a narrow little ticket strip. */
+.mem-hub {width:100%;}
+.mem-ticket-grid {
+  width:min(100%,1120px)!important;max-width:1120px!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:18px!important;margin:26px auto 0!important;
+}
+.mem-ticket {
+  min-height:178px;justify-content:center!important;
+  padding:clamp(20px,2.5vw,30px)!important;
+  border:1px solid rgba(255,255,255,.98)!important;
+  border-radius:24px!important;
+  background:rgba(255,255,255,.84)!important;
+  box-shadow:0 14px 34px rgba(69,94,146,.10)!important;
+}
+.mem-ticket strong {font-family:var(--font-sans)!important;font-size:clamp(1.15rem,1.7vw,1.48rem)!important;font-weight:800!important;line-height:1.3!important;letter-spacing:-.035em!important;}
+.mem-ticket small {font-size:.86rem!important;line-height:1.5!important;color:#64708b!important;}
+.ticket-tag {font-size:.66rem!important;letter-spacing:.12em!important;}
+/* Video chapter filters remain easy to reach and visually quiet. */
+.video-filter-pills {display:flex;flex-wrap:wrap;justify-content:center;gap:9px!important;margin:10px auto 14px!important;}
+.vfilter,.chapter-tab {padding:9px 16px!important;border-radius:999px!important;background:rgba(255,255,255,.84)!important;border:1px solid rgba(255,255,255,.96)!important;font-size:.75rem!important;font-weight:750!important;letter-spacing:.02em!important;}
+.vfilter.is-active,.chapter-tab.is-active {background:var(--grad-btn)!important;color:#fff!important;}
+/* Letter — more breathing room around a larger, clearer envelope. */
+.letter-shell {width:min(100%,1100px)!important;}
+.envelope-stage {margin-top:clamp(24px,4vh,42px)!important;}
+.envelope-3d {width:min(86vw,650px)!important;min-height:clamp(340px,48vh,500px)!important;}
+.letter-paper {padding:clamp(24px,4vw,48px)!important;}
+.letter-header {font-family:var(--font-sans)!important;font-weight:800!important;letter-spacing:.04em!important;}
+.letter-para {font-family:var(--font-letter)!important;font-size:clamp(1rem,1.35vw,1.18rem)!important;line-height:1.85!important;color:#34415e!important;}
+.letter-sign {font-family:var(--font-letter)!important;font-size:1.12rem!important;}
+.env-hint {font-size:.9rem!important;font-weight:650!important;color:#65718b!important;}
+/* Forever — a full, celebratory final chapter with a real two-column promise grid. */
+.forever-shell {width:min(100%,1120px)!important;max-width:1120px!important;gap:clamp(18px,3vh,30px)!important;padding-top:clamp(22px,5vh,55px)!important;}
+.forever-shell .section-title {max-width:22ch!important;font-size:clamp(2.5rem,5vw,4.6rem)!important;}
+.promise-list {
+  width:min(100%,940px)!important;max-width:940px!important;
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:12px!important;
+}
+.promise-list li {min-height:66px;padding:17px 20px!important;border-radius:18px!important;background:rgba(255,255,255,.86)!important;border:1px solid #fff!important;font-size:.95rem!important;line-height:1.5!important;opacity:1!important;transform:none!important;}
+.surprise-teaser-card {max-width:740px!important;padding:clamp(26px,4vw,44px)!important;border:1px solid #fff!important;border-radius:28px!important;background:rgba(255,255,255,.88)!important;box-shadow:0 22px 62px rgba(75,100,155,.13)!important;}
+.teaser-text {font-family:var(--font-sans)!important;font-size:clamp(1.2rem,2vw,1.65rem)!important;line-height:1.55!important;letter-spacing:-.025em!important;}
+/* Floating controls — smaller, consistent and never competing with the story. */
+.edge-nav {gap:.38rem!important;padding:.48rem .34rem!important;background:rgba(255,255,255,.66)!important;border:1px solid rgba(255,255,255,.9)!important;box-shadow:0 8px 24px rgba(72,94,145,.12)!important;}
+.edge-dot {width:18px!important;height:18px!important;}
+.edge-pip {width:7px!important;height:7px!important;}
+.edge-dot.is-active .edge-pip {height:18px!important;}
+.chapter-dock {padding:.38rem .5rem!important;background:rgba(255,255,255,.92)!important;border:1px solid #fff!important;box-shadow:0 12px 32px rgba(66,91,145,.14)!important;}
+.dock-btn {font-size:.69rem!important;letter-spacing:.04em!important;}
+.dock-pill {font-size:.67rem!important;letter-spacing:.05em!important;}
+.music-player {background:rgba(255,255,255,.94)!important;border:1px solid #fff!important;box-shadow:0 10px 28px rgba(66,91,145,.13)!important;}
+/* Photo/video scenes remain edge-to-edge and preserve contain/original orientation. */
+.section-you .section-head,.section-videos .section-head,.section-mamandur .section-head {
+  position:fixed!important;top:clamp(12px,2vh,24px)!important;left:50%!important;
+  transform:translateX(-50%)!important;width:min(88vw,760px)!important;
+  margin:0!important;padding:12px 20px!important;border-radius:20px!important;
+  background:rgba(22,29,48,.42)!important;border:1px solid rgba(255,255,255,.24)!important;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  color:#fff!important;text-shadow:0 2px 14px rgba(0,0,0,.42)!important;
+}
+.section-you .section-eyebrow,.section-videos .section-eyebrow,.section-mamandur .section-eyebrow {
+  background:rgba(255,255,255,.14)!important;color:#fff!important;border-color:rgba(255,255,255,.35)!important;
+}
+.section-you .section-title,.section-videos .section-title,.section-mamandur .section-title {
+  color:#fff!important;-webkit-text-fill-color:#fff!important;font-size:clamp(1.25rem,2.5vw,2rem)!important;margin:4px 0!important;
+}
+.section-you .section-subtitle,.section-videos .section-subtitle,.section-mamandur .section-subtitle {color:rgba(255,255,255,.9)!important;font-size:.82rem!important;}
+/* Keep Shin-chan as small sticker cameos only; remove obsolete statue layout residue. */
+.shinchan-narrator,.shinchan-side-stage,.shinchan-avatar-3d,.shinchan-talk,.shinchan-credit {display:none!important;}
+.chibi-svg {width:100%;height:auto;max-width:72px;filter:drop-shadow(0 5px 10px rgba(48,63,100,.18));}
+.corner-chibi,.peek-chibi,.final-chibi,.veil-chibi {width:clamp(44px,5vw,66px)!important;max-width:66px!important;}
+/* Responsive layout — deliberately reflows instead of shrinking into empty columns. */
+@media(max-width:900px) {
+  .section-shell {padding:22px 22px 104px!important;}
+  .story-timeline {grid-template-columns:1fr!important;max-width:720px!important;}
+  .mem-ticket-grid {grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;}
+  .tl-card {min-height:0!important;}
+  .section-you .section-head,.section-videos .section-head,.section-mamandur .section-head {width:calc(100vw - 24px)!important;padding:9px 12px!important;}
+}
+@media(max-width:600px) {
+  .section-title {font-size:clamp(1.9rem,8vw,2.65rem)!important;}
+  .section-shell {padding:18px 16px 110px!important;}
+  .home-inner {width:calc(100vw - 28px)!important;padding:18px 0 100px!important;}
+  .hero-3d-stage {height:clamp(145px,23vh,190px)!important;}
+  .hero-num {font-size:clamp(3.6rem,17vw,5rem)!important;}
+  .glass-heart-wrap {transform:scale(.86);}
+  .home-names {font-size:clamp(2.3rem,10vw,3.5rem)!important;}
+  .home-pair {font-size:.93rem!important;text-align:center;}
+  .home-sub {font-size:1rem!important;max-width:34ch;}
+  .me-tribute-card {padding:26px 20px!important;border-radius:22px!important;}
+  .counter-grid {grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+  .first-msg-banner {align-items:flex-start!important;padding:14px!important;}
+  .tl-card {padding:18px 16px 18px 54px!important;border-radius:18px!important;}
+  .tl-node {left:12px!important;top:18px!important;}
+  .tl-title {font-size:1rem!important;}
+  .tl-text {font-size:.86rem!important;}
+  .mem-ticket-grid {grid-template-columns:1fr!important;max-width:460px!important;}
+  .mem-ticket {min-height:128px!important;padding:20px!important;}
+  .promise-list {grid-template-columns:1fr!important;}
+  .envelope-3d {width:min(92vw,520px)!important;min-height:330px!important;}
+  .letter-para {font-size:1rem!important;}
+  .chapter-dock {max-width:calc(100vw - 104px)!important;}
+  .dock-pill {display:none!important;}
+  .music-player {left:10px!important;bottom:10px!important;}
+  .section-you .section-head,.section-videos .section-head,.section-mamandur .section-head {top:8px!important;width:calc(100vw - 16px)!important;}
+  .section-you .section-title,.section-videos .section-title,.section-mamandur .section-title {font-size:1.12rem!important;}
+  .section-you .section-subtitle,.section-videos .section-subtitle,.section-mamandur .section-subtitle {font-size:.72rem!important;line-height:1.35!important;}
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;}
+}
