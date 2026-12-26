@@ -428,26 +428,21 @@ const SHINCHAN_MOODS = {
   "memories": "excited", "mamandur": "laugh", "videos": "excited",
   "letter": "soft", "forever": "emotional"
 };
-let shinchanVoiceOn = false;
 let shinchanCurrentLine = SHINCHAN_LINES.home;
 let shinchanTypingToken = 0;
-
-function speakShinchanLine() {
-  if (!shinchanVoiceOn || !("speechSynthesis" in window)) return;
-  window.speechSynthesis.cancel();
-  const utterance = new SpeechSynthesisUtterance(shinchanCurrentLine);
-  utterance.lang = "en-IN";
-  utterance.rate = 0.92;
-  utterance.pitch = 1.28;
-  const voices = window.speechSynthesis.getVoices();
-  utterance.voice = voices.find((v) => /en-IN/i.test(v.lang)) || voices.find((v) => /English/i.test(v.name)) || null;
-  window.speechSynthesis.speak(utterance);
-}
 
 function updateShinchanNarrator(chapter) {
   const line = document.querySelector("[data-shinchan-line]");
   const avatar = document.querySelector("[data-shinchan-avatar]");
+  const stage = document.querySelector("[data-shinchan-narrator]");
   if (!line) return;
+  if (stage) {
+    stage.dataset.scene = chapter;
+    stage.classList.remove("is-entering");
+    void stage.offsetWidth;
+    stage.classList.add("is-entering");
+    window.setTimeout(() => stage.classList.remove("is-entering"), 1050);
+  }
   shinchanCurrentLine = SHINCHAN_LINES[chapter] || SHINCHAN_LINES.home;
   line.textContent = "";
   line.classList.remove("is-speaking");
@@ -467,7 +462,6 @@ function updateShinchanNarrator(chapter) {
       window.setTimeout(type, 22);
     } else {
       line.classList.add("is-speaking");
-      speakShinchanLine();
     }
   };
   type();
@@ -475,19 +469,8 @@ function updateShinchanNarrator(chapter) {
 
 function initShinchanNarrator() {
   const repeat = document.querySelector("[data-shinchan-repeat]");
-  const voice = document.querySelector("[data-shinchan-voice]");
-  repeat?.addEventListener("click", () => {
-    updateShinchanNarrator(currentChapter);
-  });
-  voice?.addEventListener("click", () => {
-    shinchanVoiceOn = !shinchanVoiceOn;
-    voice.textContent = shinchanVoiceOn ? "Voice On" : "Voice Off";
-    voice.setAttribute("aria-pressed", String(shinchanVoiceOn));
-    if (shinchanVoiceOn) speakShinchanLine();
-    else if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-  });
+  repeat?.addEventListener("click", () => updateShinchanNarrator(currentChapter));
 }
-
 function goToChapter(id, { push = true, animate = true, subMem = null } = {}) {
   const isMamandurMemory = id === "mamandur";
   const idx = Math.max(0, CHAPTERS.findIndex((c) => c.id === (isMamandurMemory ? "memories" : id)));
