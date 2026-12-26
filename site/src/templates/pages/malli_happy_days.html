@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% from "partials/movie_theatre.html" import movie_theatre %}
+
+{% block content %}
+{{ movie_theatre(
+  "movie-dec10",
+  "bike",
+  "Chapter 10 · After Difficult Days",
+  "Malli Start Aina Mana Happy Days",
+  "Konni rojulu kashtanga gadichayi... kani malli kalisi navvukunna moments kuda unnayi. Dec 10 — Jungle Book, Zoo Park road bike ride, roller coaster & chocolates.",
+  "Begin Dec 10 Ride →",
+  sam.dec10,
+  extra_action_html='<button class="btn btn-outline" type="button" aria-pressed="false" data-engine-btn style="margin-top:0.5rem;">Subtle Engine Sound On/Off</button>'
+) }}
+{% endblock %}

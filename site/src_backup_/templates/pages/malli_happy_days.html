@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% from "partials/cinema_stage.html" import cinema_stage %}
+
+{% block content %}
+<section class="page-shell world-bike" style="padding-bottom:0;" aria-labelledby="bike-title">
+  <div class="headlight-beams" aria-hidden="true">
+    <span class="beam beam--left"></span>
+    <span class="beam beam--right"></span>
+    <span class="light-trail light-trail--1"></span>
+    <span class="light-trail light-trail--2"></span>
+  </div>
+
+  <div class="container" style="position:relative; z-index:2; text-align:center;">
+    <div class="section-head" style="margin-bottom:1.25rem;">
+      <span class="page-num-pill">{{ cfg.malli_happy_days.eyebrow }}</span>
+      <h1 id="bike-title" class="text-rose-grad" style="font-size:var(--text-2xl);">{{ cfg.malli_happy_days.title }}</h1>
+      <p style="font-family:var(--font-display); font-style:italic; font-size:clamp(1.2rem,2.6vw,1.65rem); color:var(--champagne); max-width:40ch;">
+        &ldquo;{{ cfg.malli_happy_days.intro }}&rdquo;
+      </p>
+      <p style="font-size:0.78rem; color:var(--ink-muted); letter-spacing:0.12em;">{{ cfg.malli_happy_days.date_note }}</p>
+    </div>
+
+    <div style="margin-bottom:1rem;">
+      <button class="btn btn-outline" type="button" aria-pressed="false" data-engine-btn>{{ cfg.malli_happy_days.engine_btn }}</button>
+    </div>
+
+    {{ cinema_stage("stage-dec10", sam.dec10, "Dec 10 Malli Start Aina Mana Happy Days viewer") }}
+  </div>
+</section>
+{% endblock %}

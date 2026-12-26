@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-shell world-park" aria-labelledby="days-title">
+  <div class="sun-rays" aria-hidden="true"></div>
+  <div class="bokeh-layer" aria-hidden="true"><span class="bokeh-orb bokeh-orb--1" style="background:rgba(255,224,148,0.28);"></span><span class="bokeh-orb bokeh-orb--2" style="background:rgba(72,128,92,0.24);"></span></div>
+  <div class="container">
+    <div class="section-head">
+      <span class="page-num-pill">{{ cfg.beautiful_days.eyebrow }}</span>
+      <h1 id="days-title" class="text-rose-grad" style="font-size:var(--text-2xl);">{{ cfg.beautiful_days.title }}</h1>
+      <p class="section-sub">{{ cfg.beautiful_days.subtitle }}</p>
+    </div>
+
+    <div class="highlight-cards">
+      {% for h in cfg.beautiful_days.highlights %}
+      <article class="highlight-card" data-reveal>
+        <h3>{{ h.tag }}</h3>
+        <p>{{ h.text }}</p>
+      </article>
+      {% endfor %}
+    </div>
+
+    <article class="park-feature" data-reveal>
+      <div style="display:flex; flex-direction:column; gap:1rem;">
+        <span class="eyebrow">Golden Hour Memory</span>
+        <h2 style="font-size:var(--text-xl); color:var(--champagne);">{{ cfg.beautiful_days.park_title }}</h2>
+        <p style="font-size:1.05rem; line-height:1.85; color:var(--ink-primary);">{{ cfg.beautiful_days.park_story }}</p>
+        <div style="display:flex; flex-wrap:wrap; gap:0.75rem; margin-top:0.5rem;">
+          <a class="btn btn-glow" href="/mamandur" data-transition-link>Oct 26 Mamandur &rarr;</a>
+          <a class="btn btn-outline" href="/memories" data-transition-link>Other Memories &rarr;</a>
+          <a class="btn btn-outline" href="/malli-happy-days" data-transition-link>Dec 10 Happy Days &rarr;</a>
+        </div>
+        <button class="secret-spark" style="position:relative;" type="button" data-secret-spark="park" data-secret-text="{{ cfg.secrets.park }}" aria-label="Hidden park memory">&#10022;</button>
+      </div>
+      <div class="park-media">
+        {% if sam.oct26 and sam.oct26 | length > 20 %}
+        <video controls preload="metadata" playsinline muted poster="{{ sam.oct26[20].poster }}" style="width:100%; border-radius:1rem; border:1px solid rgba(243,214,152,0.28);">
+          <source src="{{ sam.oct26[20].src }}" type="video/mp4">
+        </video>
+        {% endif %}
+      </div>
+    </article>
+  </div>
+</section>
+{% endblock %}

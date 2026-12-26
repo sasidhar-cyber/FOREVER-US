@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% from "partials/cinema_stage.html" import cinema_stage %}
+
+{% block content %}
+<section class="page-shell world-special" style="padding-bottom:0;" aria-labelledby="special-title">
+  <div class="bokeh-layer" aria-hidden="true">
+    <span class="bokeh-orb bokeh-orb--1" style="background:rgba(200,51,77,0.34);"></span>
+    <span class="bokeh-orb bokeh-orb--2" style="background:rgba(243,200,148,0.2);"></span>
+  </div>
+
+  <div class="memory-story-head">
+    <span class="page-num-pill">Chapter 11 &middot; Private &amp; Special</span>
+    <h1 id="special-title" class="text-rose-grad" style="font-size:var(--text-2xl);">Our Special Moments</h1>
+    <p class="section-sub">Ordinary outings ki separate ga — mana kiss-related photos &amp; close sweet videos, private velvet cinema lo.</p>
+  </div>
+
+  {{ cinema_stage("stage-special", sam.special, "Special and kiss moments full-screen cinema viewer") }}
+</section>
+{% endblock %}

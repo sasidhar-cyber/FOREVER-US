@@ -1,0 +1,86 @@
+/* ==========================================================================
+   49 & 50 — Design Tokens
+   Deep burgundy · Midnight black · Romantic pink · Rose gold · Soft champagne · Red glow
+   ========================================================================== */
+
+:root {
+  /* Core Surfaces */
+  --bg-midnight: #070508;
+  --bg-midnight-soft: #0e0a11;
+  --bg-velvet: #140d17;
+  --bg-burgundy-deep: #1f0710;
+  --bg-burgundy: #300b18;
+  --bg-burgundy-rich: #441022;
+
+  /* Romantic Accents */
+  --pink-soft: #f5cbd6;
+  --pink-romantic: #e89db3;
+  --rose-gold-light: #f2cfbe;
+  --rose-gold: #d9a493;
+  --rose-gold-deep: #b87b6d;
+  --champagne: #f3e6d3;
+  --champagne-muted: #d8c2a6;
+  --red-glow: #c8334d;
+  --red-glow-soft: rgba(200, 51, 77, 0.34);
+
+  /* Ink */
+  --ink-primary: #faf3ea;
+  --ink-secondary: #e2d4c7;
+  --ink-muted: #bba79b;
+  --ink-subtle: #968178;
+
+  /* Hairlines & Glass */
+  --line-subtle: rgba(217, 164, 147, 0.16);
+  --line-rose: rgba(217, 164, 147, 0.36);
+  --line-pink: rgba(245, 203, 214, 0.32);
+  --glass-bg: rgba(20, 12, 22, 0.72);
+  --glass-card: rgba(255, 236, 230, 0.042);
+  --glass-card-strong: rgba(34, 11, 20, 0.72);
+
+  /* Gradients */
+  --grad-rose-champagne: linear-gradient(125deg, #f3e6d3 8%, #f5cbd6 42%, #d9a493 74%, #f2cfbe 98%);
+  --grad-burgundy-band:
+    radial-gradient(ellipse 70% 55% at 80% 18%, rgba(200, 51, 77, 0.16), transparent 65%),
+    linear-gradient(180deg, #12070d 0%, #2b0a16 50%, #12070d 100%);
+  --grad-midnight-band:
+    radial-gradient(ellipse 68% 50% at 20% 22%, rgba(245, 203, 214, 0.07), transparent 62%),
+    linear-gradient(180deg, #08050a 0%, #120c16 55%, #08050a 100%);
+
+  /* Local-first Editorial Typography */
+  --font-display: "Cormorant Garamond", "C059", "Bitstream Charter", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Adwaita Sans", "Avenir Next", "Segoe UI", "Liberation Sans", system-ui, sans-serif;
+  --font-letter: "C059", "Bitstream Charter", "Iowan Old Style", Georgia, serif;
+
+  /* Fluid Type Scale */
+  --text-xs: clamp(0.72rem, 0.69rem + 0.12vw, 0.79rem);
+  --text-sm: clamp(0.85rem, 0.81rem + 0.15vw, 0.94rem);
+  --text-base: clamp(0.98rem, 0.94rem + 0.18vw, 1.06rem);
+  --text-lg: clamp(1.12rem, 1.02rem + 0.38vw, 1.32rem);
+  --text-xl: clamp(1.42rem, 1.2rem + 0.8vw, 1.98rem);
+  --text-2xl: clamp(1.92rem, 1.45rem + 1.9vw, 3.2rem);
+  --text-hero: clamp(2.55rem, 1.8rem + 3.8vw, 5.4rem);
+
+  /* Layout */
+  --container: 1220px;
+  --gutter: clamp(1.15rem, 4vw, 3rem);
+  --section-py: clamp(4.5rem, 9vw, 8.2rem);
+  --header-h: 4.25rem;
+
+  /* Radii & Shadows */
+  --r-sm: 0.45rem;
+  --r-md: 0.9rem;
+  --r-lg: 1.4rem;
+  --r-pill: 999px;
+  --shadow-deep: 0 22px 58px rgba(3, 1, 5, 0.62);
+  --shadow-rose: 0 0 44px rgba(217, 164, 147, 0.2);
+  --shadow-red: 0 0 54px rgba(200, 51, 77, 0.28);
+
+  /* Motion */
+  --ease-cinema: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-fast: 240ms;
+  --dur-mid: 520ms;
+  --dur-slow: 920ms;
+
+  color-scheme: dark;
+}

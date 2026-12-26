@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% from "partials/movie_theatre.html" import movie_theatre %}
+
+{% block content %}
+{{ movie_theatre(
+  "movie-mamandur",
+  "mamandur",
+  "Chapter 07 · October 26",
+  "Mamandur",
+  "Oct 26 — green forest, mana navvulu, hugs, silly clicks, and videos okati okati full-screen movie scenes la.",
+  "Begin Mamandur Scene →",
+  sam.oct26
+) }}
+{% endblock %}

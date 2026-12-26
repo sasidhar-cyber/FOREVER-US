@@ -1,0 +1,55 @@
+{# True 100svh Full-Viewport Movie Scene Macro #}
+{% macro movie_theatre(root_id, theme, eyebrow, title, desc, button_label, items, close_modal=False, extra_action_html="") %}
+<div class="movie-root movie-root--{{ theme }}" id="{{ root_id }}" data-movie-root data-movie-theme="{{ theme }}">
+  <div class="movie-backdrop" data-movie-backdrop aria-hidden="true"></div>
+  <div class="movie-grade" aria-hidden="true"></div>
+  <canvas class="movie-particles" data-movie-particles aria-hidden="true"></canvas>
+  <div class="movie-light-bloom" data-movie-bloom aria-hidden="true"></div>
+  <div class="movie-flash-layer" data-movie-flash aria-hidden="true"></div>
+
+  <!-- Step 1: Full-Viewport Cinematic Opening Title Slate -->
+  <div class="movie-slate" data-movie-slate>
+    <span class="page-num-pill">{{ eyebrow }}</span>
+    <h1 class="slate-title text-rose-grad">{{ title }}</h1>
+    <p class="slate-desc">&ldquo;{{ desc }}&rdquo;</p>
+    <p class="slate-meta">{{ items | length }} Cinematic Scenes &middot; Full-Screen Experience</p>
+    <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:0.85rem; margin-top:0.5rem;">
+      <button class="btn btn-glow" type="button" data-movie-start>{{ button_label }}</button>
+      {% if close_modal %}
+      <button class="btn btn-outline" type="button" data-close-chapter>&larr; All Memories</button>
+      {% endif %}
+    </div>
+    {{ extra_action_html | safe }}
+  </div>
+
+  <!-- Step 2: True Full-Viewport Scene Player -->
+  <div class="movie-stage" aria-live="polite">
+    <div class="movie-hud-top">
+      <div style="display:flex; align-items:center; gap:0.55rem;">
+        {% if close_modal %}
+        <button class="hud-pill" type="button" data-close-chapter>&larr; Back</button>
+        {% endif %}
+        <button class="hud-pill" type="button" data-movie-replay-title>Title</button>
+        <span class="hud-pill" data-movie-kind>Photo Scene</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:0.55rem;">
+        <span class="hud-pill" data-movie-fx>Lens Focus</span>
+        <span class="hud-pill" data-movie-counter>01 / {{ items | length }}</span>
+      </div>
+    </div>
+
+    <button class="movie-arrow movie-arrow--prev" type="button" aria-label="Previous scene" data-movie-prev>&lsaquo;</button>
+    <button class="movie-arrow movie-arrow--next" type="button" aria-label="Next scene" data-movie-next>&rsaquo;</button>
+
+    <div class="movie-viewport" data-movie-viewport title="Tap anywhere for next scene"></div>
+
+    <div class="movie-footer-hud">
+      <p class="movie-caption" data-movie-caption></p>
+      <div class="movie-progress-bar" aria-hidden="true"><span data-movie-bar style="width:4%;"></span></div>
+      <p class="movie-hint">Tap, swipe, or press &rarr; to continue</p>
+    </div>
+  </div>
+
+  <script type="application/json" data-movie-items>{{ items | tojson }}</script>
+</div>
+{% endmacro %}

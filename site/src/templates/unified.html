@@ -1,0 +1,628 @@
+{% macro chibi_cameo(cls="", label="Playful cameo") %}
+<svg class="chibi-svg {{ cls }}" viewBox="0 0 80 90" role="img" aria-label="{{ label }}">
+  <!-- Tiny playful waving chibi-inspired original character cameo -->
+  <ellipse cx="40" cy="84" rx="18" ry="4" fill="rgba(120,100,175,0.16)"/>
+  <!-- Yellow shorts -->
+  <rect x="27" y="64" width="26" height="12" rx="4" fill="#ffe066" stroke="#3c2d4a" stroke-width="2"/>
+  <line x1="40" y1="68" x2="40" y2="76" stroke="#3c2d4a" stroke-width="2"/>
+  <!-- Legs -->
+  <rect x="30" y="74" width="6" height="8" rx="3" fill="#ffd6b8" stroke="#3c2d4a" stroke-width="1.8"/>
+  <rect x="44" y="74" width="6" height="8" rx="3" fill="#ffd6b8" stroke="#3c2d4a" stroke-width="1.8"/>
+  <!-- Red tee -->
+  <rect x="25" y="48" width="30" height="18" rx="6" fill="#ff5d7a" stroke="#3c2d4a" stroke-width="2"/>
+  <!-- Waving arm -->
+  <g class="chibi-arm">
+    <path d="M54 53 Q66 46 68 35" fill="none" stroke="#ffd6b8" stroke-width="7" stroke-linecap="round"/>
+    <path d="M54 53 Q66 46 68 35" fill="none" stroke="#3c2d4a" stroke-width="2" stroke-linecap="round" opacity="0.35"/>
+    <circle cx="68" cy="34" r="4.5" fill="#ffd6b8" stroke="#3c2d4a" stroke-width="1.8"/>
+  </g>
+  <!-- Left arm -->
+  <path d="M26 53 Q19 59 19 65" fill="none" stroke="#ffd6b8" stroke-width="6.5" stroke-linecap="round"/>
+  <!-- Round cheeky head -->
+  <path d="M18 33 C17 16 28 11 42 12 C57 13 63 23 62 35 C62 47 54 52 40 52 C24 52 17 45 18 33 Z" fill="#ffdfc5" stroke="#3c2d4a" stroke-width="2"/>
+  <!-- Hair cap -->
+  <path d="M18 28 C18 14 29 9 43 10 C56 11 62 19 62 28 C54 20 30 19 18 28 Z" fill="#2c2438"/>
+  <!-- Ear -->
+  <circle cx="17" cy="34" r="4.5" fill="#ffdfc5" stroke="#3c2d4a" stroke-width="1.8"/>
+  <!-- Rosy cheeks -->
+  <ellipse cx="28" cy="39" rx="5.2" ry="3.2" fill="#ff96b8" opacity="0.65"/>
+  <ellipse cx="52" cy="39" rx="5.2" ry="3.2" fill="#ff96b8" opacity="0.65"/>
+  <!-- Expressive thick playful eyebrows -->
+  <path d="M26 24 Q32 20 37 24" fill="none" stroke="#261f30" stroke-width="4" stroke-linecap="round"/>
+  <path d="M44 24 Q49 20 55 24" fill="none" stroke="#261f30" stroke-width="4" stroke-linecap="round"/>
+  <!-- Bright cute eyes -->
+  <circle cx="32" cy="31" r="2.8" fill="#261f30"/>
+  <circle cx="33" cy="30" r="1" fill="#fff"/>
+  <circle cx="49" cy="31" r="2.8" fill="#261f30"/>
+  <circle cx="50" cy="30" r="1" fill="#fff"/>
+  <!-- Cheeky smile -->
+  <path d="M36 42 Q40 47 45 42" fill="none" stroke="#3c2d4a" stroke-width="2.1" stroke-linecap="round"/>
+</svg>
+{% endmacro %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="{{ cfg.meta.description }}">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#bfe2ff">
+  <meta property="og:title" content="{{ cfg.meta.title }}">
+  <meta property="og:description" content="{{ cfg.meta.description }}">
+  <meta property="og:type" content="website">
+  <title>{{ cfg.meta.title }}</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/unified.css">
+</head>
+<body class="chapter-mode">
+  <a class="skip-link" href="#chapter-stage">Skip to content</a>
+  <div class="cursor-glow" data-cursor-glow aria-hidden="true"></div>
+  <div class="burst-layer" data-burst-layer aria-hidden="true"></div>
+
+  <!-- Custom Dreamy Loading Curtain -->
+  <div class="dream-loader" data-loader aria-hidden="false">
+    <div class="loader-heart-wrap" aria-hidden="true">
+      <div class="loader-ring"></div>
+      <span class="loader-nums">49 <small>&#10084;</small> 50</span>
+    </div>
+    <p class="loader-line">Mana Surprise Chapters Load Avuthunnayi...</p>
+    <div class="loader-bar" aria-hidden="true"><span></span></div>
+  </div>
+
+  <!-- Chapter Transition Veil (Dreamy Cloud + Occasional Playful Cameo!) -->
+  <div class="chapter-veil" data-chapter-veil aria-hidden="true">
+    <div class="veil-inner">
+      <div class="veil-cameo" data-veil-cameo hidden>{{ chibi_cameo("veil-chibi", "Playful transition cameo") }}</div>
+      <p class="veil-title" data-veil-title>HOME</p>
+      <span class="veil-heart" aria-hidden="true">&#10084;</span>
+    </div>
+  </div>
+
+  <!-- Top Ultra-Thin Chapter Progress Bar (NO horizontal menu!) -->
+  <div class="journey-progress" aria-hidden="true"><span data-journey-bar></span></div>
+
+  <!-- Subtle Right-Edge Vertical Dot Navigation (All 9 Distinct Chapters) -->
+  <nav class="edge-nav" aria-label="Chapter navigation" data-edge-nav>
+    {% for item in cfg.nav %}
+    <a href="{{ item.path }}" class="edge-dot {{ 'is-active' if loop.first else '' }}" data-chapter-link="{{ item.id }}" aria-label="{{ item.label }}" title="{{ item.label }}">
+      <span class="edge-tooltip" aria-hidden="true">{{ item.label }}</span>
+      <span class="edge-pip" aria-hidden="true"></span>
+    </a>
+    {% endfor %}
+  </nav>
+
+  <!-- Floating Secret Toast & Subtle Discovery Counter (appears only after finding 1st secret!) -->
+  <div class="secret-toast" data-secret-toast role="status" aria-live="polite"></div>
+  <div class="secret-badge" data-secret-badge hidden>Secrets: 0 / 5 &#10084;</div>
+
+  <!-- Main Separate-Screen Chapter Stage (ONLY ONE chapter visible at a time!) -->
+  <main id="chapter-stage">
+
+    <!-- ================================================================
+         CHAPTER 1: HOME — Opening Surprise Screen
+         ================================================================ -->
+    <section class="dream-section chapter-view section-home is-active-chapter" id="home" data-chapter="home" data-chapter-label="HOME">
+      <canvas class="bg-canvas" data-home-canvas aria-hidden="true"></canvas>
+      <div class="orb orb-blue orb-1" aria-hidden="true"></div>
+      <div class="orb orb-pink orb-2" aria-hidden="true"></div>
+      <div class="orb orb-lav orb-3" aria-hidden="true"></div>
+      <div class="cloud-layer" aria-hidden="true"><span class="cloud c1"></span><span class="cloud c2"></span><span class="cloud c3"></span></div>
+      <div class="butterfly bf-1" aria-hidden="true"><i></i><i></i></div>
+      <div class="butterfly bf-2" aria-hidden="true"><i></i><i></i></div>
+      <div class="petal-field" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+
+      <!-- Hidden Secret Sparkle Heart #1 -->
+      <button type="button" class="secret-spot" style="top:14%; left:9%;" data-secret-id="home" data-secret-msg="{{ cfg.secrets.home }}" aria-label="Hidden heart secret">&#10023;</button>
+
+      <!-- Tiny Cute Playful Cameo Waving from Bottom-Right -->
+      <button type="button" class="cameo-corner" data-cameo-btn="Hehe! Ee website lo 5 hidden secrets unnayi... click chesi kanipettu!" aria-label="Playful surprise cameo">
+        {{ chibi_cameo("corner-chibi", "Cute waving cameo") }}
+        <span class="cameo-hi">Hi!</span>
+      </button>
+
+      <div class="home-inner">
+        <p class="eyebrow home-seq home-seq-1">{{ cfg.home.line_1 }}</p>
+        <div class="hero-3d-stage" aria-hidden="true">
+          <div class="glow-link link-left"></div>
+          <div class="glow-link link-right"></div>
+          <span class="hero-num hero-num-49">49</span>
+          <div class="glass-heart-wrap">
+            <div class="glass-heart-halo"></div>
+            <div class="glass-heart-orbit"></div>
+            <div class="glass-heart">
+              <svg viewBox="0 0 120 110" class="glass-heart-svg">
+                <defs>
+                  <linearGradient id="dpHeartFill" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#c9ecff" stop-opacity="0.95"/>
+                    <stop offset="38%" stop-color="#e5b8ff" stop-opacity="0.88"/>
+                    <stop offset="72%" stop-color="#ff8ec0" stop-opacity="0.94"/>
+                    <stop offset="100%" stop-color="#ff5e9e" stop-opacity="0.92"/>
+                  </linearGradient>
+                  <radialGradient id="dpHeartSpec" cx="30%" cy="24%" r="50%">
+                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+                    <stop offset="48%" stop-color="#fff0f7" stop-opacity="0.28"/>
+                    <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+                <path d="M60 100 C24 76 6 55 6 33 C6 15 20 5 35 5 C46 5 55 12 60 22 C65 12 74 5 85 5 C100 5 114 15 114 33 C114 55 96 76 60 100 Z" fill="url(#dpHeartFill)" stroke="rgba(255,255,255,0.88)" stroke-width="1.8"/>
+                <path d="M60 100 C24 76 6 55 6 33 C6 15 20 5 35 5 C46 5 55 12 60 22 C65 12 74 5 85 5 C100 5 114 15 114 33 C114 55 96 76 60 100 Z" fill="url(#dpHeartSpec)"/>
+                <ellipse cx="32" cy="27" rx="11" ry="6" transform="rotate(-26 32 27)" fill="rgba(255,255,255,0.68)"/>
+              </svg>
+            </div>
+          </div>
+          <span class="hero-num hero-num-50">50</span>
+        </div>
+        <h1 class="home-names home-seq home-seq-2 text-grad">SASIDHAR <span class="name-heart" aria-hidden="true">&#10084;</span> SAMYUKTHA</h1>
+        <p class="home-pair home-seq home-seq-3">49 &amp; 50 &middot; {{ cfg.home.tagline }}</p>
+        <p class="home-sub home-seq home-seq-4">&ldquo;{{ cfg.home.line_2 }}&rdquo;</p>
+        <div class="home-actions home-seq home-seq-5">
+          <button class="btn btn-primary" type="button" data-go-chapter="you">{{ cfg.home.button }}</button>
+          <button class="btn btn-soft" type="button" data-go-chapter="our-story">Timeline Chudu</button>
+        </div>
+        <p class="micro-note home-seq home-seq-5">{{ cfg.home.sound_hint }}</p>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         CHAPTER 2: YOU — Dedicated Samyuktha Photo-Reveal Experience
+         ================================================================ -->
+    <section class="dream-section chapter-view section-you" id="you" data-chapter="you" data-chapter-label="YOU" hidden>
+      <div class="orb orb-pink orb-you-a" aria-hidden="true"></div>
+      <div class="orb orb-blue orb-you-b" aria-hidden="true"></div>
+      <button type="button" class="secret-spot" style="top:16%; right:11%;" data-secret-id="you" data-secret-msg="{{ cfg.secrets.you }}" aria-label="Hidden heart secret">&#10084;</button>
+
+      <!-- Subtle Peeking Cameo on special slides (triggered by JS) -->
+      <div class="peek-cameo" data-you-peek hidden aria-hidden="true">
+        {{ chibi_cameo("peek-chibi", "Peeking playful cameo") }}
+        <span class="peek-bubble">Abbaa! Cute smile 100/100!</span>
+      </div>
+
+      <div class="section-shell">
+        <div class="section-head">
+          <span class="section-eyebrow">{{ cfg.you.eyebrow }}</span>
+          <h2 class="section-title text-grad">{{ cfg.you.title }}</h2>
+          <p class="section-subtitle">{{ cfg.you.subtitle }}</p>
+        </div>
+
+        <div class="media-stage-component" data-reel="you" data-reel-label="Samyuktha">
+          <div class="stage-row">
+            <button class="stage-arrow" type="button" aria-label="Previous photo" data-reel-prev>&lsaquo;</button>
+            <div class="stage-center">
+              <div class="media-frame" data-reel-frame data-orient="portrait" tabindex="0" aria-label="Samyuktha photos in original orientation">
+                <div class="media-bg-blur" data-reel-bg aria-hidden="true"></div>
+                <div class="media-viewport" data-reel-viewport></div>
+                <div class="media-top-hud">
+                  <span class="hud-chip" data-reel-counter>01 / {{ sam.solo | length }}</span>
+                  <span class="hud-chip hud-orient" data-reel-orient>Portrait</span>
+                  <button class="hud-icon" type="button" aria-label="Open full screen" data-reel-expand>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                  </button>
+                </div>
+                <div class="media-video-bar" data-reel-vbar hidden>
+                  <button type="button" class="vbtn" aria-label="Play or pause video" data-v-play>Play</button>
+                  <button type="button" class="vbtn vbtn-sound" aria-label="Sound on or mute" data-v-mute>Sound On</button>
+                  <span class="vstate" data-v-state>Muted</span>
+                  <input type="range" class="vrange" min="0" max="100" value="0" aria-label="Video progress" data-v-seek>
+                </div>
+                <button type="button" class="tap-play-overlay" data-v-bigplay hidden aria-label="Play video"><span>&#9654; Tap to Play</span></button>
+              </div>
+              <p class="media-caption" data-reel-caption></p>
+              <div class="media-progress" aria-hidden="true"><span data-reel-bar></span></div>
+              <p class="tap-hint-line">Left half = Prev &middot; Right half = Next</p>
+            </div>
+            <button class="stage-arrow" type="button" aria-label="Next photo" data-reel-next>&rsaquo;</button>
+          </div>
+          <script type="application/json" data-reel-items>{{ sam.solo | tojson }}</script>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         CHAPTER 3: ME — Personal Tribute Screen (No Fake Photos!)
+         ================================================================ -->
+    <section class="dream-section chapter-view section-me" id="me" data-chapter="me" data-chapter-label="ME" hidden>
+      <div class="orb orb-blue orb-me-a" aria-hidden="true"></div>
+      <div class="orb orb-lav orb-me-b" aria-hidden="true"></div>
+      <div class="section-shell">
+        <div class="section-head">
+          <span class="section-eyebrow">{{ cfg.me.eyebrow }}</span>
+          <h2 class="section-title text-grad">{{ cfg.me.title }}</h2>
+          <p class="section-subtitle">{{ cfg.me.subtitle }}</p>
+        </div>
+        <div class="me-tribute-card">
+          <span class="me-roll">50</span>
+          <p class="me-name">C SASIDHAR</p>
+          <div class="me-bar" aria-hidden="true"></div>
+          <h3 class="me-title">{{ cfg.me.empty_title }}</h3>
+          <p class="me-body">{{ cfg.me.empty_body }}</p>
+          <p class="me-note">{{ cfg.me.empty_note }}</p>
+          <button class="btn btn-primary" type="button" data-go-chapter="our-story">Mana Story Chudu &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         CHAPTER 4: OUR STORY — Interactive Relationship Timeline
+         ================================================================ -->
+    <section class="dream-section chapter-view section-story" id="our-story" data-chapter="our-story" data-chapter-label="OUR STORY" hidden>
+      <div class="orb orb-pink orb-story-a" aria-hidden="true"></div>
+      <div class="orb orb-blue orb-story-b" aria-hidden="true"></div>
+      <button type="button" class="secret-spot" style="top:12%; left:8%;" data-secret-id="story" data-secret-msg="{{ cfg.secrets.story }}" aria-label="Hidden heart secret">&#10023;</button>
+
+      <div class="section-shell story-scroll-shell">
+        <div class="section-head">
+          <span class="section-eyebrow">{{ cfg.our_story.eyebrow }}</span>
+          <h2 class="section-title text-grad">{{ cfg.our_story.title }}</h2>
+        </div>
+
+        <div class="love-counter-card" data-love-counter data-start-iso="{{ cfg.dates.love_start_iso }}">
+          <p class="counter-eyebrow">&#10084; {{ cfg.our_story.counter_label }}</p>
+          <div class="counter-grid" aria-live="off">
+            <div class="counter-unit"><strong data-c-days>--</strong><span>Days</span></div>
+            <div class="counter-unit"><strong data-c-hours>--</strong><span>Hours</span></div>
+            <div class="counter-unit"><strong data-c-mins>--</strong><span>Minutes</span></div>
+            <div class="counter-unit"><strong data-c-secs>--</strong><span>Seconds</span></div>
+          </div>
+          <p class="counter-sub">{{ cfg.our_story.counter_sub }}</p>
+        </div>
+
+        <div class="first-msg-banner">
+          <span class="fm-heart" aria-hidden="true">&#10084;</span>
+          <div>
+            <strong>{{ cfg.our_story.first_msg_label }}</strong>
+            <p>{{ cfg.our_story.first_msg_note }}</p>
+          </div>
+        </div>
+
+        <ol class="story-timeline">
+          {% for ch in cfg.our_story.chapters %}
+          <li class="tl-item tl-mood-{{ ch.mood }} is-visible">
+            <span class="tl-node" aria-hidden="true">&#10084;</span>
+            <div class="tl-card">
+              <div class="tl-copy">
+                <span class="tl-date">{{ ch.num }} &middot; {{ ch.date }}</span>
+                <h3 class="tl-title">{{ ch.title }}</h3>
+                <p class="tl-text">{{ ch.text }}</p>
+                {% if ch.jump %}
+                <button type="button" class="tl-jump-btn" data-jump-mem="{{ ch.jump }}">Ee Memory Open Cheyyi &rarr;</button>
+                {% endif %}
+              </div>
+              {% if ch.thumb %}
+              <div class="tl-thumb"><img src="{{ ch.thumb }}" alt="{{ ch.title }}" loading="lazy" decoding="async"></div>
+              {% endif %}
+            </div>
+          </li>
+          {% endfor %}
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         CHAPTER 5: MEMORIES — Separate Memory Hub & Individual Sub-Screens
+         ================================================================ -->
+    <section class="dream-section chapter-view section-memories" id="memories" data-chapter="memories" data-chapter-label="MEMORIES" data-mem-theme="hub" hidden>
+      <div class="orb orb-blue orb-mem-a" aria-hidden="true"></div>
+      <div class="orb orb-pink orb-mem-b" aria-hidden="true"></div>
+
+      <div class="section-shell">
+        <!-- Memory Hub View (Clean Floating Chapter Cards — NOT a photo grid!) -->
+        <div class="mem-hub" data-mem-hub>
+          <div class="section-head">
+            <span class="section-eyebrow">MEMORIES · Choose A Surprise</span>
+            <h2 class="section-title text-grad">Okko Memory — Okko Kotha Screen</h2>
+            <p class="section-subtitle">Ye memory card click chesthe aa chapter separate full-screen surprise ga open avuthundhi.</p>
+          </div>
+          <div class="mem-ticket-grid">
+            <button type="button" class="mem-ticket mem-ticket-featured" data-go-chapter="mamandur">
+              <span class="ticket-tag">Standalone Chapter</span>
+              <strong>Mamandur (Oct 26)</strong>
+              <small>{{ memory_counts["oct26"] }} photos &amp; videos &rarr;</small>
+            </button>
+            {% for ch in memory_hub_chapters %}
+            <button type="button" class="mem-ticket" data-open-mem="{{ ch.key }}" data-mem-theme-val="{{ ch.theme }}">
+              <span class="ticket-tag">{{ ch.eyebrow }}</span>
+              <strong>{{ ch.label }}</strong>
+              <small>{{ memory_counts[ch.key] }} items &rarr;</small>
+            </button>
+            {% endfor %}
+          </div>
+        </div>
+
+        <!-- Individual Full-Screen Memory Experiences (one opened at a time!) -->
+        {% for ch in memory_hub_chapters %}
+        <div class="mem-panel" data-mem-panel="{{ ch.key }}" hidden>
+          <div class="mem-panel-head">
+            <button type="button" class="ctrl-pill" data-mem-back>&larr; All Memories</button>
+            <h2 class="mem-title">{{ ch.title }}</h2>
+            <p class="mem-desc">&ldquo;{{ ch.desc }}&rdquo;</p>
+          </div>
+          <div class="media-stage-component" data-reel="mem-{{ ch.key }}" data-reel-label="{{ ch.label }}">
+            <div class="stage-row">
+              <button class="stage-arrow" type="button" aria-label="Previous" data-reel-prev>&lsaquo;</button>
+              <div class="stage-center">
+                <div class="media-frame" data-reel-frame data-orient="landscape" tabindex="0">
+                  <div class="media-bg-blur" data-reel-bg aria-hidden="true"></div>
+                  <div class="media-viewport" data-reel-viewport></div>
+                  <div class="media-top-hud">
+                    <span class="hud-chip" data-reel-counter>01 / {{ memory_groups[ch.key] | length }}</span>
+                    <span class="hud-chip hud-orient" data-reel-orient>Original</span>
+                    <button class="hud-icon" type="button" aria-label="Open full screen" data-reel-expand>
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                    </button>
+                  </div>
+                  <div class="media-video-bar" data-reel-vbar hidden>
+                    <button type="button" class="vbtn" data-v-play>Play</button>
+                    <button type="button" class="vbtn vbtn-sound" data-v-mute>Sound On</button>
+                    <span class="vstate" data-v-state>Muted</span>
+                    <input type="range" class="vrange" min="0" max="100" value="0" aria-label="Video progress" data-v-seek>
+                  </div>
+                  <button type="button" class="tap-play-overlay" data-v-bigplay hidden><span>&#9654; Tap to Play</span></button>
+                </div>
+                <p class="media-caption" data-reel-caption></p>
+                <div class="media-progress" aria-hidden="true"><span data-reel-bar></span></div>
+                <p class="tap-hint-line">Left half = Prev &middot; Right half = Next</p>
+              </div>
+              <button class="stage-arrow" type="button" aria-label="Next" data-reel-next>&rsaquo;</button>
+            </div>
+            <script type="application/json" data-reel-items>{{ memory_groups[ch.key] | tojson }}</script>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- ================================================================
+         CHAPTER 6: MAMANDUR — Standalone Special Memory Screen (Oct 26)
+         ================================================================ -->
+    <section class="dream-section chapter-view section-mamandur" id="mamandur" data-chapter="mamandur" data-chapter-label="MAMANDUR" hidden>
+      <div class="orb orb-blue orb-mem-a" aria-hidden="true"></div>
+      <div class="orb orb-pink orb-mem-b" aria-hidden="true"></div>
+      <button type="button" class="secret-spot" style="top:15%; left:10%;" data-secret-id="mamandur" data-secret-msg="{{ cfg.secrets.mamandur }}" aria-label="Hidden heart secret">&#10084;</button>
+
+      <div class="section-shell">
+        <div class="section-head">
+          <span class="section-eyebrow">OCT 26 · Standalone Experience</span>
+          <h2 class="section-title text-grad">Mamandur — Blue Sky, Pink Glow &amp; Smiles</h2>
+          <p class="section-subtitle">Chuttu greenery, navvulu, hugs, janalu madhyalo funny playful clicks — prathi item original orientation lo.</p>
+        </div>
+
+        <div class="media-stage-component" data-reel="mamandur" data-reel-label="Mamandur">
+          <div class="stage-row">
+            <button class="stage-arrow" type="button" aria-label="Previous Mamandur memory" data-reel-prev>&lsaquo;</button>
+            <div class="stage-center">
+              <div class="media-frame" data-reel-frame data-orient="landscape" tabindex="0">
+                <div class="media-bg-blur" data-reel-bg aria-hidden="true"></div>
+                <div class="media-viewport" data-reel-viewport></div>
+                <div class="media-top-hud">
+                  <span class="hud-chip" data-reel-counter>01 / {{ mamandur_items | length }}</span>
+                  <span class="hud-chip hud-orient" data-reel-orient>Landscape</span>
+                  <button class="hud-icon" type="button" aria-label="Open full screen" data-reel-expand>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                  </button>
+                </div>
+                <div class="media-video-bar" data-reel-vbar hidden>
+                  <button type="button" class="vbtn" data-v-play>Play</button>
+                  <button type="button" class="vbtn vbtn-sound" data-v-mute>Sound On</button>
+                  <span class="vstate" data-v-state>Muted</span>
+                  <input type="range" class="vrange" min="0" max="100" value="0" aria-label="Video progress" data-v-seek>
+                </div>
+                <button type="button" class="tap-play-overlay" data-v-bigplay hidden><span>&#9654; Tap to Play</span></button>
+              </div>
+              <p class="media-caption" data-reel-caption></p>
+              <div class="media-progress" aria-hidden="true"><span data-reel-bar></span></div>
+              <p class="tap-hint-line">Left half = Prev &middot; Right half = Next</p>
+            </div>
+            <button class="stage-arrow" type="button" aria-label="Next Mamandur memory" data-reel-next>&rsaquo;</button>
+          </div>
+          <script type="application/json" data-reel-items>{{ mamandur_items | tojson }}</script>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         CHAPTER 7: VIDEOS — Dedicated Immersive Video Theater
+         ================================================================ -->
+    <section class="dream-section chapter-view section-videos" id="videos" data-chapter="videos" data-chapter-label="VIDEOS" hidden>
+      <div class="orb orb-lav orb-vid-a" aria-hidden="true"></div>
+      <div class="orb orb-pink orb-vid-b" aria-hidden="true"></div>
+      <div class="section-shell">
+        <div class="section-head">
+          <span class="section-eyebrow">{{ cfg.videos.eyebrow }}</span>
+          <h2 class="section-title text-grad">{{ cfg.videos.title }}</h2>
+        </div>
+        <div class="video-filter-pills" role="tablist" aria-label="Video category">
+          <button type="button" class="vfilter is-active" data-vfilter="all">All ({{ all_videos | length }})</button>
+          <button type="button" class="vfilter" data-vfilter="oct26">Mamandur</button>
+          <button type="button" class="vfilter" data-vfilter="dec10">Dec 10</button>
+          <button type="button" class="vfilter" data-vfilter="nov6">Nov 6</button>
+          <button type="button" class="vfilter" data-vfilter="special">Special</button>
+          <button type="button" class="vfilter" data-vfilter="solo">Solo</button>
+          <button type="button" class="vfilter" data-vfilter="first">First</button>
+          <button type="button" class="vfilter" data-vfilter="oct15">Oct 15</button>
+        </div>
+        <div class="media-stage-component" data-reel="videos" data-reel-label="Videos">
+          <div class="stage-row">
+            <button class="stage-arrow" type="button" aria-label="Previous video" data-reel-prev>&lsaquo;</button>
+            <div class="stage-center">
+              <div class="media-frame" data-reel-frame data-orient="portrait" tabindex="0">
+                <div class="media-bg-blur" data-reel-bg aria-hidden="true"></div>
+                <div class="media-viewport" data-reel-viewport></div>
+                <div class="media-top-hud">
+                  <span class="hud-chip" data-reel-counter>01 / {{ all_videos | length }}</span>
+                  <span class="hud-chip hud-orient" data-reel-orient>Portrait</span>
+                  <span class="hud-chip" data-reel-cat>Mamandur</span>
+                  <button class="hud-icon" type="button" aria-label="Open full screen" data-reel-expand>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                  </button>
+                </div>
+                <div class="media-video-bar" data-reel-vbar>
+                  <button type="button" class="vbtn" data-v-play>Play</button>
+                  <button type="button" class="vbtn vbtn-sound" data-v-mute>Sound On</button>
+                  <span class="vstate" data-v-state>Muted</span>
+                  <input type="range" class="vrange" min="0" max="100" value="0" aria-label="Video progress" data-v-seek>
+                </div>
+                <button type="button" class="tap-play-overlay" data-v-bigplay hidden><span>&#9654; Tap to Play</span></button>
+              </div>
+              <p class="media-caption" data-reel-caption></p>
+              <div class="media-progress" aria-hidden="true"><span data-reel-bar></span></div>
+              <p class="tap-hint-line">Left half = Prev &middot; Right half = Next</p>
+            </div>
+            <button class="stage-arrow" type="button" aria-label="Next video" data-reel-next>&rsaquo;</button>
+          </div>
+          <script type="application/json" data-reel-items>{{ all_videos | tojson }}</script>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         CHAPTER 8: LETTER — Dedicated Love Letter Screen
+         ================================================================ -->
+    <section class="dream-section chapter-view section-letter" id="letter" data-chapter="letter" data-chapter-label="LETTER" hidden>
+      <div class="cloud-layer" aria-hidden="true"><span class="cloud c1"></span><span class="cloud c3"></span></div>
+      <div class="petal-field" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <button type="button" class="secret-spot" style="top:16%; right:12%;" data-secret-id="letter" data-secret-msg="{{ cfg.secrets.letter }}" aria-label="Hidden heart secret">&#10023;</button>
+
+      <div class="section-shell letter-shell">
+        <div class="section-head">
+          <span class="section-eyebrow">{{ cfg.letter.eyebrow }}</span>
+          <h2 class="section-title text-grad">{{ cfg.letter.title }}</h2>
+        </div>
+        <div class="envelope-stage" data-envelope>
+          <div class="envelope-3d" role="region" aria-label="Interactive love letter">
+            <div class="env-back"></div>
+            <article class="letter-paper" id="letter-content" aria-hidden="true">
+              <div class="letter-header">49 &#10084; 50 &middot; Personal Letter</div>
+              {% for para in cfg.letter.paragraphs %}
+              <p class="letter-para" style="--p-idx: {{ loop.index0 }};">{{ para }}</p>
+              {% endfor %}
+              <p class="letter-sign">{{ cfg.letter.signoff }}<br><strong>{{ cfg.letter.signature }}</strong></p>
+            </article>
+            <div class="env-pocket"></div>
+            <div class="env-flap"></div>
+            <button class="heart-seal" type="button" aria-expanded="false" aria-controls="letter-content" aria-label="Open love letter" data-seal-btn>
+              <svg viewBox="0 0 120 110" aria-hidden="true"><path d="M60 100 C24 76 6 55 6 33 C6 15 20 5 35 5 C46 5 55 12 60 22 C65 12 74 5 85 5 C100 5 114 15 114 33 C114 55 96 76 60 100 Z"/></svg>
+              <span>49&amp;50</span>
+            </button>
+          </div>
+          <p class="env-hint" data-env-hint>{{ cfg.letter.envelope_hint }}</p>
+          <button class="btn btn-soft" type="button" data-letter-toggle hidden>{{ cfg.letter.close_hint }}</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         CHAPTER 9: FOREVER — Final Emotional Surprise Screen
+         ================================================================ -->
+    <section class="dream-section chapter-view section-forever" id="forever" data-chapter="forever" data-chapter-label="FOREVER" hidden>
+      <canvas class="bg-canvas" data-starry-canvas aria-hidden="true"></canvas>
+      <div class="orb orb-blue orb-for-a" aria-hidden="true"></div>
+      <div class="orb orb-pink orb-for-b" aria-hidden="true"></div>
+      <div class="section-shell forever-shell">
+        <span class="section-eyebrow">{{ cfg.forever.eyebrow }}</span>
+        <h2 class="section-title text-grad">{{ cfg.forever.title }}</h2>
+        <ul class="promise-list">
+          {% for pr in cfg.forever.promises %}
+          <li class="is-visible"><span aria-hidden="true">&#10084;</span> {{ pr }}</li>
+          {% endfor %}
+        </ul>
+        <div class="surprise-teaser-card">
+          <p class="teaser-text">{{ cfg.forever.teaser }}</p>
+          <button class="btn btn-primary btn-big" type="button" data-open-surprise>{{ cfg.forever.button }}</button>
+          <p class="micro-note">Sky meedha click chesthe heart sparkle &amp; shooting star vasthundhi &#10023;</p>
+        </div>
+        <p class="footer-love">{{ cfg.meta.footer }}</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Subtle Centered Bottom Chapter Step Dock (Prev · 01/09 · Next) -->
+  <div class="chapter-dock" aria-label="Previous and next chapter">
+    <button type="button" class="dock-btn" data-chapter-prev aria-label="Previous chapter">&larr; Prev</button>
+    <span class="dock-pill" data-dock-label>01 / 09 &middot; HOME</span>
+    <button type="button" class="dock-btn dock-btn-next" data-chapter-next aria-label="Next chapter">Next &rarr;</button>
+  </div>
+
+  <!-- Full-Screen Lightbox -->
+  <div class="fs-lightbox" id="fs-lightbox" role="dialog" aria-modal="true" aria-label="Full-screen viewer" aria-hidden="true" data-lightbox>
+    <div class="fs-bg-blur" data-lb-bg aria-hidden="true"></div>
+    <button class="fs-close" type="button" aria-label="Close full screen" data-lb-close>&times;</button>
+    <button class="fs-arrow fs-prev" type="button" aria-label="Previous" data-lb-prev>&lsaquo;</button>
+    <div class="fs-content">
+      <div class="fs-media-slot" data-lb-slot></div>
+      <p class="fs-caption" data-lb-caption></p>
+    </div>
+    <button class="fs-arrow fs-next" type="button" aria-label="Next" data-lb-next>&rsaquo;</button>
+  </div>
+
+  <!-- Final Surprise Overlay + Cute Celebrating Cameo! -->
+  <div class="final-surprise" id="final-surprise" role="dialog" aria-modal="true" aria-label="Final Surprise" aria-hidden="true" data-surprise-overlay>
+    <canvas class="bg-canvas" data-surprise-canvas aria-hidden="true"></canvas>
+    <button class="fs-close" type="button" aria-label="Close surprise" data-surprise-close>&times;</button>
+    <div class="surprise-stage">
+      <div class="surprise-union">
+        <span class="su-num su-49">49</span>
+        <span class="su-heart" aria-hidden="true">&#10084;</span>
+        <span class="su-num su-50">50</span>
+      </div>
+      <div class="surprise-showcase">
+        <div class="surprise-photo-frame" data-sp-frame data-orient="portrait">
+          <img data-sp-img src="" alt="" decoding="async">
+        </div>
+        <p class="surprise-photo-cap" data-sp-cap></p>
+        <div class="surprise-dots" data-sp-dots aria-hidden="true"></div>
+      </div>
+      <div class="surprise-message">
+        {% for line in cfg.forever.lines %}
+        <p class="sp-line" style="--l-idx: {{ loop.index0 }};">{{ line }}</p>
+        {% endfor %}
+        <h3 class="sp-love text-grad">{{ cfg.forever.love_line }}</h3>
+        <p class="sp-sign">{{ cfg.forever.signoff }}</p>
+      </div>
+      <div class="surprise-cameo">
+        {{ chibi_cameo("final-chibi", "Happy waving cameo") }}
+        <span class="peek-bubble">49 + 50 = Forever Happy!</span>
+      </div>
+    </div>
+    <script type="application/json" data-surprise-photos>{{ surprise_photos | tojson }}</script>
+  </div>
+
+  <!-- Compact Bottom-Left Music Pill (NO autoplay!) -->
+  <audio preload="none" loop data-music-audio aria-hidden="true"></audio>
+  <aside class="music-player" aria-label="Music player" data-music-player data-music-src="{{ cfg.music.src }}">
+    <div class="music-row">
+      <div class="album-disc" aria-hidden="true">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="#fff"><path d="M12 21s-7.5-4.7-9.6-9.1C.8 8.3 2.8 4.8 6.4 4.4c2.1-.2 3.9 1 5.6 3.1 1.7-2.1 3.5-3.3 5.6-3.1 3.6.4 5.6 3.9 4 7.5C19.5 16.3 12 21 12 21z"/></svg>
+      </div>
+      <button class="music-play-btn" type="button" aria-label="Play music" aria-pressed="false" data-music-toggle>
+        <svg data-icon-play width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>
+        <svg data-icon-pause width="13" height="13" viewBox="0 0 24 24" fill="currentColor" style="display:none;"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg>
+      </button>
+      <div class="music-meta">
+        <span class="music-title">{{ cfg.music.title }}</span>
+        <span class="music-artist" data-music-status>{{ cfg.music.artist }}</span>
+      </div>
+      <button class="music-expand-btn" type="button" aria-label="Expand music controls" aria-expanded="false" data-music-expand>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m18 15-6-6-6 6"/></svg>
+      </button>
+    </div>
+    <div class="music-drawer" aria-hidden="true" data-music-drawer>
+      <div class="music-ctrl-row">
+        <span data-music-current>0:00</span>
+        <input class="music-range" type="range" min="0" max="100" value="0" aria-label="Progress" data-music-progress>
+        <span data-music-duration>3:00</span>
+      </div>
+      <div class="music-ctrl-row">
+        <button type="button" class="m-mute" aria-label="Mute or unmute" data-music-mute>Mute</button>
+        <input class="music-range" type="range" min="0" max="100" value="55" aria-label="Volume" data-music-volume>
+        <span data-music-vol-label>55%</span>
+      </div>
+    </div>
+  </aside>
+
+  <script type="module" src="/assets/js/unified.js"></script>
+</body>
+</html>

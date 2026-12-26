@@ -1,0 +1,264 @@
+{
+  "meta": {
+    "title": "49 & 50 — Forever Us ❤️",
+    "brand": "49 & 50",
+    "description": "C Sasidhar mariyu Samyuktha gari blue & pink romantic surprise — 49 & 50, oka number difference, oka beautiful story.",
+    "footer": "Made with love by Sasidhar, for Samyuktha.",
+    "language_note": "Natural Telugu written in English letters (Roman Telugu)."
+  },
+  "couple": {
+    "boy_full": "C Sasidhar",
+    "boy_first": "Sasidhar",
+    "boy_roll": "50",
+    "girl_full": "Samyuktha",
+    "girl_first": "Samyuktha",
+    "girl_roll": "49"
+  },
+  "dates": {
+    "first_message_iso": "2025-11-27T00:00:00+05:30",
+    "first_message_label": "27 November 2025",
+    "love_start_iso": "2026-02-01T00:00:00+05:30",
+    "love_start_label": "February 1, 2026",
+    "love_start_tz": "Asia/Kolkata",
+    "birthday_label": "April 15"
+  },
+  "nav": [
+    { "id": "home", "path": "/", "label": "HOME" },
+    { "id": "you", "path": "/you", "label": "YOU" },
+    { "id": "me", "path": "/me", "label": "ME" },
+    { "id": "our-story", "path": "/our-story", "label": "OUR STORY" },
+    { "id": "memories", "path": "/memories", "label": "MEMORIES" },
+    { "id": "mamandur", "path": "/mamandur", "label": "MAMANDUR" },
+    { "id": "videos", "path": "/videos", "label": "VIDEOS" },
+    { "id": "letter", "path": "/letter", "label": "LETTER" },
+    { "id": "forever", "path": "/forever", "label": "FOREVER" }
+  ],
+  "secrets": {
+    "home": "Secret 1/5: Oka chinna hello tho start aina mana story — naa favorite surprise nuvve!",
+    "you": "Secret 2/5: Ee single photos anni naaku pampinappudu okko photo chusi minimum 3 times navvukunta.",
+    "story": "Secret 3/5: Nov 27 parichayam start ayina roju, Feb 1 love journey start ayina roju — rendu special!",
+    "mamandur": "Secret 4/5: Mamandur lo chuttu janalu madhyalo kuda aa goofy smiles eppatiki gurthuntayi!",
+    "letter": "Secret 5/5: Last secret — nuvvu inka koncham explore chesthe cheekiest cameo kanipisthundhi! ❤️"
+  },
+  "home": {
+    "line_1": "Prathi story ki oka sweet beginning untundhi...",
+    "line_2": "Mana Story Oka Chinna Message Tho Start Ayyindhi...",
+    "tagline": "Oka Number Difference, Oka Beautiful Story.",
+    "button": "ENTER OUR WORLD",
+    "sound_hint": "Music off lo undhi — nuvvu click chesthene play avuthundhi."
+  },
+  "you": {
+    "eyebrow": "YOU · Shared With Me",
+    "title": "Nuvvu... Nee Andham... Nee Navvu",
+    "subtitle": "Nuvvu naaku pampina nee special single photos — okko photo ni almost full-screen lo, original size lo chudu."
+  },
+  "me": {
+    "eyebrow": "ME · Roll No. 50",
+    "title": "Always Behind Your Smile",
+    "subtitle": "C Sasidhar — nee photos ni daachukunna manasu.",
+    "empty_title": "Oka Chinna Note From Sasidhar",
+    "empty_body": "Nenu separate ga solo photos teesukoledhu — ee website lo unna individual photos anni nuvvu prematho naaku pampina nee memories. Naa camera roll lo, naa mind lo, eppudu nee navve hero.",
+    "empty_note": "49 — Samyuktha · 50 — Sasidhar · Always together in every memory.",
+    "photos": []
+  },
+  "our_story": {
+    "eyebrow": "OUR STORY · Timeline",
+    "title": "Mana Cute Love Timeline",
+    "counter_label": "Mana Love Journey Ki",
+    "counter_sub": "February 1, 2026 · 00:00:00 IST nunchi live counting",
+    "first_msg_label": "Mana First Message — 27 November 2025",
+    "first_msg_note": "Idi mana parichayam start aina roju — love counter start date kaadhu.",
+    "chapters": [
+      {
+        "num": "01",
+        "date": "27 November 2025",
+        "title": "The First Message",
+        "mood": "sky",
+        "text": "Aa roju nenu neeku first message chesa. Oka simple hello tho start aina mana parichayam, intha beautiful story avuthundhani appudu anukoledu.",
+        "thumb": "/media/sam/first/first-03.webp",
+        "jump": "memories:first"
+      },
+      {
+        "num": "02",
+        "date": "Friendship",
+        "title": "Friends Ga Start Aina Mana Journey",
+        "mood": "lavender",
+        "text": "First friends ayyamu. Roju roju ki matladukuntu close ayyamu — chinna jokes, navvulu, comfort. Ala nuvvu naaku chala important ayyavu.",
+        "thumb": "",
+        "jump": ""
+      },
+      {
+        "num": "03",
+        "date": "1 February 2026",
+        "title": "Proposal — Love Story Start",
+        "mood": "pink",
+        "text": "February 1, 2026 roju nenu naa feelings neeku cheppanu. Aa roju nunchi mana friendship love ga maarindhi — mana love counter ikkadi nunche start avuthundhi.",
+        "thumb": "",
+        "jump": ""
+      },
+      {
+        "num": "04",
+        "date": "Date Unknown",
+        "title": "Our First Hand Touch",
+        "mood": "peach",
+        "text": "Mana first hand touch memory eppatiki special. Exact date gurthu ledu kaabatti invent cheyyaledu — kani aa feeling matram clear ga gurthundhi.",
+        "thumb": "/media/sam/nov6/n-01.webp",
+        "jump": "memories:nov6"
+      },
+      {
+        "num": "05",
+        "date": "April 15",
+        "title": "Nee Birthday & First Outing",
+        "mood": "pink",
+        "text": "April 15 — Samyuktha birthday mariyu mana first outing together. Temple ki vellam, kalisi peaceful ga time spend chesam.",
+        "thumb": "",
+        "jump": ""
+      },
+      {
+        "num": "06",
+        "date": "Our Outings",
+        "title": "Mall Visits, Hugs & Little Moments",
+        "mood": "sky",
+        "text": "Tarvatha enno outings, mall visits, navvulu, hugs, kisses — prathi outing oka beautiful memory ga maarindhi.",
+        "thumb": "/media/sam/oct26/m-03.webp",
+        "jump": "memories:oct26"
+      },
+      {
+        "num": "07",
+        "date": "Difficult Days",
+        "title": "Konni Kashtamaina Rojulu",
+        "mood": "rain",
+        "text": "Konni rojulu misunderstandings & kashtanga gadichayi — kani avi manalni okarini okaram baga ardham chesukovadaniki nerpinchayi.",
+        "thumb": "",
+        "jump": ""
+      },
+      {
+        "num": "08",
+        "date": "The Park Day",
+        "title": "Aa Park Day Memory",
+        "mood": "mint",
+        "text": "Oka roju park ki vellam. Chala sepu kalisi time spend chesam. Nuvvu emotional ayyav, kani madhyalo entha navvukunnamo. Last ki ninnu drop chesa.",
+        "thumb": "/media/sam/oct15/oct15-01.webp",
+        "jump": "memories:oct15"
+      },
+      {
+        "num": "09",
+        "date": "December 10 · After Bad Days",
+        "title": "Malli Start Aina Mana Happy Days",
+        "mood": "sunset",
+        "text": "Difficult days tarvatha bike rides, Zoo Park Road, Jungle Book, roller coaster, chocolates thini navvukunna roju — bike photos anni ee happy phase lo ne unnayi.",
+        "thumb": "/media/sam/dec10/d-05.webp",
+        "jump": "memories:dec10"
+      }
+    ]
+  },
+  "memories": {
+    "eyebrow": "MEMORIES · Real Moments",
+    "title": "Mana Sweet Memory Chapters",
+    "subtitle": "Okko memory select chesi, prathi photo & video ni dani EXACT original orientation lo (portrait portrait ga, landscape landscape ga) chudu.",
+    "chapters": [
+      {
+        "key": "oct26",
+        "label": "Mamandur (Oct 26)",
+        "theme": "mamandur",
+        "eyebrow": "Redesigned Showcase · Oct 26",
+        "title": "Mamandur — Blue Sky, Pink Glow & Smiles",
+        "desc": "Oct 26, Mamandur — chuttu greenery, navvulu, hugs, janalu madhyalo funny playful clicks. Prathi original photo & video dani exact size lo."
+      },
+      {
+        "key": "first",
+        "label": "First Memories",
+        "theme": "first",
+        "eyebrow": "Folder · sam/first",
+        "title": "Mana First Memories",
+        "desc": "Simple smiles, playful clicks, oka bright bubble clip — mana organized first folder lo unna real moments."
+      },
+      {
+        "key": "oct15",
+        "label": "Oct 15 · Venkatapuram",
+        "theme": "oct15",
+        "eyebrow": "Folder · Oct 15",
+        "title": "Venkatapuram Road — Calm Afternoon",
+        "desc": "Trees kindha calm ga spend chesina aa Oct 15 outing photo mariyu clip."
+      },
+      {
+        "key": "nov6",
+        "label": "Nov 6 · Jungle Book",
+        "theme": "nov6",
+        "eyebrow": "Folder · Nov 6",
+        "title": "Jungle Book — Hands & Green Hills",
+        "desc": "Nov 6, Jungle Book — mana hands kalisina monochrome moment, misty green hills & sweet clips."
+      },
+      {
+        "key": "dec10",
+        "label": "Dec 10 · Bike Days",
+        "theme": "dec10",
+        "eyebrow": "After Difficult Days · Dec 10",
+        "title": "Malli Start Aina Mana Happy Days",
+        "desc": "Difficult days tarvatha malli kalisina Dec 10 — Zoo Park Road bike ride, Jungle Book chocolates, roller coaster & endless smiles. Bike photos anni ikkade unnayi."
+      },
+      {
+        "key": "special",
+        "label": "Special Moments",
+        "theme": "special",
+        "eyebrow": "Private Collection · Kiss & Close",
+        "title": "Our Special Moments",
+        "desc": "Mana close mariyu kiss-related photos mariyu videos — outings nunchi separate ga, soft pink & lavender atmosphere lo."
+      }
+    ]
+  },
+  "videos": {
+    "eyebrow": "VIDEOS · Original Proportions",
+    "title": "Mana Videos — Smooth & Clear",
+    "subtitle": "Portrait videos vertical ga, landscape videos horizontal ga play avuthayi. Active scene muted ga start avuthundhi — Sound On button tho audio vinu."
+  },
+  "letter": {
+    "eyebrow": "LETTER · From Sasidhar",
+    "title": "Neekosam Naa Heart Nunchi Oka Letter",
+    "envelope_hint": "Pink heart seal meedha click cheyyi",
+    "close_hint": "Letter ni malli fold cheyyi",
+    "paragraphs": [
+      "Samyuktha...",
+      "Nov 27, 2025 roju nenu neeku first message chesinappudu, mana story ila untundhani asalu anukoledu.",
+      "First friends ayyamu. Roju matladukunnamu. Ala ala nuvvu naaku chala special ayyavu.",
+      "February 1 roju naa feelings neeku cheppanu. April 15 roju nee birthday ki manam first time bayatiki vellina memory, temple ki vellina moment, mana outings, mana navvulu... ivanni naaku chala special.",
+      "Nuvvu na pakkana unte chala happy ga untundhi. Manam kalisi spend chesina chinna chinna moments kuda naaku gurthuntayi.",
+      "Mana madhya eppudu understanding, trust, happiness undali ani korukuntunna.",
+      "Manam inka chala places ki vellali, chala navvali, chala memories create chesukovali.",
+      "Nuvvu happy ga undali. Nenu kuda ninnu happy ga chudali anukuntunna.",
+      "Mana story inka complete kaaledhu. Inka chala beautiful pages migili unnayi."
+    ],
+    "signoff": "With lots of love,",
+    "signature": "Nee Sasidhar ❤️"
+  },
+  "forever": {
+    "eyebrow": "FOREVER · 49 & 50",
+    "title": "Mana Story Inka Rayabaduthune Undhi...",
+    "teaser": "Samyuktha... inka oka chinna surprise undhi.",
+    "button": "OPEN THE LAST SURPRISE ❤️",
+    "promises": [
+      "Manam okarini okaram ardham chesukovali.",
+      "Eppudu open ga matladukovali.",
+      "Chinna chinna moments ni enjoy cheyyali.",
+      "Kalisi inka chala memories create chesukovali.",
+      "Okariki okaram support ga undali."
+    ],
+    "lines": [
+      "Nov 27, 2025 roju start aina mana chinna journey... ippudu naaku enno beautiful memories ichindhi.",
+      "Nuvvu naatho kalisi navvina prathi moment, manam kalisi spend chesina prathi roju naaku special.",
+      "Mana story lo inka chala pages unnayi.",
+      "Inka chala places ki vellali.",
+      "Inka chala photos teesukovali.",
+      "Inka chala memories create chesukovali.",
+      "49 & 50... mana story ikkade aagipodhu. ❤️"
+    ],
+    "love_line": "LOVE YOU SAMYUKTHA.",
+    "signoff": "Forever, Nee Sasidhar."
+  },
+  "music": {
+    "title": "Mana Quiet Melody",
+    "artist": "Soft Ambient (config lo song add cheyochu)",
+    "src": "",
+    "note": "No autoplay. Optional authorized song ni media-optimized/audio/ lo petti src update cheyyandi."
+  }
+}

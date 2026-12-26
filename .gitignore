@@ -1,0 +1,50 @@
+# Privacy-First .gitignore for 49 & 50 — MANA KATHA
+private/
+media-optimized/
+dist/
+content/media-manifest.json
+content/sam-manifest.json
+content/full-media-inventory.json
+content/media-mapping.json
+content/private-asset-analysis.md
+content/excluded-media-report.md
+
+# Extra protection against accidental personal media anywhere in repo
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.avif
+*.heic
+*.heif
+*.gif
+*.mp4
+*.mov
+*.m4v
+*.webm
+*.mkv
+*.avi
+*.mp3
+*.m4a
+*.wav
+*.aac
+*.flac
+*.ogg
+
+# Secrets & env files
+.env
+.env.*
+*.pem
+*.key
+secrets.*
+credentials.*
+
+# Runtime noise
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/

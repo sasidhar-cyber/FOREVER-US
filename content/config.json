@@ -1,0 +1,341 @@
+{
+  "site": {
+    "title": "49 & 50 — Our Love Story",
+    "short_title": "49 & 50",
+    "description": "A private cinematic love story dedicated to Samyuktha (Roll No. 49) and C Sasidhar (Roll No. 50). Two roll numbers, one beautiful story.",
+    "tagline": "Two Roll Numbers. One Beautiful Story.",
+    "footer_text": "Made with love, by Sasidhar, for Samyuktha. ❤️"
+  },
+  "couple": {
+    "boy": {
+      "full_name": "C Sasidhar",
+      "first_name": "Sasidhar",
+      "roll_number": "50",
+      "role_label": "His Number"
+    },
+    "girl": {
+      "full_name": "Samyuktha",
+      "first_name": "Samyuktha",
+      "roll_number": "49",
+      "role_label": "Her Number",
+      "birthday_label": "April 15"
+    }
+  },
+  "dates": {
+    "first_message_iso": "2025-11-27T00:00:00",
+    "first_message_label": "November 27, 2025",
+    "proposal_month_only": "February",
+    "birthday_label": "April 15"
+  },
+  "nav": [
+    { "id": "identity", "label": "49 & 50" },
+    { "id": "counter", "label": "Time" },
+    { "id": "timeline", "label": "Story" },
+    { "id": "gallery", "label": "Gallery" },
+    { "id": "letter", "label": "Letter" },
+    { "id": "reasons", "label": "Reasons" },
+    { "id": "starry-night", "label": "Stars" }
+  ],
+  "intro": {
+    "line_one": "Some stories are written by destiny...",
+    "couple_line": "SASIDHAR ❤️ SAMYUKTHA",
+    "subtitle": "Two Roll Numbers. One Beautiful Story.",
+    "button_label": "ENTER OUR WORLD ❤️"
+  },
+  "identity": {
+    "eyebrow": "Our Signature Identity",
+    "heading": "JUST ONE NUMBER APART, A LIFETIME CLOSER.",
+    "message": "Who knew that two roll numbers standing next to each other would become two hearts finding their way to each other?",
+    "final_text": "49 was her number. 50 was mine. Together, we became one beautiful story.",
+    "replay_label": "Replay 49 + 50"
+  },
+  "counter": {
+    "eyebrow": "Counting Every Second",
+    "heading": "Since That First Message",
+    "subtitle": "November 27, 2025 — the day one small hello changed everything."
+  },
+  "timeline": {
+    "eyebrow": "Our Love Story",
+    "heading": "Nine Chapters of Us",
+    "subtitle": "Scroll slowly through the moments that turned two numbers into a home.",
+    "chapters": [
+      {
+        "number": "01",
+        "key": "first-message",
+        "title": "THE FIRST MESSAGE",
+        "date": "November 27, 2025",
+        "mood": "velvet",
+        "motif": "message",
+        "paragraphs": [
+          "Sasidhar messaged Samyuktha for the first time.",
+          "A simple message that became the beginning of a beautiful journey."
+        ],
+        "quote": "Every beautiful story has a beginning. Ours started with one little message."
+      },
+      {
+        "number": "02",
+        "key": "friends-to-special",
+        "title": "FROM FRIENDS TO SOMETHING SPECIAL",
+        "date": "Growing Closer",
+        "mood": "burgundy",
+        "motif": "rings",
+        "paragraphs": [
+          "We started talking as friends.",
+          "Slowly, our conversations became longer, our friendship became stronger, and we started becoming important to each other."
+        ],
+        "quote": "First, we became friends. Then, without even realizing it, we became something special."
+      },
+      {
+        "number": "03",
+        "key": "february-feelings",
+        "title": "FEBRUARY: THE FEELINGS",
+        "date": "February",
+        "mood": "crimson",
+        "motif": "rose",
+        "paragraphs": [
+          "February was when our love story truly started.",
+          "Sasidhar proposed to Samyuktha."
+        ],
+        "quote": "Some feelings are difficult to explain, but impossible to hide."
+      },
+      {
+        "number": "04",
+        "key": "first-hand-touch",
+        "title": "OUR FIRST HAND TOUCH",
+        "date": "A Quiet Turning Point",
+        "mood": "champagne",
+        "motif": "hands",
+        "paragraphs": [
+          "A special memory when we first held hands.",
+          "Warm, gentle, and unforgettable — the kind of moment time quietly slows down to keep."
+        ],
+        "quote": "Sometimes, the smallest touch becomes the biggest memory."
+      },
+      {
+        "number": "05",
+        "key": "april-15",
+        "title": "APRIL 15: HER SPECIAL DAY",
+        "date": "April 15",
+        "mood": "blossom",
+        "motif": "birthday",
+        "paragraphs": [
+          "Samyuktha's birthday.",
+          "Our first outing together.",
+          "We went to a temple and spent beautiful time together."
+        ],
+        "quote": "April 15 — The birthday of my favorite person and one of our most beautiful memories."
+      },
+      {
+        "number": "06",
+        "key": "our-little-world",
+        "title": "OUR LITTLE WORLD",
+        "date": "Outings & Countless Moments",
+        "mood": "velvet",
+        "motif": "polaroid",
+        "paragraphs": [
+          "We went out many times.",
+          "Mall visits, spending time together, laughing, hugging, kissing, and creating countless memories."
+        ],
+        "quote": "Every outing became a memory. Every smile became a reason to fall in love again.",
+        "action": { "label": "View Our Gallery", "href": "#gallery" }
+      },
+      {
+        "number": "07",
+        "key": "difficult-days",
+        "title": "THE DIFFICULT DAYS",
+        "date": "Growing Through Rain",
+        "mood": "rain-to-sun",
+        "motif": "weather",
+        "paragraphs": [
+          "Sometimes relationships have misunderstandings and difficult moments.",
+          "We experienced some emotional challenges, but eventually started understanding each other better."
+        ],
+        "quote": "Not every day was perfect, but every challenge taught us something about understanding and caring for each other."
+      },
+      {
+        "number": "08",
+        "key": "park-day",
+        "title": "THE PARK DAY",
+        "date": "An Unforgettable Day",
+        "mood": "burgundy",
+        "motif": "park",
+        "paragraphs": [
+          "One beautiful day when we went out together.",
+          "We spent time in the park, laughed, explored different places, and shared emotional moments.",
+          "Samyuktha cried that day, but we also laughed a lot.",
+          "Sasidhar dropped her back, and that day became one of our special memories."
+        ],
+        "quote": "Some days are unforgettable, not because everything was perfect, but because of how beautiful they made us feel."
+      },
+      {
+        "number": "09",
+        "key": "our-present",
+        "title": "OUR PRESENT",
+        "date": "Right Now & Always Ahead",
+        "mood": "dawn",
+        "motif": "infinity",
+        "paragraphs": [
+          "Today, we are together, happier, and trying to build something stronger.",
+          "We are not perfect. We are learning, growing, understanding, and choosing to make more beautiful memories together."
+        ],
+        "quote": "Not a perfect love story. Just two hearts choosing each other."
+      }
+    ]
+  },
+  "gallery": {
+    "eyebrow": "Our Memory Gallery",
+    "heading": "Moments Waiting to Be Framed",
+    "subtitle": "Polaroid placeholders until you drop your real photographs into media-optimized/images/ and update content/config.json.",
+    "instructions": "To replace a frame: copy an EXIF-stripped photo into media-optimized/images/ and set its \"image\" path in content/config.json.",
+    "categories": ["All", "Outings", "Celebrations", "Little Moments"],
+    "items": [
+      {
+        "id": "mem-1",
+        "title": "Where It All Began",
+        "date": "November 27, 2025",
+        "category": "Little Moments",
+        "caption": "Placeholder frame — save a screenshot or memory representing our first conversation.",
+        "image": "",
+        "alt": "Placeholder Polaroid frame for our first message memory",
+        "tilt": -2.4,
+        "tone": "burgundy"
+      },
+      {
+        "id": "mem-2",
+        "title": "April 15 · Temple Outing",
+        "date": "April 15",
+        "category": "Celebrations",
+        "caption": "Placeholder frame — replace with a real photo from Samyuktha's birthday outing.",
+        "image": "",
+        "alt": "Placeholder Polaroid frame for April 15 birthday outing",
+        "tilt": 1.8,
+        "tone": "blossom"
+      },
+      {
+        "id": "mem-3",
+        "title": "Mall Days & Laughs",
+        "date": "Our Outings",
+        "category": "Outings",
+        "caption": "Placeholder frame — replace with your favorite mall hangout snapshot.",
+        "image": "",
+        "alt": "Placeholder Polaroid frame for mall outing memory",
+        "tilt": -1.6,
+        "tone": "rose"
+      },
+      {
+        "id": "mem-4",
+        "title": "The Park Day",
+        "date": "Unforgettable Day",
+        "category": "Outings",
+        "caption": "Placeholder frame — replace with a photo from our day exploring the park together.",
+        "image": "",
+        "alt": "Placeholder Polaroid frame for the park day memory",
+        "tilt": 2.3,
+        "tone": "champagne"
+      },
+      {
+        "id": "mem-5",
+        "title": "Just Us, Smiling",
+        "date": "Little Moments",
+        "category": "Little Moments",
+        "caption": "Placeholder frame — replace with a candid selfie you both love.",
+        "image": "",
+        "alt": "Placeholder Polaroid frame for a favorite selfie",
+        "tilt": -2.1,
+        "tone": "midnight"
+      },
+      {
+        "id": "mem-6",
+        "title": "Roll 49 & Roll 50",
+        "date": "Our Identity",
+        "category": "Celebrations",
+        "caption": "Placeholder frame — replace with your favorite photograph together.",
+        "image": "",
+        "alt": "Placeholder Polaroid frame for a favorite photo together",
+        "tilt": 1.4,
+        "tone": "crimson"
+      }
+    ]
+  },
+  "letter": {
+    "eyebrow": "Secret Love Letter",
+    "envelope_title": "A Little Something From My Heart 💌",
+    "envelope_hint": "Tap the wax seal to open",
+    "salutation": "Dear Samyuktha,",
+    "paragraphs": [
+      "I still smile whenever I think about November 27, 2025 — that one simple message I sent you without knowing how deeply you would become part of my everyday life. Back then, we were just roll number 49 and roll number 50. Two people standing next to each other on a list, talking as friends, sharing little updates without realizing something real was quietly growing.",
+      "Somewhere between our long conversations, the jokes, and checking in on each other, you stopped being just a friend and became the person my day looks forward to the most. I still remember how nervous and sure I felt in February when I finally told you how I felt — because keeping it inside didn't feel honest anymore.",
+      "Every memory we made after that means so much to me. Holding your hand for the first time. Celebrating April 15 with you and visiting the temple on our first outing together. Our mall visits, our silly laughs, our hugs, and even the park day where we laughed hard and felt everything honestly before I dropped you back. I love that our memories are real, not just highlight reels.",
+      "I know we haven't always had easy days. Misunderstandings happen, and we've both had moments that felt heavy. What matters to me most is that we stay willing to listen, understand each other properly, and build stronger trust — not walk away when things take patience.",
+      "You mean more to me than I always know how to put into words. Thank you for being in my life, for sharing your smiles and your honest feelings with me, and for choosing us. I want to keep learning with you, taking care of what we have, and making a hundred more quiet and joyful memories together."
+    ],
+    "signoff": "Always yours,",
+    "signature": "Sasidhar (50)",
+    "ps": "P.S. 49 + 50 still feels like my favorite coincidence."
+  },
+  "reasons": {
+    "eyebrow": "Little Truths",
+    "heading": "Reasons Why I Love You",
+    "subtitle": "Tap each card to uncover what my heart keeps noticing about you.",
+    "items": [
+      {
+        "title": "Your Smile",
+        "message": "The second you smile, even a tiring day suddenly feels lighter and completely worth it."
+      },
+      {
+        "title": "Your Laughter",
+        "message": "Hearing you laugh for real — especially during our random jokes — is easily one of my favorite sounds."
+      },
+      {
+        "title": "Your Presence",
+        "message": "Just sitting beside you without saying much still feels calmer than anywhere else."
+      },
+      {
+        "title": "Ordinary Days Turned Special",
+        "message": "A simple walk, a quick outing, or talking about nothing turns into a memory simply because you're there."
+      },
+      {
+        "title": "Our Conversations",
+        "message": "From that first message on November 27 to our longest talks now, I never run out of things I want to tell you."
+      },
+      {
+        "title": "Our Little Memories",
+        "message": "Holding your hand, April 15, our mall visits, the park day — every small piece of us stays close to my heart."
+      },
+      {
+        "title": "The Happiness of Being Together",
+        "message": "We're not trying to be a movie perfection — we're just happy choosing each other, honestly, day by day."
+      }
+    ]
+  },
+  "surprise": {
+    "eyebrow": "One More Thing",
+    "button_label": "OPEN YOUR LITTLE SURPRISE ❤️",
+    "heading": "For You, Samyuktha",
+    "message": "Samyuktha, among all the unexpected things life gave me, meeting you became one of my favorite things.",
+    "footnote": "49 & 50 — always cheering for us."
+  },
+  "starry_night": {
+    "eyebrow": "Under The Same Sky",
+    "quote": "Even under a million stars, my favorite place is beside you.",
+    "hint": "Move across the sky or tap anywhere to send a shooting star."
+  },
+  "music": {
+    "title": "Our Quiet Melody",
+    "artist": "Ambient Nocturne (Replace in config.json)",
+    "album_label": "49 & 50",
+    "src": "",
+    "note": "No copyrighted music included. Add an authorized local file to media-optimized/audio/ and update music.src."
+  },
+  "forever": {
+    "numbers": "49 + 50",
+    "couple_line": "SASIDHAR ❤️ SAMYUKTHA",
+    "lines": [
+      "One message started it.",
+      "One friendship grew into love.",
+      "And a thousand memories are still waiting."
+    ],
+    "final_quote": "OUR STORY IS STILL BEING WRITTEN...",
+    "replay_label": "Watch From The Beginning"
+  }
+}

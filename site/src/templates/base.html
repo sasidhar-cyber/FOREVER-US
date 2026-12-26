@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="{{ cfg.meta.description }}">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#0d0710">
+  <meta property="og:title" content="{{ route.page_title }}">
+  <meta property="og:description" content="{{ cfg.meta.description }}">
+  <meta property="og:type" content="website">
+  <title>{{ route.page_title }}</title>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/intro-hero.css">
+  <link rel="stylesheet" href="/assets/css/interactive.css">
+  <link rel="stylesheet" href="/assets/css/pages.css">
+  <link rel="stylesheet" href="/assets/css/upgrade.css">
+  <link rel="stylesheet" href="/assets/css/cinema-viewer.css">
+  <link rel="stylesheet" href="/assets/css/master-cinema.css">
+  <link rel="stylesheet" href="/assets/css/movie-scene.css">
+</head>
+<body data-page="{{ route.slug }}">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <div class="cursor-glow" data-cursor-glow aria-hidden="true"></div>
+  <div class="page-transition-veil" aria-hidden="true"></div>
+  <div class="route-progress-bar" style="width: {{ ((route_index / total_routes) * 100) | round(1) }}%;" aria-hidden="true"></div>
+
+  <!-- Minimal Global Navigation -->
+  <header class="site-header is-scrolled" data-header>
+    <div class="container header-inner">
+      <a class="brand-mark" href="/" data-transition-link aria-label="49 and 50 Home">
+        <span>{{ cfg.couple.girl_roll }}</span>
+        <svg class="brand-heart" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 21s-7.5-4.7-9.6-9.1C.8 8.3 2.8 4.8 6.4 4.4c2.1-.2 3.9 1 5.6 3.1 1.7-2.1 3.5-3.3 5.6-3.1 3.6.4 5.6 3.9 4 7.5C19.5 16.3 12 21 12 21z"/>
+        </svg>
+        <span>{{ cfg.couple.boy_roll }}</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Chapters">
+        {% for r in routes %}
+        {% if r.path != '/' %}
+        <a href="{{ r.path }}" class="{{ 'is-active' if r.path == route.path else '' }}" data-transition-link>{{ r.label }}</a>
+        {% endif %}
+        {% endfor %}
+      </nav>
+
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer" data-menu-toggle>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Full-Screen Mobile Menu -->
+  <div class="mobile-drawer" id="mobile-drawer" role="dialog" aria-modal="true" aria-label="Chapter menu" aria-hidden="true" data-drawer>
+    <div class="drawer-head">
+      <span class="brand-mark">{{ cfg.meta.brand }} &middot; {{ route_index }} / {{ total_routes }}</span>
+      <button class="icon-circle-btn" type="button" aria-label="Close menu" data-drawer-close>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <nav class="drawer-links" aria-label="Mobile chapters" style="overflow-y:auto; justify-content:flex-start; padding-block:1rem;">
+      {% for r in routes %}
+      <a href="{{ r.path }}" class="{{ 'is-active' if r.path == route.path else '' }}" data-drawer-link data-transition-link style="font-size:1.25rem; min-height:46px;">
+        <span><small style="color:var(--rose-gold); margin-right:0.6rem; font-family:var(--font-sans); font-size:0.72rem;">{{ r.num }}</small>{{ r.label }}</span>
+        <span aria-hidden="true" style="color:var(--pink-soft); font-size:0.9rem;">&rarr;</span>
+      </a>
+      {% endfor %}
+    </nav>
+    <p class="drawer-foot">49 &amp; 50 &middot; Mana Katha</p>
+  </div>
+
+  <main id="main-content">
+    {% block content %}{% endblock %}
+  </main>
+
+  {% if route.path != '/' %}
+  <nav class="chapter-nav" aria-label="Previous and next chapter">
+    <div class="chapter-nav-inner">
+      {% if prev_route %}
+      <a class="chapter-nav-link chapter-nav-prev" href="{{ prev_route.path }}" data-transition-link>
+        <span aria-hidden="true">&larr;</span>
+        <span class="chapter-nav-label">{{ prev_route.label }}</span>
+      </a>
+      {% else %}
+      <span></span>
+      {% endif %}
+
+      <a class="chapter-nav-link chapter-nav-home" href="/" data-transition-link aria-label="Home">
+        <span>Home &middot; {{ route_index }}/{{ total_routes }}</span>
+      </a>
+
+      {% if next_route %}
+      <a class="chapter-nav-link chapter-nav-next" href="{{ next_route.path }}" data-transition-link>
+        <span class="chapter-nav-label">{{ next_route.label }}</span>
+        <span aria-hidden="true">&rarr;</span>
+      </a>
+      {% else %}
+      <span></span>
+      {% endif %}
+    </div>
+  </nav>
+  {% endif %}
+
+  <footer class="site-footer" style="padding-block:1.6rem calc(5.4rem + env(safe-area-inset-bottom));">
+    <p class="footer-love">{{ cfg.meta.footer }}</p>
+    <p class="footer-privacy">49 &amp; 50 &middot; Private Keepsake &middot; Local Only</p>
+  </footer>
+
+  <!-- Persistent Expandable Music Player (No Autoplay) -->
+  <audio preload="none" loop data-music-audio aria-hidden="true"></audio>
+  <aside class="music-player" aria-label="Music player" data-music-player data-music-src="{{ cfg.music.src }}">
+    <div class="music-row">
+      <div class="album-disc" aria-hidden="true">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="#f5cbd6">
+          <path d="M12 21s-7.5-4.7-9.6-9.1C.8 8.3 2.8 4.8 6.4 4.4c2.1-.2 3.9 1 5.6 3.1 1.7-2.1 3.5-3.3 5.6-3.1 3.6.4 5.6 3.9 4 7.5C19.5 16.3 12 21 12 21z"/>
+        </svg>
+      </div>
+      <button class="music-play-btn" type="button" aria-label="Play music" aria-pressed="false" data-music-toggle>
+        <svg data-icon-play width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>
+        <svg data-icon-pause width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="display:none;"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg>
+      </button>
+      <div class="music-meta">
+        <span class="music-title">{{ cfg.music.title }}</span>
+        <span class="music-artist" data-music-status>{{ cfg.music.artist }}</span>
+      </div>
+      <button class="music-expand-btn" type="button" aria-label="Toggle music controls" aria-expanded="false" data-music-expand>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+      </button>
+    </div>
+    <div class="music-drawer" aria-hidden="true" data-music-drawer>
+      <div class="music-progress-row">
+        <span data-music-current>0:00</span>
+        <input class="music-range" type="range" min="0" max="100" value="0" aria-label="Song progress" data-music-progress>
+        <span data-music-duration>3:00</span>
+      </div>
+      <div class="music-volume-row">
+        <button type="button" aria-label="Mute or unmute" data-music-mute style="display:grid; place-items:center; width:26px; height:26px;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+          </svg>
+        </button>
+        <input class="music-range" type="range" min="0" max="100" value="55" aria-label="Volume" data-music-volume>
+        <span data-music-vol-label>55%</span>
+      </div>
+    </div>
+  </aside>
+
+  <div class="secret-toast" role="status" aria-live="polite" data-secret-toast>
+    <p class="secret-toast-badge" data-secret-badge>Secret Memory</p>
+    <p class="secret-toast-msg" data-secret-msg></p>
+  </div>
+
+  <script type="module" src="/assets/js/app.js"></script>
+</body>
+</html>

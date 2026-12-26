@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-shell world-letter" aria-labelledby="letter-page-title">
+  <div class="bokeh-layer" aria-hidden="true"><span class="bokeh-orb bokeh-orb--1" style="background:rgba(243,204,148,0.26);"></span><span class="bokeh-orb bokeh-orb--2" style="background:rgba(200,51,77,0.24);"></span></div>
+  <div class="petal-layer" data-petals aria-hidden="true"></div>
+
+  <div class="container" style="position:relative; z-index:2;">
+    <div class="section-head">
+      <span class="page-num-pill">{{ cfg.letter.eyebrow }}</span>
+      <h1 id="letter-page-title" class="text-rose-grad" style="font-size:var(--text-2xl);">{{ cfg.letter.title }}</h1>
+    </div>
+
+    <div class="envelope-scene" data-envelope-scene style="margin-top:clamp(5.5rem, 11vw, 8rem);">
+      <button class="envelope-trigger" type="button" aria-expanded="false" aria-controls="secret-letter-sheet" data-envelope-toggle>
+        <span class="envelope-flap" aria-hidden="true"></span>
+        <span class="envelope-seal" aria-hidden="true">
+          <span class="seal-text">49&amp;50</span>
+        </span>
+        <span class="envelope-caption" data-envelope-hint>{{ cfg.letter.envelope_hint }}</span>
+      </button>
+
+      <div class="letter-sheet" id="secret-letter-sheet" aria-hidden="true" data-letter-sheet>
+        <article class="letter-paper">
+          {% for para in cfg.letter.paragraphs %}
+          <p {% if loop.first %}class="letter-salutation"{% endif %}>{{ para }}</p>
+          {% endfor %}
+          <p class="letter-signature">{{ cfg.letter.signoff }}<br>{{ cfg.letter.signature }}</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

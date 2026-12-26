@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% from "partials/cinema_stage.html" import cinema_stage %}
+
+{% block content %}
+<section class="page-shell world-you" style="padding-bottom:0;" aria-labelledby="you-title">
+  <div class="bokeh-layer" aria-hidden="true">
+    <span class="bokeh-orb bokeh-orb--1"></span>
+    <span class="bokeh-orb bokeh-orb--2"></span>
+  </div>
+  <div class="petal-layer" data-petals aria-hidden="true"></div>
+
+  <div class="memory-story-head">
+    <span class="page-num-pill">Chapter 10 &middot; For You</span>
+    <h1 id="you-title" class="text-rose-grad" style="font-size:var(--text-2xl);">Nuvvu... Nee Andham... Samyuktha</h1>
+    <p class="section-sub">Nee individual photos, smiles, cute expressions — prathi photo ki oka personal compliment, okati okati full-screen cinema la.</p>
+  </div>
+
+  {{ cinema_stage("stage-solo", sam.solo, "Samyuktha individual full-screen cinema viewer") }}
+</section>
+{% endblock %}

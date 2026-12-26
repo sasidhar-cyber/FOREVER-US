@@ -1,0 +1,457 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- 2. Main Hero Stage -->
+<section id="hero" class="hero-stage" aria-labelledby="hero-title">
+  <div class="aurora-glow" aria-hidden="true"></div>
+  <canvas class="sky-canvas" data-sky="hero" aria-hidden="true"></canvas>
+
+  <div class="container hero-inner">
+    <span class="eyebrow">{{ cfg.couple.girl.roll_number }} &amp; {{ cfg.couple.boy.roll_number }} &middot; {{ cfg.dates.first_message_label }}</span>
+    <h1 id="hero-title" class="hero-title text-rose-grad">
+      {{ cfg.couple.boy.first_name }} <span class="hero-ampersand">&amp;</span> {{ cfg.couple.girl.first_name }}
+    </h1>
+    <p class="section-sub">{{ cfg.site.tagline }}</p>
+    <div class="hero-actions">
+      <a class="btn btn-glow" href="#identity">Begin Our Story</a>
+      <button class="btn btn-outline" type="button" data-replay-intro>Replay Intro</button>
+    </div>
+  </div>
+
+  <a class="scroll-cue" href="#identity" aria-label="Scroll to 49 and 50 section">
+    <span>Scroll</span>
+    <span class="scroll-cue-line" aria-hidden="true"></span>
+  </a>
+</section>
+
+<!-- 3. Signature 49 & 50 Section -->
+<section id="identity" class="section-band band-burgundy" aria-labelledby="identity-heading">
+  <div class="container identity-stage">
+    <span class="eyebrow" data-reveal>{{ cfg.identity.eyebrow }}</span>
+
+    <div class="pair-theatre" data-pair-theatre>
+      <div class="pair-person pair-person--left">
+        <span class="pair-name">{{ cfg.couple.girl.first_name | upper }}</span>
+        <span class="pair-num">{{ cfg.couple.girl.roll_number }}</span>
+        <span class="pair-roll-label">ROLL NO. {{ cfg.couple.girl.roll_number }}</span>
+      </div>
+
+      <div class="pair-heart-core" aria-hidden="true">
+        <span class="pair-heart-halo"></span>
+        <svg class="pair-heart-svg" viewBox="0 0 24 24">
+          <path d="M12 21s-7.5-4.7-9.6-9.1C.8 8.3 2.8 4.8 6.4 4.4c2.1-.2 3.9 1 5.6 3.1 1.7-2.1 3.5-3.3 5.6-3.1 3.6.4 5.6 3.9 4 7.5C19.5 16.3 12 21 12 21z"/>
+        </svg>
+      </div>
+
+      <div class="pair-person pair-person--right">
+        <span class="pair-name">{{ cfg.couple.boy.first_name | upper }}</span>
+        <span class="pair-num">{{ cfg.couple.boy.roll_number }}</span>
+        <span class="pair-roll-label">ROLL NO. {{ cfg.couple.boy.roll_number }}</span>
+      </div>
+    </div>
+
+    <h2 id="identity-heading" class="identity-heading text-rose-grad" data-reveal>
+      {{ cfg.identity.heading }}
+    </h2>
+
+    <div class="identity-copy" data-reveal>
+      <p>{{ cfg.identity.message }}</p>
+      <p class="identity-final">{{ cfg.identity.final_text }}</p>
+    </div>
+
+    <button class="btn btn-outline" type="button" data-replay-pair>
+      {{ cfg.identity.replay_label }}
+    </button>
+  </div>
+</section>
+
+<!-- 4. Live Relationship Counter -->
+<section id="counter" class="section-band band-midnight" aria-labelledby="counter-heading">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <span class="eyebrow">{{ cfg.counter.eyebrow }}</span>
+      <h2 id="counter-heading">{{ cfg.counter.heading }}</h2>
+      <p class="section-sub">{{ cfg.counter.subtitle }}</p>
+    </div>
+
+    <div class="counter-grid" data-live-counter="{{ cfg.dates.first_message_iso }}" data-reveal>
+      <div class="counter-card">
+        <span class="counter-value" data-c="days">0</span>
+        <span class="counter-unit">Days Together</span>
+      </div>
+      <div class="counter-card">
+        <span class="counter-value" data-c="hours">00</span>
+        <span class="counter-unit">Hours</span>
+      </div>
+      <div class="counter-card">
+        <span class="counter-value" data-c="minutes">00</span>
+        <span class="counter-unit">Minutes</span>
+      </div>
+      <div class="counter-card">
+        <span class="counter-value" data-c="seconds">00</span>
+        <span class="counter-unit">Seconds</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Our Love Story — 9-Chapter Vertical Timeline -->
+<section id="timeline" class="section-band band-burgundy" aria-labelledby="timeline-heading">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <span class="eyebrow">{{ cfg.timeline.eyebrow }}</span>
+      <h2 id="timeline-heading">{{ cfg.timeline.heading }}</h2>
+      <p class="section-sub">{{ cfg.timeline.subtitle }}</p>
+    </div>
+
+    <div class="timeline-wrap" data-timeline>
+      <div class="timeline-track" aria-hidden="true">
+        <div class="timeline-progress" data-timeline-progress></div>
+      </div>
+
+      {% for ch in cfg.timeline.chapters %}
+      <article
+        id="chapter-{{ ch.number }}"
+        class="chapter-card mood-{{ ch.mood }}"
+        data-reveal
+        {% if ch.motif == 'weather' %}data-weather-card{% endif %}
+      >
+        <span class="chapter-node" aria-hidden="true"></span>
+
+        {% if ch.motif == 'weather' %}
+        <canvas class="rain-canvas" data-rain-canvas aria-hidden="true"></canvas>
+        <div class="sun-bloom" aria-hidden="true"></div>
+        {% endif %}
+
+        <div class="chapter-layout">
+          <div class="chapter-body">
+            <div class="chapter-meta-row">
+              <span class="chapter-badge">Chapter {{ ch.number }}</span>
+              <span class="chapter-date">{{ ch.date }}</span>
+            </div>
+
+            <h3 class="chapter-title">{{ ch.title }}</h3>
+
+            {% for para in ch.paragraphs %}
+            <p>{{ para }}</p>
+            {% endfor %}
+
+            <blockquote class="chapter-quote">&ldquo;{{ ch.quote }}&rdquo;</blockquote>
+
+            {% if ch.action %}
+            <a class="btn btn-outline" style="align-self: flex-start; margin-top: 0.4rem;" href="{{ ch.action.href }}">
+              {{ ch.action.label }}
+            </a>
+            {% endif %}
+
+            {% if ch.motif == 'weather' %}
+            <button class="weather-toggle" type="button" aria-pressed="false" data-weather-toggle>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/>
+              </svg>
+              <span data-weather-label>Let the rain turn to sunshine</span>
+            </button>
+            {% endif %}
+          </div>
+
+          <div class="chapter-art" aria-hidden="true">
+            {% if ch.motif == 'message' %}
+            <svg viewBox="0 0 220 120" fill="none">
+              <rect x="26" y="22" width="128" height="44" rx="18" fill="rgba(217,164,147,0.12)" stroke="#d9a493" stroke-width="1.4"/>
+              <path d="M46 66l-8 14 18-10" fill="rgba(217,164,147,0.12)" stroke="#d9a493" stroke-width="1.4" stroke-linejoin="round"/>
+              <line x1="48" y1="39" x2="122" y2="39" stroke="#f5cbd6" stroke-width="2" stroke-linecap="round" stroke-opacity="0.7"/>
+              <line x1="48" y1="51" x2="98" y2="51" stroke="#f3e6d3" stroke-width="2" stroke-linecap="round" stroke-opacity="0.45"/>
+              <circle cx="176" cy="82" r="14" fill="rgba(200,51,77,0.28)" stroke="#f5cbd6" stroke-width="1.2"/>
+              <path d="M176 88s-6-3.8-6-7.6c0-1.9 1.5-3.4 3.3-3.4 1.2 0 2.1.7 2.7 1.6.6-.9 1.5-1.6 2.7-1.6 1.8 0 3.3 1.5 3.3 3.4 0 3.8-6 7.6-6 7.6z" fill="#f5cbd6"/>
+            </svg>
+            {% elif ch.motif == 'rings' %}
+            <svg viewBox="0 0 220 120" fill="none">
+              <circle cx="88" cy="60" r="38" stroke="#d9a493" stroke-width="1.6" stroke-opacity="0.7"/>
+              <circle cx="132" cy="60" r="38" stroke="#f5cbd6" stroke-width="1.6" stroke-opacity="0.8"/>
+              <circle cx="110" cy="60" r="6" fill="#c8334d" fill-opacity="0.8"/>
+              <circle cx="110" cy="60" r="16" stroke="#f3e6d3" stroke-width="0.9" stroke-opacity="0.45"/>
+            </svg>
+            {% elif ch.motif == 'rose' %}
+            <svg viewBox="0 0 220 120" fill="none">
+              <defs><radialGradient id="febGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#c8334d" stop-opacity="0.55"/><stop offset="100%" stop-color="#c8334d" stop-opacity="0"/></radialGradient></defs>
+              <circle cx="110" cy="60" r="52" fill="url(#febGlow)"/>
+              <path d="M110 88S78 68 78 46c0-10.5 8.2-18 17.6-18 6.4 0 11.4 3.5 14.4 8.8 3-5.3 8-8.8 14.4-8.8C133.8 28 142 35.5 142 46c0 22-32 42-32 42z" stroke="#f5cbd6" stroke-width="1.6" fill="rgba(200,51,77,0.28)"/>
+              <text x="110" y="61" text-anchor="middle" fill="#f3e6d3" font-family="Georgia, serif" font-size="13" letter-spacing="3">FEB</text>
+            </svg>
+            {% elif ch.motif == 'hands' %}
+            <!-- Bespoke Artistic Hands Gently Reaching Together -->
+            <svg viewBox="0 0 260 130" fill="none">
+              <defs>
+                <radialGradient id="touchGlow" cx="50%" cy="52%" r="36%">
+                  <stop offset="0%" stop-color="#f5cbd6" stop-opacity="0.72"/>
+                  <stop offset="45%" stop-color="#d9a493" stop-opacity="0.28"/>
+                  <stop offset="100%" stop-color="#d9a493" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <circle cx="130" cy="68" r="58" fill="url(#touchGlow)"/>
+              <!-- Left Hand Silhouette -->
+              <path d="M14 82 C40 76, 68 72, 92 67 C104 64, 114 64, 124 66 C128 67, 130 70, 126 73 C119 76, 108 77, 101 79 C110 80, 118 82, 116 86 C114 90, 99 90, 88 90 C68 91, 42 97, 14 102"
+                    stroke="#f3e6d3" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="rgba(217,164,147,0.1)"/>
+              <!-- Right Hand Silhouette -->
+              <path d="M246 82 C220 76, 192 72, 168 67 C156 64, 146 64, 136 66 C132 67, 130 70, 134 73 C141 76, 152 77, 159 79 C150 80, 142 82, 144 86 C146 90, 161 90, 172 90 C192 91, 218 97, 246 102"
+                    stroke="#f5cbd6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="rgba(245,203,214,0.1)"/>
+              <circle cx="130" cy="69" r="3.5" fill="#faf3ea"/>
+              <circle cx="130" cy="69" r="10" stroke="#f5cbd6" stroke-width="0.9" stroke-opacity="0.55"/>
+            </svg>
+            {% elif ch.motif == 'birthday' %}
+            <!-- Soft Pink Floral & Temple Lamp (Diya) -->
+            <svg viewBox="0 0 220 120" fill="none">
+              <defs><radialGradient id="lampGlow" cx="50%" cy="46%" r="42%"><stop offset="0%" stop-color="#f7dca0" stop-opacity="0.72"/><stop offset="50%" stop-color="#f5cbd6" stop-opacity="0.22"/><stop offset="100%" stop-color="#f5cbd6" stop-opacity="0"/></radialGradient></defs>
+              <circle cx="110" cy="54" r="46" fill="url(#lampGlow)"/>
+              <path d="M110 26 C116 38, 120 46, 110 56 C100 46, 104 38, 110 26 Z" fill="#f7dca0"/>
+              <path d="M68 68 C82 64, 138 64, 152 68 C148 86, 132 94, 110 94 C88 94, 72 86, 68 68 Z" stroke="#d9a493" stroke-width="1.6" fill="rgba(217,164,147,0.16)"/>
+              <path d="M50 86 Q60 72 70 86 Q60 92 50 86Z" fill="rgba(245,203,214,0.3)" stroke="#f5cbd6" stroke-width="1"/>
+              <path d="M150 86 Q160 72 170 86 Q160 92 150 86Z" fill="rgba(245,203,214,0.3)" stroke="#f5cbd6" stroke-width="1"/>
+            </svg>
+            {% elif ch.motif == 'polaroid' %}
+            <div class="mini-polaroids">
+              <div class="mini-polaroid"><span class="tone-rose"></span></div>
+              <div class="mini-polaroid"><span class="tone-blossom"></span></div>
+              <div class="mini-polaroid"><span class="tone-burgundy"></span></div>
+            </div>
+            {% elif ch.motif == 'weather' %}
+            <svg viewBox="0 0 220 120" fill="none">
+              <circle cx="144" cy="44" r="18" fill="rgba(243,214,152,0.22)" stroke="#f3d698" stroke-width="1.4"/>
+              <path d="M62 76h64a18 18 0 0 0 2-35.8A24 24 0 0 0 82 36a19 19 0 0 0-20 40z" fill="rgba(164,182,210,0.14)" stroke="#c7d5ea" stroke-width="1.4"/>
+              <line x1="78" y1="86" x2="72" y2="100" stroke="#a6bddb" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="98" y1="86" x2="92" y2="100" stroke="#a6bddb" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="118" y1="86" x2="112" y2="100" stroke="#f3d698" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.7"/>
+            </svg>
+            {% elif ch.motif == 'park' %}
+            <!-- Twilight Park Bench & Glowing Lantern -->
+            <svg viewBox="0 0 220 120" fill="none">
+              <defs><radialGradient id="lanternGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#f3d698" stop-opacity="0.65"/><stop offset="100%" stop-color="#f3d698" stop-opacity="0"/></radialGradient></defs>
+              <line x1="18" y1="96" x2="202" y2="96" stroke="#d9a493" stroke-opacity="0.4" stroke-width="1.2"/>
+              <circle cx="66" cy="42" r="24" fill="url(#lanternGlow)"/>
+              <line x1="66" y1="96" x2="66" y2="44" stroke="#d9a493" stroke-width="1.8"/>
+              <rect x="59" y="34" width="14" height="14" rx="3" fill="rgba(247,220,160,0.5)" stroke="#f3e6d3" stroke-width="1.2"/>
+              <rect x="98" y="70" width="66" height="10" rx="2" stroke="#f5cbd6" stroke-width="1.3" fill="rgba(245,203,214,0.08)"/>
+              <line x1="106" y1="80" x2="106" y2="96" stroke="#d9a493" stroke-width="1.5"/>
+              <line x1="154" y1="80" x2="154" y2="96" stroke="#d9a493" stroke-width="1.5"/>
+              <circle cx="176" cy="54" r="18" stroke="#e89db3" stroke-opacity="0.35" fill="rgba(245,203,214,0.06)"/>
+              <line x1="176" y1="72" x2="176" y2="96" stroke="#d9a493" stroke-opacity="0.55" stroke-width="1.5"/>
+            </svg>
+            {% else %}
+            <svg viewBox="0 0 220 120" fill="none">
+              <path d="M110 60C96 42 78 32 60 32C42 32 28 44.5 28 60C28 75.5 42 88 60 88C78 88 96 78 110 60C124 42 142 32 160 32C178 32 192 44.5 192 60C192 75.5 178 88 160 88C142 88 124 78 110 60Z"
+                    stroke="#f5cbd6" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="110" cy="60" r="4" fill="#f3e6d3"/>
+            </svg>
+            {% endif %}
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 7. Our Memory Gallery (Polaroid Style + Lightbox) -->
+<section id="gallery" class="section-band band-midnight" aria-labelledby="gallery-heading">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <span class="eyebrow">{{ cfg.gallery.eyebrow }}</span>
+      <h2 id="gallery-heading">{{ cfg.gallery.heading }}</h2>
+      <p class="section-sub">{{ cfg.gallery.subtitle }}</p>
+    </div>
+
+    <div class="gallery-filters" role="tablist" aria-label="Filter memories by category">
+      {% for cat in cfg.gallery.categories %}
+      <button
+        class="filter-pill {{ 'is-active' if loop.first else '' }}"
+        type="button"
+        role="tab"
+        aria-selected="{{ 'true' if loop.first else 'false' }}"
+        data-gallery-filter="{{ cat }}"
+      >{{ cat }}</button>
+      {% endfor %}
+    </div>
+
+    <div class="polaroid-grid" data-gallery-grid>
+      {% for item in cfg.gallery["items"] %}
+      <button
+        type="button"
+        class="polaroid-card"
+        style="--tilt: {{ item.tilt }}deg;"
+        data-gallery-item
+        data-category="{{ item.category }}"
+        data-index="{{ loop.index0 }}"
+        data-title="{{ item.title }}"
+        data-date="{{ item.date }}"
+        data-caption="{{ item.caption }}"
+        data-image="{{ item.image }}"
+        data-tone="{{ item.tone }}"
+        aria-label="Open memory frame: {{ item.title }}"
+      >
+        <div class="polaroid-photo-wrap tone-{{ item.tone }}">
+          {% if item.image %}
+          <img src="{{ item.image }}" alt="{{ item.alt }}" loading="lazy" decoding="async">
+          {% else %}
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#f5cbd6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="m21 16-5-5L5 21"/>
+          </svg>
+          <span class="placeholder-label">Placeholder Frame</span>
+          <span class="placeholder-sub">Add your real photo</span>
+          {% endif %}
+        </div>
+        <div class="polaroid-caption">
+          <span class="polaroid-title">{{ item.title }}</span>
+          <span class="polaroid-date">{{ item.date }} &middot; {{ item.category }}</span>
+        </div>
+      </button>
+      {% endfor %}
+    </div>
+
+    <p class="gallery-note">{{ cfg.gallery.instructions }}</p>
+  </div>
+</section>
+
+<!-- 8. Secret Love Letter (Animated Envelope) -->
+<section id="letter" class="section-band band-burgundy" aria-labelledby="letter-heading">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <span class="eyebrow">{{ cfg.letter.eyebrow }}</span>
+      <h2 id="letter-heading">{{ cfg.letter.envelope_title }}</h2>
+    </div>
+
+    <div class="envelope-scene" data-envelope-scene>
+      <button class="envelope-trigger" type="button" aria-expanded="false" aria-controls="secret-letter-sheet" data-envelope-toggle>
+        <span class="envelope-flap" aria-hidden="true"></span>
+        <span class="envelope-seal" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="#faf3ea">
+            <path d="M12 21s-7.5-4.7-9.6-9.1C.8 8.3 2.8 4.8 6.4 4.4c2.1-.2 3.9 1 5.6 3.1 1.7-2.1 3.5-3.3 5.6-3.1 3.6.4 5.6 3.9 4 7.5C19.5 16.3 12 21 12 21z"/>
+          </svg>
+        </span>
+        <span class="envelope-caption" data-envelope-hint>{{ cfg.letter.envelope_hint }}</span>
+      </button>
+
+      <div class="letter-sheet" id="secret-letter-sheet" aria-hidden="true" data-letter-sheet>
+        <article class="letter-paper">
+          <p class="letter-salutation">{{ cfg.letter.salutation }}</p>
+          {% for p in cfg.letter.paragraphs %}
+          <p>{{ p }}</p>
+          {% endfor %}
+          <p class="letter-signature">{{ cfg.letter.signoff }}<br>{{ cfg.letter.signature }}</p>
+          <p class="letter-ps">{{ cfg.letter.ps }}</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. Reasons Why I Love You -->
+<section id="reasons" class="section-band band-midnight" aria-labelledby="reasons-heading">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <span class="eyebrow">{{ cfg.reasons.eyebrow }}</span>
+      <h2 id="reasons-heading">{{ cfg.reasons.heading }}</h2>
+      <p class="section-sub">{{ cfg.reasons.subtitle }}</p>
+    </div>
+
+    <div class="reasons-status">
+      <span data-reasons-count>0 of {{ cfg.reasons["items"] | length }} opened</span>
+      <button class="btn btn-outline" type="button" data-reasons-reveal-all>Reveal All</button>
+    </div>
+
+    <div class="reasons-grid">
+      {% for r in cfg.reasons["items"] %}
+      <button class="reason-card" type="button" aria-pressed="false" data-reason-card>
+        <span class="reason-inner">
+          <span class="reason-face reason-front">
+            <span class="reason-num">0{{ loop.index }}</span>
+            <span class="reason-title">{{ r.title }}</span>
+            <span class="reason-tap">Tap to reveal</span>
+          </span>
+          <span class="reason-face reason-back">
+            {{ r.message }}
+          </span>
+        </span>
+      </button>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 10. Special Surprise Trigger -->
+<section id="surprise" class="section-band band-burgundy" aria-labelledby="surprise-heading">
+  <div class="container surprise-center" data-reveal>
+    <span class="eyebrow">{{ cfg.surprise.eyebrow }}</span>
+    <h2 id="surprise-heading">{{ cfg.surprise.heading }}</h2>
+    <button class="btn btn-glow" type="button" data-open-surprise>
+      <span>{{ cfg.surprise.button_label }}</span>
+    </button>
+  </div>
+</section>
+
+<!-- 12. Interactive Starry Night Section -->
+<section id="starry-night" class="starry-section" aria-labelledby="starry-heading" data-starry-section>
+  <canvas class="sky-canvas" data-starry-canvas aria-hidden="true"></canvas>
+  <div class="starry-content">
+    <span class="eyebrow">{{ cfg.starry_night.eyebrow }}</span>
+    <h2 id="starry-heading" class="starry-quote">&ldquo;{{ cfg.starry_night.quote }}&rdquo;</h2>
+    <p style="font-size: var(--text-xs); letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-muted);">
+      {{ cfg.starry_night.hint }}
+    </p>
+  </div>
+</section>
+
+<!-- 13. Final Section — Our Forever -->
+<section id="forever" class="forever-section" aria-labelledby="forever-heading">
+  <div class="container forever-inner">
+    <p class="forever-numbers text-rose-grad" data-reveal>{{ cfg.forever.numbers }}</p>
+    <svg class="forever-heart" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 21s-7.5-4.7-9.6-9.1C.8 8.3 2.8 4.8 6.4 4.4c2.1-.2 3.9 1 5.6 3.1 1.7-2.1 3.5-3.3 5.6-3.1 3.6.4 5.6 3.9 4 7.5C19.5 16.3 12 21 12 21z"/>
+    </svg>
+    <h2 id="forever-heading" data-reveal>{{ cfg.forever.couple_line }}</h2>
+    <div class="forever-lines" data-reveal>
+      {% for line in cfg.forever.lines %}
+      <p>{{ line }}</p>
+      {% endfor %}
+    </div>
+    <p class="forever-closing" data-reveal>{{ cfg.forever.final_quote }}</p>
+    <button class="btn btn-outline" type="button" data-replay-intro>{{ cfg.forever.replay_label }}</button>
+  </div>
+</section>
+
+<!-- Lightbox Dialog -->
+<div class="lightbox" role="dialog" aria-modal="true" aria-label="Memory lightbox" aria-hidden="true" data-lightbox>
+  <div class="lightbox-shell">
+    <div class="lightbox-top">
+      <span data-lb-counter>1 / 6</span>
+      <button class="icon-circle-btn" type="button" aria-label="Close lightbox" data-lb-close>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="lightbox-stage" data-lb-stage></div>
+    <div>
+      <h3 data-lb-title style="font-size: 1.35rem;"></h3>
+      <p data-lb-date style="font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--pink-soft); margin-top: 0.25rem;"></p>
+      <p data-lb-caption style="margin-top: 0.5rem; font-size: 0.92rem;"></p>
+    </div>
+    <div class="lightbox-controls">
+      <button class="btn btn-outline" type="button" data-lb-prev>&larr; Prev</button>
+      <button class="btn btn-outline" type="button" data-lb-next>Next &rarr;</button>
+    </div>
+  </div>
+</div>
+
+<!-- Special Surprise Modal -->
+<div class="surprise-modal" role="dialog" aria-modal="true" aria-labelledby="surprise-modal-title" aria-hidden="true" data-surprise-modal>
+  <div class="surprise-card">
+    <button class="icon-circle-btn" type="button" aria-label="Close surprise" style="position:absolute; top:1rem; right:1rem;" data-close-surprise>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <svg class="surprise-heart" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 21s-7.5-4.7-9.6-9.1C.8 8.3 2.8 4.8 6.4 4.4c2.1-.2 3.9 1 5.6 3.1 1.7-2.1 3.5-3.3 5.6-3.1 3.6.4 5.6 3.9 4 7.5C19.5 16.3 12 21 12 21z"/>
+    </svg>
+    <h2 id="surprise-modal-title" class="eyebrow">{{ cfg.surprise.heading }}</h2>
+    <p class="surprise-quote">&ldquo;{{ cfg.surprise.message }}&rdquo;</p>
+    <p style="font-size: var(--text-xs); letter-spacing: 0.18em; text-transform: uppercase; color: var(--rose-gold-light);">{{ cfg.surprise.footnote }}</p>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,65 @@
+/* ==========================================================================
+   49 & 50 — Dreamy Blue + Pink Romantic Design Tokens
+   Sky blue · Baby blue · Soft lavender · Pastel pink · Rose pink · Peach · Silver
+   ========================================================================== */
+
+:root {
+  /* Blue + Pink Romantic Palette */
+  --sky-blue: #9ad4ff;
+  --baby-blue: #cfeaff;
+  --ice-blue: #eaf6ff;
+  --periwinkle: #a9b8ff;
+  --lavender: #d9c6ff;
+  --lavender-soft: #f0e8ff;
+  --pastel-pink: #ffc7dd;
+  --blush-pink: #ffe4ef;
+  --rose-pink: #ff7fb0;
+  --rose-deep: #d94a86;
+  --peach-soft: #ffd9c7;
+  --silver: #e7eef8;
+  --soft-gold: #f5d89e;
+  --pure-white: #ffffff;
+
+  /* High-Contrast Legible Ink on Light/Dreamy Surfaces */
+  --ink-primary: #2b2342;
+  --ink-secondary: #4c4168;
+  --ink-muted: #6f638d;
+  --ink-on-dark: #ffffff;
+
+  /* Frosted Glass Surfaces */
+  --glass-white: rgba(255, 255, 255, 0.72);
+  --glass-strong: rgba(255, 255, 255, 0.86);
+  --glass-pink: rgba(255, 224, 238, 0.56);
+  --glass-blue: rgba(214, 238, 255, 0.56);
+  --line-glass: rgba(255, 255, 255, 0.78);
+  --line-rose: rgba(255, 127, 176, 0.34);
+  --line-blue: rgba(120, 178, 255, 0.34);
+
+  /* Romantic Gradients */
+  --grad-title: linear-gradient(120deg, #2d66c8 0%, #9b4dca 48%, #e2468b 100%);
+  --grad-btn: linear-gradient(125deg, #5ca8ff 0%, #b378f5 50%, #ff6fa8 100%);
+  --grad-heart: linear-gradient(145deg, #d7f0ff 0%, #ffadd0 48%, #ff5c99 100%);
+
+  /* Typography */
+  --font-display: "Cormorant Garamond", "C059", "Bitstream Charter", "Iowan Old Style", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Adwaita Sans", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --font-letter: "C059", "Bitstream Charter", "Iowan Old Style", Georgia, serif;
+
+  /* Layout */
+  --header-h: 4.15rem;
+  --r-sm: 0.55rem;
+  --r-md: 1rem;
+  --r-lg: 1.5rem;
+  --r-pill: 999px;
+
+  /* Soft Dreamy Shadows */
+  --shadow-dream: 0 20px 52px rgba(96, 86, 165, 0.18), 0 4px 16px rgba(255, 127, 176, 0.14);
+  --shadow-card: 0 12px 32px rgba(102, 108, 180, 0.14);
+  --shadow-pink: 0 12px 34px rgba(255, 105, 168, 0.28);
+  --shadow-blue: 0 12px 34px rgba(92, 168, 255, 0.28);
+
+  /* Motion */
+  --ease-dream: cubic-bezier(0.22, 1, 0.36, 1);
+
+  color-scheme: light;
+}

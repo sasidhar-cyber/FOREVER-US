@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-shell world-friendship" aria-labelledby="friend-title">
+  <div class="bokeh-layer" aria-hidden="true"><span class="bokeh-orb bokeh-orb--1"></span><span class="bokeh-orb bokeh-orb--2"></span></div>
+  <div class="container">
+    <div class="section-head">
+      <span class="page-num-pill">{{ cfg.friendship.eyebrow }}</span>
+      <h1 id="friend-title" class="text-rose-grad" style="font-size:var(--text-2xl);">{{ cfg.friendship.title }}</h1>
+    </div>
+
+    <div class="floating-words" aria-label="Friendship memories">
+      {% for w in cfg.friendship.floating_words %}
+      <span class="float-word">{{ w }}</span>
+      {% endfor %}
+    </div>
+
+    <div class="scrapbook-split">
+      <div class="highlight-card" style="display:flex; flex-direction:column; gap:1.1rem;" data-reveal>
+        <p style="font-size:1.05rem; color:var(--champagne); line-height:1.85;">{{ cfg.friendship.story_1 }}</p>
+        <blockquote class="chapter-quote">&ldquo;{{ cfg.friendship.story_2 }}&rdquo;</blockquote>
+        <div style="margin-top:0.5rem;">
+          <a class="btn btn-glow" href="/love-story" data-transition-link>{{ cfg.friendship.button }}</a>
+        </div>
+      </div>
+
+      <div>
+        {% for p in photos.get("friendship", []) %}
+        <figure class="media-card-clean" style="transform:rotate(2deg); max-width:22rem; margin-inline:auto;">
+          <img src="{{ p.web_path }}" alt="{{ p.alt }}" style="aspect-ratio:3/4; object-position:50% 20%;">
+          <figcaption>{{ p.caption }}</figcaption>
+        </figure>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

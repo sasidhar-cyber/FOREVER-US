@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% from "partials/movie_theatre.html" import movie_theatre %}
+
+{% block content %}
+<section class="page-shell page-shell--centered world-studio" aria-labelledby="memories-hub-title">
+  <div class="bokeh-layer" aria-hidden="true">
+    <span class="bokeh-orb bokeh-orb--1"></span>
+    <span class="bokeh-orb bokeh-orb--2"></span>
+  </div>
+  <div class="container" style="position:relative; z-index:2;">
+    <div class="section-head" style="margin-bottom:1.25rem;">
+      <span class="page-num-pill">Chapter 08 &middot; Other Sweet Memories</span>
+      <h1 id="memories-hub-title" class="text-rose-grad" style="font-size:var(--text-2xl);">Choose A Memory Scene</h1>
+      <p class="section-sub">Prathi folder oka separate full-screen movie. Card meedha click chesi cinema start cheyyi.</p>
+    </div>
+
+    <div class="chapter-selector-grid">
+      <button class="selector-card" type="button" data-open-chapter="modal-first">
+        <span class="selector-card-bg" style="background-image:url('{{ sam.first[0].src }}');"></span>
+        <span class="selector-card-scrim"></span>
+        <span class="selector-card-body">
+          <span class="page-num-pill" style="align-self:flex-start;">{{ sam.first | length }} Scenes</span>
+          <span style="font-family:var(--font-display); font-size:1.75rem; color:#faf3ea;">First Memories</span>
+          <span style="font-size:0.86rem; color:var(--champagne-muted);">Mana `first` folder lo unna clicks &amp; video.</span>
+        </span>
+      </button>
+
+      <button class="selector-card" type="button" data-open-chapter="modal-oct15">
+        <span class="selector-card-bg" style="background-image:url('{{ sam.oct15[0].src }}');"></span>
+        <span class="selector-card-scrim"></span>
+        <span class="selector-card-body">
+          <span class="page-num-pill" style="align-self:flex-start;">{{ sam.oct15 | length }} Scenes</span>
+          <span style="font-family:var(--font-display); font-size:1.75rem; color:#faf3ea;">Oct 15 &middot; Venkatapuram Road</span>
+          <span style="font-size:0.86rem; color:var(--champagne-muted);">Greenery kindha calm afternoon vibes.</span>
+        </span>
+      </button>
+
+      <button class="selector-card" type="button" data-open-chapter="modal-nov6">
+        <span class="selector-card-bg" style="background-image:url('{{ sam.nov6[0].src }}');"></span>
+        <span class="selector-card-scrim"></span>
+        <span class="selector-card-body">
+          <span class="page-num-pill" style="align-self:flex-start;">{{ sam.nov6 | length }} Scenes</span>
+          <span style="font-family:var(--font-display); font-size:1.75rem; color:#faf3ea;">Nov 6 &middot; Jungle Book</span>
+          <span style="font-size:0.86rem; color:var(--champagne-muted);">Mana hands kalisina real frame, hills &amp; videos.</span>
+        </span>
+      </button>
+    </div>
+
+    <div style="margin-top:2rem; display:flex; flex-wrap:wrap; justify-content:center; gap:0.85rem;">
+      <a class="btn btn-glow" href="/mamandur" data-transition-link>Oct 26 Mamandur ({{ sam.oct26 | length }}) &rarr;</a>
+      <a class="btn btn-outline" href="/malli-happy-days" data-transition-link>Dec 10 Bike Chapter ({{ sam.dec10 | length }}) &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<!-- Full-Viewport Movie Overlays (Zero stacked page clutter!) -->
+<div class="movie-modal-overlay" id="modal-first" role="dialog" aria-modal="true" aria-label="First Memories movie">
+  {{ movie_theatre("movie-first", "studio", "First Folder", "First Memories Together", "Mana `first` folder lo save chesukunna cute smiles, trees, and special video clip.", "Start First Scene →", sam.first, close_modal=True) }}
+</div>
+
+<div class="movie-modal-overlay" id="modal-oct15" role="dialog" aria-modal="true" aria-label="Oct 15 Venkatapuram Road movie">
+  {{ movie_theatre("movie-oct15", "mamandur", "October 15", "Venkatapuram Road", "Oct 15 — greenery kindha manam iddaram calm ga spend chesina afternoon.", "Start Oct 15 Scene →", sam.oct15, close_modal=True) }}
+</div>
+
+<div class="movie-modal-overlay" id="modal-nov6" role="dialog" aria-modal="true" aria-label="Nov 6 Jungle Book movie">
+  {{ movie_theatre("movie-nov6", "studio", "November 6", "Jungle Book", "Nov 6 — mana hands kalisina real frame, misty hills, and monochrome closeness.", "Start Nov 6 Scene →", sam.nov6, close_modal=True) }}
+</div>
+{% endblock %}

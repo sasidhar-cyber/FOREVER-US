@@ -1,0 +1,251 @@
+/* ==========================================================================
+   49 & 50 — One-At-A-Time Full-Screen Cinematic Memory Viewer
+   Zero ordinary grids. Every photo & video gets its own stage & reveal FX.
+   ========================================================================== */
+
+.memory-chapter-block {
+  position: relative;
+  padding-block: clamp(3.5rem, 7vw, 5.5rem);
+  padding-inline: var(--gutter);
+  border-top: 1px solid rgba(217, 164, 147, 0.14);
+  overflow: hidden;
+}
+
+.memory-chapter-block--first {
+  background: radial-gradient(ellipse 75% 55% at 20% 25%, rgba(245, 203, 214, 0.14), transparent 62%), #0c0711;
+}
+.memory-chapter-block--oct15 {
+  background: radial-gradient(ellipse 72% 50% at 78% 22%, rgba(217, 164, 147, 0.18), transparent 60%), #120b12;
+}
+.memory-chapter-block--oct26 {
+  background: radial-gradient(ellipse 76% 52% at 50% 15%, rgba(72, 130, 96, 0.14), transparent 62%), linear-gradient(180deg, #0b100e 0%, #160c14 100%);
+}
+.memory-chapter-block--nov6 {
+  background: radial-gradient(ellipse 74% 52% at 30% 20%, rgba(168, 128, 108, 0.16), transparent 60%), linear-gradient(180deg, #100c10 0%, #1b0b14 100%);
+}
+.memory-chapter-block--solo {
+  background: radial-gradient(ellipse 74% 52% at 50% 20%, rgba(245, 203, 214, 0.2), transparent 62%), linear-gradient(180deg, #160913 0%, #240c1a 55%, #120710 100%);
+}
+.memory-chapter-block--special {
+  background: radial-gradient(ellipse 72% 50% at 50% 28%, rgba(200, 51, 77, 0.24), transparent 60%), linear-gradient(180deg, #12060c 0%, #220813 100%);
+}
+
+.cinema-stage {
+  position: relative;
+  max-width: 62rem;
+  margin: 2rem auto 0;
+  border-radius: 1.5rem;
+  border: 1px solid rgba(245, 203, 214, 0.26);
+  background: rgba(8, 5, 10, 0.86);
+  overflow: hidden;
+  box-shadow: var(--shadow-deep), 0 0 60px rgba(200, 51, 77, 0.14);
+}
+
+/* Blurred ambient halo derived dynamically from current photo/poster */
+.cinema-ambient {
+  position: absolute;
+  inset: -12%;
+  background-size: cover;
+  background-position: center;
+  filter: blur(42px) brightness(0.36) saturate(1.25);
+  transform: scale(1.1);
+  transition: background-image 0.65s ease, opacity 0.65s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.cinema-flash {
+  position: absolute;
+  inset: 0;
+  background: #fff6ed;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 10;
+  transition: opacity 0.4s ease-out;
+}
+.cinema-flash.is-on { opacity: 0.62; transition: opacity 0.05s ease-in; }
+
+.cinema-topbar {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.9rem 1.25rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--champagne);
+  background: linear-gradient(180deg, rgba(8, 5, 10, 0.72), transparent);
+}
+
+.cinema-badge-fx {
+  padding: 0.25rem 0.7rem;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line-rose);
+  background: rgba(24, 10, 18, 0.65);
+  font-size: 0.65rem;
+  color: var(--pink-soft);
+}
+
+.cinema-viewport {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  min-height: clamp(20rem, 62svh, 36rem);
+  max-height: 70svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem clamp(0.75rem, 3vw, 2rem);
+  perspective: 1200px;
+  cursor: pointer;
+}
+
+.cinema-media-frame {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  max-height: 64svh;
+  transform-style: preserve-3d;
+}
+
+.cinema-media-frame img,
+.cinema-media-frame video {
+  max-width: 100%;
+  max-height: 62svh;
+  width: auto;
+  height: auto;
+  border-radius: 12px;
+  object-fit: contain;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.68);
+  display: block;
+}
+
+/* 6 Distinct Reveal Transitions */
+.cinema-media-frame[data-fx="zoom"] {
+  animation: fx-zoom 1.05s var(--ease-cinema) both;
+}
+@keyframes fx-zoom {
+  from { opacity: 0; transform: scale(1.12); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.cinema-media-frame[data-fx="blur"] {
+  animation: fx-blur 1.05s var(--ease-cinema) both;
+}
+@keyframes fx-blur {
+  from { opacity: 0; filter: blur(18px); transform: scale(0.96); }
+  to { opacity: 1; filter: blur(0); transform: scale(1); }
+}
+
+.cinema-media-frame[data-fx="flash"] {
+  animation: fx-flash 0.7s var(--ease-cinema) both;
+}
+@keyframes fx-flash {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.cinema-media-frame[data-fx="film"] {
+  padding: 0.55rem 0.9rem;
+  border-radius: 6px;
+  background: rgba(14, 10, 14, 0.92);
+  border-top: 4px dashed rgba(243, 230, 211, 0.45);
+  border-bottom: 4px dashed rgba(243, 230, 211, 0.45);
+  animation: fx-film 0.9s var(--ease-cinema) both;
+}
+@keyframes fx-film {
+  from { opacity: 0; transform: translateX(48px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.cinema-media-frame[data-fx="polaroid"] {
+  padding: 0.75rem 0.75rem 1.85rem;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #faf3ea, #efe1d1);
+  box-shadow: 0 28px 66px rgba(0, 0, 0, 0.72);
+  animation: fx-polaroid 1s var(--ease-cinema) both;
+}
+.cinema-media-frame[data-fx="polaroid"] img,
+.cinema-media-frame[data-fx="polaroid"] video {
+  border-radius: 4px;
+  box-shadow: none;
+  max-height: 55svh;
+}
+@keyframes fx-polaroid {
+  from { opacity: 0; transform: translateY(34px) rotate(-6deg) scale(0.92); }
+  to { opacity: 1; transform: translateY(0) rotate(-1.2deg) scale(1); }
+}
+
+.cinema-media-frame[data-fx="tilt3d"] {
+  animation: fx-tilt3d 1s var(--ease-cinema) both;
+}
+@keyframes fx-tilt3d {
+  from { opacity: 0; transform: rotateY(-22deg) rotateX(8deg) scale(0.92); }
+  to { opacity: 1; transform: rotateY(0deg) rotateX(0deg) scale(1); }
+}
+
+/* Caption & Navigation Strip */
+.cinema-caption-bar {
+  position: relative;
+  z-index: 4;
+  padding: 1.15rem 1.5rem 0.9rem;
+  text-align: center;
+  background: linear-gradient(0deg, rgba(8, 5, 10, 0.92), rgba(8, 5, 10, 0.55) 75%, transparent);
+}
+.cinema-caption-text {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.08rem, 2.2vw, 1.38rem);
+  color: var(--champagne);
+  line-height: 1.5;
+  max-width: 48ch;
+  margin-inline: auto;
+}
+.cinema-tap-hint {
+  margin-top: 0.45rem;
+  font-size: 0.66rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.cinema-controls {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1.25rem 1.2rem;
+  background: rgba(8, 5, 10, 0.92);
+}
+
+.cinema-progress-track {
+  flex: 1;
+  height: 3px;
+  border-radius: 3px;
+  background: rgba(245, 203, 214, 0.18);
+  overflow: hidden;
+}
+.cinema-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--pink-soft), var(--rose-gold), var(--red-glow));
+  transition: width 0.4s var(--ease-cinema);
+}
+
+/* Quick jump tabs inside /memories */
+.memory-jump-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+  margin-bottom: 1.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cinema-media-frame { animation: none !important; }
+}

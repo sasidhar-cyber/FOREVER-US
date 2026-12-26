@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% from "partials/movie_theatre.html" import movie_theatre %}
+
+{% block content %}
+{{ movie_theatre(
+  "movie-special",
+  "special",
+  "Chapter 12 · Private & Special",
+  "Our Special Moments",
+  "Ordinary outings ki separate ga — mana kiss-related photos & close sweet videos, private velvet cinema lo.",
+  "Open Special Scenes →",
+  sam.special
+) }}
+{% endblock %}

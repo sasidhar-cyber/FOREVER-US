@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% from "partials/movie_theatre.html" import movie_theatre %}
+
+{% block content %}
+{{ movie_theatre(
+  "movie-you",
+  "you",
+  "Chapter 11 · For You",
+  "Nuvvu... Nee Andham... Samyuktha",
+  "Nee individual photos, smiles, cute expressions — prathi photo ki oka personal compliment, okati okati full-screen movie scene la.",
+  "Begin Your Chapter →",
+  sam.solo
+) }}
+{% endblock %}

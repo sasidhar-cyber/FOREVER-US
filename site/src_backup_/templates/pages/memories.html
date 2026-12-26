@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% from "partials/cinema_stage.html" import cinema_stage %}
+
+{% block content %}
+<section class="page-shell world-studio" style="padding-bottom:1.5rem;">
+  <div class="bokeh-layer" aria-hidden="true">
+    <span class="bokeh-orb bokeh-orb--1"></span>
+    <span class="bokeh-orb bokeh-orb--2"></span>
+  </div>
+  <div class="container" style="position:relative; z-index:2;">
+    <div class="section-head" style="margin-bottom:1.25rem;">
+      <span class="page-num-pill">Chapter 07 &middot; Real Folder Memories</span>
+      <h1 class="text-rose-grad" style="font-size:var(--text-2xl);">Our Sweet Memories</h1>
+      <p class="section-sub">Prathi memory ki thana own full-screen cinema theatre. Okati okati click chesi movie la chudu.</p>
+    </div>
+
+    <div class="memory-jump-bar">
+      <a class="filter-pill" href="#mem-first">First ({{ sam.first | length }})</a>
+      <a class="filter-pill" href="#mem-oct15">Oct 15 &middot; Venkatapuram ({{ sam.oct15 | length }})</a>
+      <a class="filter-pill" href="#mem-oct26">Oct 26 &middot; Mamandur ({{ sam.oct26 | length }})</a>
+      <a class="filter-pill" href="#mem-nov6">Nov 6 &middot; Jungle Book ({{ sam.nov6 | length }})</a>
+      <a class="filter-pill" href="/malli-happy-days" data-transition-link>Dec 10 &middot; Bike Ride ({{ sam.dec10 | length }}) &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<section id="mem-first" class="chapter-band-full world-friendship">
+  <div class="memory-story-head">
+    <span class="page-num-pill">Memory 01 &middot; First Folder</span>
+    <h2>First Memories Together</h2>
+    <p class="section-sub">Mana `first` folder lo save chesukunna cute smiles, bright trees, and special video clip.</p>
+  </div>
+  {{ cinema_stage("stage-first", sam.first, "First Memories theatre") }}
+</section>
+
+<section id="mem-oct15" class="chapter-band-full world-park">
+  <div class="memory-story-head">
+    <span class="page-num-pill">Memory 02 &middot; October 15</span>
+    <h2>Venkatapuram Road</h2>
+    <p class="section-sub">Oct 15 — greenery kindha manam iddaram calm ga spend chesina afternoon.</p>
+  </div>
+  {{ cinema_stage("stage-oct15", sam.oct15, "Oct 15 Venkatapuram Road theatre") }}
+</section>
+
+<section id="mem-oct26" class="chapter-band-full world-garden">
+  <div class="memory-story-head">
+    <span class="page-num-pill">Memory 03 &middot; October 26</span>
+    <h2>Mamandur Outing</h2>
+    <p class="section-sub">Oct 26 — green forest, hugs, navvulu, goofy filters, and sweet memories okati okati.</p>
+  </div>
+  {{ cinema_stage("stage-oct26", sam.oct26, "Oct 26 Mamandur theatre") }}
+</section>
+
+<section id="mem-nov6" class="chapter-band-full world-sunset">
+  <div class="memory-story-head">
+    <span class="page-num-pill">Memory 04 &middot; November 6</span>
+    <h2>Jungle Book</h2>
+    <p class="section-sub">Nov 6 — mana hands kalisina real photo, misty hills, and monochrome closeness.</p>
+  </div>
+  {{ cinema_stage("stage-nov6", sam.nov6, "Nov 6 Jungle Book theatre") }}
+</section>
+{% endblock %}

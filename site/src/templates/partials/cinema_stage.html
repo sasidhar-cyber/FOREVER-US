@@ -1,0 +1,35 @@
+{# Full-Screen Edge-to-Edge Movie-Style Cinema Theatre Macro #}
+{% macro cinema_stage(stage_id, items, label) %}
+<div class="cinema-theatre" id="{{ stage_id }}" tabindex="0" aria-label="{{ label }}" data-cinema-stage>
+  <div class="cinema-ambient" data-cinema-ambient aria-hidden="true"></div>
+  <div class="light-leak" aria-hidden="true"></div>
+  <div class="cinema-scrim" aria-hidden="true"></div>
+  <div class="cinema-flash" data-cinema-flash aria-hidden="true"></div>
+
+  <div class="cinema-topbar">
+    <span data-cinema-kind>Photo Scene</span>
+    <span class="cinema-badge-fx" data-cinema-fx>Cinematic Zoom</span>
+    <span data-cinema-counter>01 / {{ items | length }}</span>
+  </div>
+
+  <button class="cinema-edge-btn cinema-edge-prev" type="button" aria-label="Previous memory" data-cinema-prev>&larr;</button>
+  <button class="cinema-edge-btn cinema-edge-next" type="button" aria-label="Next memory" data-cinema-next>&rarr;</button>
+
+  <div class="cinema-viewport" data-cinema-viewport title="Tap or click for next scene"></div>
+
+  <div class="cinema-caption-bar">
+    <p class="cinema-caption-text" data-cinema-caption></p>
+    <p class="cinema-tap-hint">Tap, swipe, or press &rarr; okati okati cinema la chudu</p>
+  </div>
+
+  <div class="cinema-controls">
+    <button class="btn btn-outline" type="button" style="min-height:40px; padding:0.4rem 1rem;" data-cinema-prev>&larr; Prev</button>
+    <div class="cinema-progress-track" aria-hidden="true">
+      <div class="cinema-progress-fill" data-cinema-fill style="width: 5%;"></div>
+    </div>
+    <button class="btn btn-glow" type="button" style="min-height:40px; padding:0.4rem 1rem;" data-cinema-next>Next &rarr;</button>
+  </div>
+
+  <script type="application/json" data-cinema-items>{{ items | tojson }}</script>
+</div>
+{% endmacro %}

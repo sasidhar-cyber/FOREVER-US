@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-shell world-sunset" aria-labelledby="love-title">
+  <div class="sunset-sun" aria-hidden="true"></div>
+  <div class="petal-layer" data-petals aria-hidden="true"></div>
+
+  <div class="container" style="position:relative; z-index:2; max-width:58rem;">
+    <div class="section-head">
+      <span class="page-num-pill">{{ cfg.love_story.eyebrow }} &middot; {{ cfg.love_story.month_label }}</span>
+      <h1 id="love-title" class="text-rose-grad" style="font-size:var(--text-2xl);">{{ cfg.love_story.title }}</h1>
+    </div>
+
+    <div class="scrapbook-split">
+      <div style="display:flex; flex-direction:column; gap:1.2rem;" data-reveal>
+        <span style="font-family:var(--font-display); font-size:2.6rem; color:var(--pink-soft); line-height:1;">{{ cfg.love_story.month_label }}</span>
+        <p style="font-size:1.06rem; color:var(--champagne); line-height:1.85;">{{ cfg.love_story.text_1 }}</p>
+        <p style="font-size:1rem; color:var(--ink-secondary); line-height:1.8;">{{ cfg.love_story.text_2 }}</p>
+        <p style="font-size:0.78rem; color:var(--ink-muted); font-style:italic;">{{ cfg.love_story.note }}</p>
+        <a class="btn btn-glow" style="align-self:flex-start;" href="/april-15" data-transition-link>April 15 Chuddam &rarr;</a>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:1.25rem;" data-reveal>
+        <!-- Artistic hands reaching together -->
+        <div class="highlight-card" style="text-align:center; padding:1.5rem;">
+          <svg viewBox="0 0 260 120" fill="none" style="width:100%; max-width:20rem; margin-inline:auto;">
+            <defs><radialGradient id="lsTouch" cx="50%" cy="54%" r="36%"><stop offset="0%" stop-color="#f5cbd6" stop-opacity="0.72"/><stop offset="100%" stop-color="#d9a493" stop-opacity="0"/></radialGradient></defs>
+            <circle cx="130" cy="64" r="54" fill="url(#lsTouch)"/>
+            <path d="M10 78 C40 72, 70 68, 92 62 C104 59, 114 60, 124 62 C128 63, 130 66, 126 69 C119 72, 108 73, 101 75 C110 76, 118 78, 116 82 C114 86, 99 86, 88 86 C68 87, 42 93, 10 98" stroke="#f3e6d3" stroke-width="1.8" stroke-linecap="round" fill="rgba(217,164,147,0.12)"/>
+            <path d="M250 78 C220 72, 190 68, 168 62 C156 59, 146 60, 136 62 C132 63, 130 66, 134 69 C141 72, 152 73, 159 75 C150 76, 142 78, 144 82 C146 86, 161 86, 172 86 C192 87, 218 93, 250 98" stroke="#f5cbd6" stroke-width="1.8" stroke-linecap="round" fill="rgba(245,203,214,0.12)"/>
+            <circle cx="130" cy="65" r="3.5" fill="#faf3ea"/>
+          </svg>
+          <p style="font-size:0.78rem; color:var(--pink-soft); letter-spacing:0.14em; text-transform:uppercase;">Mana First Hand Touch</p>
+        </div>
+
+        {% if sam.nov6 %}
+        <figure class="media-card-clean">
+          <img src="{{ sam.nov6[0].src }}" alt="{{ sam.nov6[0].alt }}" style="object-position:50% 45%;">
+          <figcaption>{{ sam.nov6[0].caption }}</figcaption>
+        </figure>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
