@@ -23,15 +23,46 @@
     "birthday_label": "April 15"
   },
   "nav": [
-    { "id": "home", "path": "/", "label": "HOME" },
-    { "id": "you", "path": "/you", "label": "YOU" },
-    { "id": "me", "path": "/me", "label": "ME" },
-    { "id": "our-story", "path": "/our-story", "label": "OUR STORY" },
-    { "id": "memories", "path": "/memories", "label": "MEMORIES" },
-    { "id": "mamandur", "path": "/mamandur", "label": "MAMANDUR" },
-    { "id": "videos", "path": "/videos", "label": "VIDEOS" },
-    { "id": "letter", "path": "/letter", "label": "LETTER" },
-    { "id": "forever", "path": "/forever", "label": "FOREVER" }
+    {
+      "id": "home",
+      "path": "/",
+      "label": "HOME"
+    },
+    {
+      "id": "you",
+      "path": "/you",
+      "label": "YOU"
+    },
+    {
+      "id": "me",
+      "path": "/me",
+      "label": "ME"
+    },
+    {
+      "id": "our-story",
+      "path": "/our-story",
+      "label": "OUR STORY"
+    },
+    {
+      "id": "memories",
+      "path": "/memories",
+      "label": "MEMORIES"
+    },
+    {
+      "id": "videos",
+      "path": "/videos",
+      "label": "VIDEOS"
+    },
+    {
+      "id": "letter",
+      "path": "/letter",
+      "label": "LETTER"
+    },
+    {
+      "id": "forever",
+      "path": "/forever",
+      "label": "FOREVER"
+    }
   ],
   "secrets": {
     "home": "Secret 1/5: Oka chinna hello tho start aina mana story — naa favorite surprise nuvve!",
