@@ -1134,3 +1134,7 @@ body.chapter-mode #chapter-stage { position: relative; width: 100%; height: 100s
  .media-side-hit { width:11vw; min-width:36px; opacity:.32; }
  .media-side-hit::before { font-size:34px; }
 }
+
+.media-side-hit.is-next { right: min(37vw, 510px); }
+@media(max-width:900px) { .media-side-hit.is-next { right:44vw; } }
+@media(max-width:520px) { .media-side-hit.is-next { right:44vw; } }
