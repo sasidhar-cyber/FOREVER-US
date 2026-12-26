@@ -125,7 +125,7 @@
         <p class="home-pair home-seq home-seq-3">49 &amp; 50 &middot; {{ cfg.home.tagline }}</p>
         <p class="home-sub home-seq home-seq-4">&ldquo;{{ cfg.home.line_2 }}&rdquo;</p>
         <div class="home-actions home-seq home-seq-5">
-          <button class="btn btn-primary" type="button" data-go-chapter="you">{{ cfg.home.button }}</button>
+          <button class="btn btn-primary" type="button" data-go-chapter="our-story">{{ cfg.home.button }}</button>
           <button class="btn btn-soft" type="button" data-go-chapter="our-story">Timeline Chudu</button>
         </div>
         <p class="micro-note home-seq home-seq-5">{{ cfg.home.sound_hint }}</p>
@@ -251,17 +251,15 @@
                 <span class="tl-date">{{ ch.num }} &middot; {{ ch.date }}</span>
                 <h3 class="tl-title">{{ ch.title }}</h3>
                 <p class="tl-text">{{ ch.text }}</p>
-                {% if ch.jump %}
-                <button type="button" class="tl-jump-btn" data-jump-mem="{{ ch.jump }}">Ee Memory Open Cheyyi &rarr;</button>
-                {% endif %}
               </div>
-              {% if ch.thumb %}
-              <div class="tl-thumb"><img src="{{ ch.thumb }}" alt="{{ ch.title }}" loading="lazy" decoding="async"></div>
-              {% endif %}
             </div>
           </li>
           {% endfor %}
         </ol>
+        <div class="story-finish">
+          <p>Idhi mana story lo ippati varaku jarigina prathi special chapter.</p>
+          <button class="btn btn-primary" type="button" data-go-chapter="you">Ippudu Mana Photos Chuddam &rarr;</button>
+        </div>
       </div>
     </section>
 
