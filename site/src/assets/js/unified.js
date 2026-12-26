@@ -432,26 +432,60 @@ let shinchanVoiceOn = false;
 let shinchanCurrentLine = SHINCHAN_LINES.home;
 let shinchanTypingToken = 0;
 
+// A real Telugu audio clip is used when a chapter clip has been added.
+const SHINCHAN_AUDIO = {};
+const SHINCHAN_SCENE_ENTRIES = {
+  "home": "right", "you": "left", "me": "bottom", "our-story": "left",
+  "memories": "right", "mamandur": "left", "videos": "top",
+  "letter": "soft", "forever": "bottom"
+};
+
 function speakShinchanLine() {
-  if (!shinchanVoiceOn || !("speechSynthesis" in window)) return;
+  if (!shinchanVoiceOn) return;
+  const audio = document.querySelector("[data-shinchan-audio]");
+  const clip = SHINCHAN_AUDIO[currentChapter];
+  if (audio && clip) {
+    audio.pause();
+    audio.src = clip;
+    audio.currentTime = 0;
+    audio.play().catch(() => {});
+    return;
+  }
+  // Browser fallback is Telugu-only. Never silently substitute an English voice.
+  if (!("speechSynthesis" in window)) return;
+  const voices = window.speechSynthesis.getVoices();
+  const teluguVoice = voices.find((v) => /^te(-|$)/i.test(v.lang));
+  if (!teluguVoice) {
+    const status = document.querySelector("[data-shinchan-voice-status]");
+    if (status) status.textContent = "Telugu voice clip is being prepared";
+    return;
+  }
   window.speechSynthesis.cancel();
   const utterance = new SpeechSynthesisUtterance(shinchanCurrentLine);
-  utterance.lang = "en-IN";
-  utterance.rate = 0.92;
-  utterance.pitch = 1.28;
-  const voices = window.speechSynthesis.getVoices();
-  utterance.voice = voices.find((v) => /en-IN/i.test(v.lang)) || voices.find((v) => /English/i.test(v.name)) || null;
+  utterance.lang = "te-IN";
+  utterance.voice = teluguVoice;
+  utterance.rate = 1.04;
+  utterance.pitch = 1.55;
   window.speechSynthesis.speak(utterance);
 }
 
 function updateShinchanNarrator(chapter) {
   const line = document.querySelector("[data-shinchan-line]");
   const avatar = document.querySelector("[data-shinchan-avatar]");
+  const stage = document.querySelector("[data-shinchan-narrator]");
   if (!line) return;
   shinchanCurrentLine = SHINCHAN_LINES[chapter] || SHINCHAN_LINES.home;
+  document.body.dataset.shinchanScene = chapter;
   line.textContent = "";
   line.classList.remove("is-speaking");
   const mood = SHINCHAN_MOODS[chapter] || "happy";
+  const entry = SHINCHAN_SCENE_ENTRIES[chapter] || "right";
+  if (stage) {
+    stage.dataset.entry = entry;
+    stage.classList.remove("is-entering");
+    void stage.offsetWidth;
+    stage.classList.add("is-entering");
+  }
   if (avatar) {
     avatar.dataset.mood = mood;
     avatar.classList.remove("is-reacting");
@@ -484,7 +518,11 @@ function initShinchanNarrator() {
     voice.textContent = shinchanVoiceOn ? "Voice On" : "Voice Off";
     voice.setAttribute("aria-pressed", String(shinchanVoiceOn));
     if (shinchanVoiceOn) speakShinchanLine();
-    else if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    else {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      const audio = document.querySelector("[data-shinchan-audio]");
+      if (audio) audio.pause();
+    }
   });
 }
 
@@ -636,26 +674,36 @@ function initFinalSurprise() {
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && overlay.classList.contains("is-open")) close(); });
 }
 
-// Whole-screen media navigation: click anywhere on the left/right half of the laptop screen.
+// Navigation follows whichever reel is actually visible in the current chapter.
 function initWholeScreenMediaNavigation() {
-  const mediaChapters = new Set(["you", "memories", "mamandur", "videos"]);
   const activeReel = () => allReels.find((item) => {
     const section = item.root.closest("[data-chapter]");
-    return section?.dataset.chapter === currentChapter && !item.root.closest("[hidden]") && item.allItems.length > 0;
+    return section?.dataset.chapter === currentChapter &&
+      !item.root.closest("[hidden]") && item.allItems.length > 0;
   });
+  const sync = () => {
+    const hasReel = Boolean(activeReel());
+    document.body.classList.toggle("has-active-media-reel", hasReel);
+    document.querySelectorAll("button[data-edge-nav]").forEach((button) => {
+      button.disabled = !hasReel;
+      button.setAttribute("aria-hidden", String(!hasReel));
+    });
+  };
   const move = (direction) => {
     const reel = activeReel();
     if (reel) reel.go(direction);
+    sync();
   };
-  document.querySelectorAll("[data-edge-nav]").forEach((button) => {
-    button.addEventListener("click", () => {
-      if (!mediaChapters.has(currentChapter)) return;
+  // Only the two media buttons; the chapter-dot nav also has data-edge-nav.
+  document.querySelectorAll("button[data-edge-nav]").forEach((button) => {
+    button.addEventListener("click", (event) => {
+      event.stopPropagation();
       move(Number(button.dataset.edgeNav) || 1);
     });
   });
-  // Capture before image/video elements receive clicks. Native video controls remain usable in the bottom centre.
   document.addEventListener("click", (e) => {
-    if (!mediaChapters.has(currentChapter)) return;
+    const reel = activeReel();
+    if (!reel) return;
     if (e.target.closest("button, a, input, audio, iframe, [data-shinchan-narrator], [data-edge-nav], .media-video-bar, .media-top-hud, .tap-play-overlay")) return;
     const onVideo = e.target.closest("video");
     if (onVideo) {
@@ -666,13 +714,31 @@ function initWholeScreenMediaNavigation() {
     move(e.clientX < window.innerWidth / 2 ? -1 : 1);
   }, true);
   document.addEventListener("keydown", (e) => {
-    if (!mediaChapters.has(currentChapter) || !["ArrowLeft", "ArrowRight"].includes(e.key)) return;
-    if (e.target.closest("input, textarea, video, button, a, iframe")) return;
+    if (!["ArrowLeft", "ArrowRight"].includes(e.key) || e.target.closest("input, textarea, video, button, a, iframe")) return;
     const reel = activeReel();
     if (!reel) return;
     e.preventDefault();
     reel.go(e.key === "ArrowLeft" ? -1 : 1);
   });
+  let touchStart = null;
+  document.addEventListener("touchstart", (e) => {
+    if (!activeReel() || e.target.closest("button, a, input, video, iframe, [data-shinchan-narrator], .media-video-bar")) return;
+    const touch = e.changedTouches[0];
+    touchStart = { x: touch.clientX, y: touch.clientY };
+  }, { passive: true });
+  document.addEventListener("touchend", (e) => {
+    if (!touchStart || !activeReel()) { touchStart = null; return; }
+    const touch = e.changedTouches[0];
+    const dx = touch.clientX - touchStart.x;
+    const dy = touch.clientY - touchStart.y;
+    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.2) move(dx > 0 ? -1 : 1);
+    touchStart = null;
+  }, { passive: true });
+  const stage = document.querySelector("#chapter-stage");
+  if (stage && "MutationObserver" in window) {
+    new MutationObserver(sync).observe(stage, { subtree: true, attributes: true, attributeFilter: ["hidden"] });
+  }
+  sync();
 }
 
 // BOOT
