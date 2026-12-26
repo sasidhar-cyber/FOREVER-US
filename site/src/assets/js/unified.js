@@ -430,6 +430,7 @@ const SHINCHAN_MOODS = {
 };
 let shinchanVoiceOn = false;
 let shinchanCurrentLine = SHINCHAN_LINES.home;
+let shinchanTypingToken = 0;
 
 function speakShinchanLine() {
   if (!shinchanVoiceOn || !("speechSynthesis" in window)) return;
@@ -457,8 +458,10 @@ function updateShinchanNarrator(chapter) {
     void avatar.offsetWidth;
     avatar.classList.add("is-reacting");
   }
+  const token = ++shinchanTypingToken;
   let pos = 0;
   const type = () => {
+    if (token !== shinchanTypingToken) return;
     if (pos < shinchanCurrentLine.length) {
       line.textContent += shinchanCurrentLine.charAt(pos++);
       window.setTimeout(type, 22);
