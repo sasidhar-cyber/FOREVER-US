@@ -1066,3 +1066,75 @@ body.chapter-mode #chapter-stage { position: relative; width: 100%; height: 100s
   .section-mamandur .media-caption,
   .section-memories .mem-panel:not([hidden]) .media-caption { left:8px; right:8px; bottom:28px; font-size:12px; }
 }
+
+
+/* === LARGE ROTATING SHIN-CHAN SIDE COMPANION === */
+.shinchan-narrator.shinchan-side-stage {
+  position: fixed !important;
+  top: 50% !important; right: 0 !important; left: auto !important; bottom: auto !important;
+  transform: translateY(-50%);
+  width: min(37vw, 510px) !important; max-width: 510px !important;
+  height: min(92vh, 900px) !important;
+  display: flex !important; flex-direction: column !important;
+  align-items: stretch !important; justify-content: center !important;
+  gap: 10px !important; pointer-events: none;
+  z-index: 80 !important;
+}
+.shinchan-side-stage .shinchan-avatar-3d {
+  flex: 1 1 auto !important; width: 100% !important; height: 0 !important;
+  min-height: 0 !important; max-height: none !important;
+  border-radius: 30px 0 0 30px !important; overflow: hidden !important;
+  background: radial-gradient(ellipse at 48% 42%,rgba(255,255,255,.9),rgba(205,231,255,.48) 55%,rgba(255,201,226,.34)) !important;
+  box-shadow: -18px 12px 60px rgba(81,89,148,.20), inset 0 0 36px rgba(255,255,255,.75) !important;
+}
+.shinchan-side-stage .shinchan-avatar-3d iframe {
+  display:block !important; width:100% !important; height:100% !important;
+  min-height:0 !important; border:0 !important; border-radius:0 !important;
+}
+.shinchan-side-stage .shinchan-talk {
+  flex: 0 0 auto; width: calc(100% - 18px); margin-left: 0;
+  border-radius: 18px 18px 18px 4px; background:rgba(255,255,255,.96);
+  box-shadow:0 12px 36px rgba(90,75,145,.20); pointer-events:auto;
+}
+.shinchan-side-stage .shinchan-talk p { max-width:38ch; font-size:clamp(12px,.9vw,15px); }
+.shinchan-side-stage .shinchan-credit { font-size:10px; }
+.shinchan-side-stage .shinchan-avatar-3d.is-reacting { animation: shinchanHello .85s ease both, shinchanIdle 4s ease-in-out infinite .85s; }
+@media(max-width:900px) {
+ .shinchan-narrator.shinchan-side-stage {
+   top:auto !important; bottom:0 !important; right:0 !important; transform:none;
+   width:min(48vw,300px) !important; height:min(55vh,480px) !important;
+ }
+ .shinchan-side-stage .shinchan-avatar-3d { border-radius:22px 0 0 0 !important; }
+ .shinchan-side-stage .shinchan-talk { width:calc(100% - 8px); padding:8px; }
+ .shinchan-side-stage .shinchan-talk p { font-size:11px; }
+}
+@media(max-width:520px) {
+ .shinchan-narrator.shinchan-side-stage { width:44vw !important; height:43vh !important; bottom:0 !important; }
+ .shinchan-side-stage .shinchan-talk-top span,.shinchan-side-stage .shinchan-credit { display:none; }
+ .shinchan-side-stage .shinchan-talk p { font-size:10px; line-height:1.25; max-width:24ch; }
+ .shinchan-side-stage .shinchan-talk button { font-size:10px; padding:4px 7px; }
+}
+
+/* Permanent side navigation gutters on every photo/video chapter. */
+.media-side-hit {
+  position:fixed; top:0; bottom:0; width:14vw; max-width:180px; min-width:72px;
+  z-index:40; border:0; border-radius:0; padding:0; margin:0;
+  color:rgba(255,255,255,.9); background:transparent; opacity:.18;
+  display:flex; align-items:center; justify-content:center; cursor:pointer;
+  transition:opacity .2s ease, background .2s ease;
+}
+.media-side-hit:hover,.media-side-hit:focus-visible { opacity:1; background:linear-gradient(90deg,rgba(36,45,76,.18),transparent); outline:none; }
+.media-side-hit::before { font-size:clamp(34px,4vw,58px); font-weight:200; text-shadow:0 2px 16px rgba(0,0,0,.4); }
+.media-side-hit.is-prev { left:0; }
+.media-side-hit.is-prev::before { content:"‹"; }
+.media-side-hit.is-next { right:0; }
+.media-side-hit.is-next::before { content:"›"; }
+.media-side-hit[disabled] { opacity:.08; cursor:default; }
+@media(max-width:900px) {
+ .media-side-hit { width:11vw; min-width:36px; opacity:.32; }
+ .media-side-hit::before { font-size:34px; }
+}
+
+.media-side-hit.is-next { right: min(37vw, 510px); }
+@media(max-width:900px) { .media-side-hit.is-next { right:44vw; } }
+@media(max-width:520px) { .media-side-hit.is-next { right:44vw; } }
