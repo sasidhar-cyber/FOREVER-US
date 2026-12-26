@@ -1634,3 +1634,30 @@ h1,h2,h3,h4,p,small,button,a,li,span {font-family:inherit;}
   }
   .envelope-stage.is-open .letter-paper {max-height:64svh!important;padding:20px 18px!important;}
 }
+
+
+/* Reliable local Shin-chan sticker rendering — no third-party image host. */
+.chibi-svg {
+  display: block !important;
+  width: auto;
+  height: auto;
+  max-width: 72px;
+  object-fit: contain;
+  visibility: visible !important;
+  opacity: 1 !important;
+  filter: drop-shadow(0 5px 10px rgba(48,63,100,.18));
+  pointer-events: none;
+}
+.cameo-corner .chibi-svg { width: 62px; max-width: 62px; }
+.peek-chibi { width: 64px !important; max-width: 64px !important; }
+.story-chibi { width: 58px !important; max-width: 58px !important; }
+.final-chibi { width: 68px !important; max-width: 68px !important; }
+.veil-chibi { width: 58px !important; max-width: 58px !important; }
+@media (max-width: 600px) {
+  .cameo-corner { right: 2.6rem; bottom: 3.15rem; }
+  .cameo-corner .chibi-svg { width: 48px; max-width: 48px; }
+  .peek-chibi { width: 50px !important; max-width: 50px !important; }
+  .story-chibi { width: 48px !important; max-width: 48px !important; }
+  .final-chibi { width: 54px !important; max-width: 54px !important; }
+  .veil-chibi { width: 48px !important; max-width: 48px !important; }
+}
