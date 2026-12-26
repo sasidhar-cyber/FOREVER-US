@@ -1138,3 +1138,49 @@ body.chapter-mode #chapter-stage { position: relative; width: 100%; height: 100s
 .media-side-hit.is-next { right: min(37vw, 510px); }
 @media(max-width:900px) { .media-side-hit.is-next { right:44vw; } }
 @media(max-width:520px) { .media-side-hit.is-next { right:44vw; } }
+
+
+/* Scene-by-scene Shin-chan entrances: he changes side and position with each chapter. */
+.shinchan-narrator.shinchan-side-stage {
+  transition: left .72s cubic-bezier(.2,.8,.2,1), right .72s cubic-bezier(.2,.8,.2,1),
+    top .72s cubic-bezier(.2,.8,.2,1), bottom .72s cubic-bezier(.2,.8,.2,1),
+    width .72s ease, height .72s ease, transform .72s ease;
+}
+.shinchan-narrator.shinchan-side-stage.is-entering { animation: shinchanSceneArrive .95s cubic-bezier(.18,.8,.24,1) both; }
+@keyframes shinchanSceneArrive {
+  0% { opacity:0; translate: var(--shinchan-enter-x, 70px) var(--shinchan-enter-y, 0); scale:.82; }
+  68% { opacity:1; scale:1.035; }
+  100% { opacity:1; translate:0 0; scale:1; }
+}
+.shinchan-narrator.shinchan-side-stage[data-scene="home"] { left:0; right:auto; top:50%; bottom:auto; transform:translateY(-50%); --shinchan-enter-x:-110px; }
+.shinchan-narrator.shinchan-side-stage[data-scene="you"] { left:auto; right:0; top:50%; bottom:auto; transform:translateY(-50%); --shinchan-enter-x:110px; }
+.shinchan-narrator.shinchan-side-stage[data-scene="me"] { left:0; right:auto; top:50%; bottom:auto; transform:translateY(-50%); --shinchan-enter-x:-110px; }
+.shinchan-narrator.shinchan-side-stage[data-scene="our-story"] { left:auto; right:2vw; top:4vh; bottom:auto; transform:none; width:min(29vw,390px)!important; height:min(78vh,720px)!important; --shinchan-enter-y:-90px; }
+.shinchan-narrator.shinchan-side-stage[data-scene="memories"] { left:auto; right:0; top:50%; bottom:auto; transform:translateY(-50%); --shinchan-enter-x:110px; }
+.shinchan-narrator.shinchan-side-stage[data-scene="mamandur"] { left:0; right:auto; top:50%; bottom:auto; transform:translateY(-50%); --shinchan-enter-x:-110px; }
+.shinchan-narrator.shinchan-side-stage[data-scene="videos"] { left:auto; right:0; top:50%; bottom:auto; transform:translateY(-50%); --shinchan-enter-x:110px; }
+.shinchan-narrator.shinchan-side-stage[data-scene="letter"] { left:2vw; right:auto; top:auto; bottom:2vh; transform:none; width:min(31vw,420px)!important; height:min(75vh,700px)!important; --shinchan-enter-y:100px; }
+.shinchan-narrator.shinchan-side-stage[data-scene="forever"] { left:auto; right:1vw; top:8vh; bottom:auto; transform:none; width:min(34vw,460px)!important; height:min(84vh,790px)!important; --shinchan-enter-y:-100px; }
+.shinchan-side-stage .shinchan-avatar-3d[data-mood="laugh"] { animation:shinchanLaugh .55s ease-in-out 3; }
+.shinchan-side-stage .shinchan-avatar-3d[data-mood="blush"] { animation:shinchanBlush .9s ease-in-out 2; }
+.shinchan-side-stage .shinchan-avatar-3d[data-mood="proud"] { animation:shinchanProud 1.2s ease-in-out 1; }
+@keyframes shinchanBlush { 0%,100%{transform:translateY(0) rotate(0)} 35%{transform:translateY(-12px) rotate(-7deg)} 70%{transform:translateY(-4px) rotate(7deg)} }
+@keyframes shinchanProud { 0%,100%{transform:translateY(0) rotate(0)} 50%{transform:translateY(-14px) rotateY(12deg) scale(1.025)} }
+@media(max-width:900px) {
+ .shinchan-narrator.shinchan-side-stage[data-scene="our-story"],
+ .shinchan-narrator.shinchan-side-stage[data-scene="letter"],
+ .shinchan-narrator.shinchan-side-stage[data-scene="forever"] { width:min(48vw,300px)!important; height:min(55vh,480px)!important; }
+ .shinchan-narrator.shinchan-side-stage[data-scene="home"],
+ .shinchan-narrator.shinchan-side-stage[data-scene="me"],
+ .shinchan-narrator.shinchan-side-stage[data-scene="mamandur"],
+ .shinchan-narrator.shinchan-side-stage[data-scene="letter"] { left:0; right:auto; top:auto; bottom:0; transform:none; }
+ .shinchan-narrator.shinchan-side-stage[data-scene="you"],
+ .shinchan-narrator.shinchan-side-stage[data-scene="our-story"],
+ .shinchan-narrator.shinchan-side-stage[data-scene="memories"],
+ .shinchan-narrator.shinchan-side-stage[data-scene="videos"],
+ .shinchan-narrator.shinchan-side-stage[data-scene="forever"] { left:auto; right:0; top:auto; bottom:0; transform:none; }
+}
+@media(prefers-reduced-motion:reduce) {
+ .shinchan-narrator.shinchan-side-stage.is-entering { animation:none; }
+ .shinchan-narrator.shinchan-side-stage { transition:none; }
+}
