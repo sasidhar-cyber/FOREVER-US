@@ -62,3 +62,12 @@ MANA_KATHA_PASSWORD_HASH='scrypt:...' python3 scripts/serve.py --port 8000
 ```bash
 python3 scripts/audit.py
 ```
+
+
+## Shin-chan narrator and full-screen media controls
+
+- A 3D Shin-chan model is embedded from Sketchfab (Naashit Ahmad, CC BY); attribution is shown beside the narrator.
+- The narrator types chapter-specific Tenglish lines, reacts with playful/soft character-stage animations, and has optional browser speech via the **Voice On** control.
+- Photo/video scenes use a full-viewport stage with `object-fit: contain`, preserving each original portrait or landscape ratio without cropping.
+- On laptop, click the left half of the screen for the previous item and the right half for the next. Arrow keys also work. Video controls and the narrator panel are excluded from click navigation.
+- On touch screens, swipe left/right to change items.

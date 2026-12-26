@@ -367,17 +367,7 @@ function createStagePlayer(root) {
   vMute?.addEventListener("click", () => { if (!activeVideo) return; activeVideo.muted = !activeVideo.muted; if (!activeVideo.muted && activeVideo.paused) { pauseAllVideos(activeVideo); activeVideo.play().catch(() => {}); } updateVideoUI(activeVideo); });
   vSeek?.addEventListener("input", () => { if (activeVideo && activeVideo.duration) activeVideo.currentTime = (Number(vSeek.value) / 100) * activeVideo.duration; });
 
-  // LEFT HALF = PREVIOUS, RIGHT HALF = NEXT
-  frame?.addEventListener("click", (e) => {
-    if (e.target.closest(".media-video-bar, .media-top-hud, .tap-play-overlay, button, input, a")) return;
-    const r = frame.getBoundingClientRect();
-    if (e.clientX < r.left + r.width / 2) go(-1); else go(1);
-  });
-  frame?.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowLeft") go(-1);
-    if (e.key === "ArrowRight") go(1);
-    if (e.key === " " && activeVideo) { e.preventDefault(); vPlay?.click(); }
-  });
+  // Navigation is delegated to the full viewport below so the whole left/right half works.
   let tx = 0;
   frame?.addEventListener("touchstart", (e) => { tx = e.changedTouches[0]?.clientX || 0; }, { passive: true });
   frame?.addEventListener("touchend", (e) => {
@@ -387,7 +377,7 @@ function createStagePlayer(root) {
   }, { passive: true });
 
   renderSlide();
-  const api = { root, allItems, setItems, setVisible, renderSlide };
+  const api = { root, allItems, setItems, setVisible, renderSlide, go };
   allReels.push(api);
   return api;
 }
@@ -422,26 +412,80 @@ function showMemorySubPanel(key) {
 }
 
 const SHINCHAN_LINES = {
-  "home": "Hiiii Samyuktha! Nenu Shinchan. Mee iddari cute story ki welcome! Ready aa?",
-  "you": "Ayyayyo! Samyuktha photos aa? Ee smile chusthe naaku kuda dance cheyyalanipisthundhi!",
-  "me": "Ippudu mana hero Sasidhar turn! Solo photos levanta… kani story lo full heart undhi!",
-  "our-story": "Ohooo! First message November 27, 2025. Love journey matram February 1, 2026 nunchi start!",
-  "memories": "Surprise time! Okko memory open cheyyi… prati scene lo oka sweet gurthundhi!",
-  "mamandur": "Mamandur memory special kada! Sare, ee scene ni slow ga enjoy cheyyandi!",
-  "videos": "Lights, camera, action! Ippudu mee real video memories chuddam!",
-  "letter": "Shhh… ippudu funny jokes konchem pakkana. Sasidhar heart nunchi oka letter!",
-  "forever": "Awww! 49 and 50… just one number apart, lifetime closer! Ee story inka continue avvali!"
+  "home": "Hiiii Samyyyy! Nenu Shinchan! Welcome to 49 and 50 special story. Nenu guide chestha, meeru popcorn ready cheskondi! Hehehe!",
+  "you": "Ayyayyo Samyuktha! Ivi nee photos aa? Ee smile chusthe naaku kuda happy dance veyyalanipisthundhi. Sasidhar, camera ready ga pettuko!",
+  "me": "Ippudu mana Sasidhar gurinchi. Solo photos levu ani em kaadhu… ee story lo athani care, feelings, memories anni unnayi. Hero ki oka big clap!",
+  "our-story": "Story start ela ayyindho cheptha! November 27, 2025 roju Sasidhar first message chesadu. Friends ga maatladukuntu close ayyaru. February 1, 2026 roju tana feelings cheppadu. First message date veru, love journey start date veru. Dates mix cheyyakudadhu, okay naa!",
+  "memories": "Ippudu memory time! Prathi memory open chesthe photo, video, caption anni full screen lo vasthayi. Laptop lo left side click chesthe venakki, right side click chesthe mundhuki. Easy peasy!",
+  "mamandur": "Mamandur! Ee chapter lo aa roju real photos and videos unnayi. Okkoti chudu, navvuko, gurthu techuko. Nenu ikkade popcorn tho wait chestha!",
+  "videos": "Lights, camera, action! Ivi mee real video memories. Sound kavali ante on cheyyandi, controls use cheyyandi. Nenu spoilers cheppanu… hehehe!",
+  "letter": "Acha… ippudu konchem silent ga undham. Ee letter Sasidhar heart nunchi Samyuktha kosam. Funny Shinchan kuda ippudu soft aipoyadu. Slow ga chaduvu!",
+  "forever": "Konni rojulu easy ga undavu, kani understanding tho malli happy memories create chesukovachu. April 15 birthday and first temple outing, park day lo navvulu, tarvatha happy bike days… anni mee story lo special pages. 49 was her number, 50 was his. Just one number apart, a lifetime closer. Love you both!"
 };
+
+const SHINCHAN_MOODS = {
+  "home": "happy", "you": "blush", "me": "proud", "our-story": "story",
+  "memories": "excited", "mamandur": "laugh", "videos": "excited",
+  "letter": "soft", "forever": "emotional"
+};
+let shinchanVoiceOn = false;
+let shinchanCurrentLine = SHINCHAN_LINES.home;
+let shinchanTypingToken = 0;
+
+function speakShinchanLine() {
+  if (!shinchanVoiceOn || !("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(shinchanCurrentLine);
+  utterance.lang = "en-IN";
+  utterance.rate = 0.92;
+  utterance.pitch = 1.28;
+  const voices = window.speechSynthesis.getVoices();
+  utterance.voice = voices.find((v) => /en-IN/i.test(v.lang)) || voices.find((v) => /English/i.test(v.name)) || null;
+  window.speechSynthesis.speak(utterance);
+}
 
 function updateShinchanNarrator(chapter) {
   const line = document.querySelector("[data-shinchan-line]");
+  const avatar = document.querySelector("[data-shinchan-avatar]");
   if (!line) return;
-  line.textContent = SHINCHAN_LINES[chapter] || SHINCHAN_LINES.home;
+  shinchanCurrentLine = SHINCHAN_LINES[chapter] || SHINCHAN_LINES.home;
+  line.textContent = "";
+  line.classList.remove("is-speaking");
+  const mood = SHINCHAN_MOODS[chapter] || "happy";
+  if (avatar) {
+    avatar.dataset.mood = mood;
+    avatar.classList.remove("is-reacting");
+    void avatar.offsetWidth;
+    avatar.classList.add("is-reacting");
+  }
+  const token = ++shinchanTypingToken;
+  let pos = 0;
+  const type = () => {
+    if (token !== shinchanTypingToken) return;
+    if (pos < shinchanCurrentLine.length) {
+      line.textContent += shinchanCurrentLine.charAt(pos++);
+      window.setTimeout(type, 22);
+    } else {
+      line.classList.add("is-speaking");
+      speakShinchanLine();
+    }
+  };
+  type();
 }
 
 function initShinchanNarrator() {
   const repeat = document.querySelector("[data-shinchan-repeat]");
-  repeat?.addEventListener("click", () => updateShinchanNarrator(currentChapter));
+  const voice = document.querySelector("[data-shinchan-voice]");
+  repeat?.addEventListener("click", () => {
+    updateShinchanNarrator(currentChapter);
+  });
+  voice?.addEventListener("click", () => {
+    shinchanVoiceOn = !shinchanVoiceOn;
+    voice.textContent = shinchanVoiceOn ? "Voice On" : "Voice Off";
+    voice.setAttribute("aria-pressed", String(shinchanVoiceOn));
+    if (shinchanVoiceOn) speakShinchanLine();
+    else if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  });
 }
 
 function goToChapter(id, { push = true, animate = true, subMem = null } = {}) {
@@ -592,6 +636,30 @@ function initFinalSurprise() {
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && overlay.classList.contains("is-open")) close(); });
 }
 
+// Whole-screen media navigation: click anywhere on the left/right half of the laptop screen.
+function initWholeScreenMediaNavigation() {
+  const mediaChapters = new Set(["you", "memories", "mamandur", "videos"]);
+  const activeReel = () => allReels.find((item) => {
+    const chapter = item.root.closest("[data-chapter]");
+    return chapter?.dataset.chapter === currentChapter && !item.root.closest("[hidden]");
+  });
+  document.addEventListener("click", (e) => {
+    if (!mediaChapters.has(currentChapter)) return;
+    if (e.target.closest("button, a, input, video, audio, iframe, [data-shinchan-narrator], [data-edge-nav], .media-video-bar, .media-top-hud, .tap-play-overlay")) return;
+    const reel = activeReel();
+    if (!reel || !reel.allItems.length) return;
+    reel.go(e.clientX < window.innerWidth / 2 ? -1 : 1);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (!mediaChapters.has(currentChapter) || !["ArrowLeft", "ArrowRight"].includes(e.key)) return;
+    if (e.target.closest("input, textarea, video, button, a, iframe")) return;
+    const reel = activeReel();
+    if (!reel || !reel.allItems.length) return;
+    e.preventDefault();
+    reel.go(e.key === "ArrowLeft" ? -1 : 1);
+  });
+}
+
 // BOOT
 initLoader();
 initEffectsAndSecrets();
@@ -599,6 +667,7 @@ initDreamCanvas(document.querySelector("[data-home-canvas]"), { count: 80, meteo
 initDreamCanvas(document.querySelector("[data-starry-canvas]"), { count: 95, meteors: true, heartOutline: true, interactive: true });
 initLoveCounter();
 document.querySelectorAll("[data-reel]").forEach(createStagePlayer);
+initWholeScreenMediaNavigation();
 initRouter();
 initEnvelope();
 initFinalSurprise();
