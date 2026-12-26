@@ -1184,3 +1184,27 @@ body.chapter-mode #chapter-stage { position: relative; width: 100%; height: 100s
  .shinchan-narrator.shinchan-side-stage.is-entering { animation:none; }
  .shinchan-narrator.shinchan-side-stage { transition:none; }
 }
+
+
+/* Reliable visible Shin-chan artwork: avoids the blocked Sketchfab 3D viewer. */
+.shinchan-side-stage .shinchan-avatar-3d {
+  display:flex !important; align-items:center; justify-content:center;
+  background:radial-gradient(ellipse at 50% 45%,#fff 0%,#dff1ff 55%,#ffddec 100%) !important;
+}
+.shinchan-side-stage .shinchan-character-image {
+  display:block; width:100%; height:100%; object-fit:contain; object-position:center bottom;
+  padding:4%; filter:drop-shadow(0 16px 18px rgba(75,75,120,.18));
+  animation:shinchanPictureBounce 2.5s ease-in-out infinite;
+}
+@keyframes shinchanPictureBounce {
+  0%,100% { transform:translateY(0) rotate(-1deg) scale(1); }
+  50% { transform:translateY(-10px) rotate(1.5deg) scale(1.015); }
+}
+.shinchan-side-stage .shinchan-avatar-3d.is-reacting .shinchan-character-image {
+  animation:shinchanPictureHello .85s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes shinchanPictureHello {
+  0% { transform:translateX(30px) rotate(8deg) scale(.9); opacity:.4; }
+  60% { transform:translateX(-7px) rotate(-4deg) scale(1.04); opacity:1; }
+  100% { transform:translateX(0) rotate(0) scale(1); opacity:1; }
+}
