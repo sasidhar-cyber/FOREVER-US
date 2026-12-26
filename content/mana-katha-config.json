@@ -29,6 +29,11 @@
       "label": "HOME"
     },
     {
+      "id": "our-story",
+      "path": "/our-story",
+      "label": "OUR STORY"
+    },
+    {
       "id": "you",
       "path": "/you",
       "label": "YOU"
@@ -37,11 +42,6 @@
       "id": "me",
       "path": "/me",
       "label": "ME"
-    },
-    {
-      "id": "our-story",
-      "path": "/our-story",
-      "label": "OUR STORY"
     },
     {
       "id": "memories",
@@ -75,13 +75,13 @@
     "line_1": "Prathi story ki oka sweet beginning untundhi...",
     "line_2": "Mana Story Oka Chinna Message Tho Start Ayyindhi...",
     "tagline": "Oka Number Difference, Oka Beautiful Story.",
-    "button": "ENTER OUR WORLD",
+    "button": "MANA STORY CHUDU",
     "sound_hint": "Music off lo undhi — nuvvu click chesthene play avuthundhi."
   },
   "you": {
     "eyebrow": "YOU · Shared With Me",
     "title": "Nuvvu... Nee Andham... Nee Navvu",
-    "subtitle": "Nuvvu naaku pampina nee special single photos — okko photo ni almost full-screen lo, original size lo chudu."
+    "subtitle": "Nuvvu naaku pampina nee special single photos — original orientation lo, clear ga, balanced size lo chudu."
   },
   "me": {
     "eyebrow": "ME · Roll No. 50",
@@ -94,7 +94,7 @@
   },
   "our_story": {
     "eyebrow": "OUR STORY · Timeline",
-    "title": "Mana Cute Love Timeline",
+    "title": "Mana Story — First Hello Nunchi Ippati Varaku",
     "counter_label": "Mana Love Journey Ki",
     "counter_sub": "February 1, 2026 · 00:00:00 IST nunchi live counting",
     "first_msg_label": "Mana First Message — 27 November 2025",

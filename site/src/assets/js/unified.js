@@ -9,9 +9,9 @@ import { playSparkle, playHeartbeat, playEnvelope, playCelebration } from "./sou
 const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const CHAPTERS = [
   { id: "home", path: "/", label: "HOME" },
+  { id: "our-story", path: "/our-story", label: "OUR STORY" },
   { id: "you", path: "/you", label: "YOU" },
   { id: "me", path: "/me", label: "ME" },
-  { id: "our-story", path: "/our-story", label: "OUR STORY" },
   { id: "memories", path: "/memories", label: "MEMORIES" },
   { id: "videos", path: "/videos", label: "VIDEOS" },
   { id: "letter", path: "/letter", label: "LETTER" },
